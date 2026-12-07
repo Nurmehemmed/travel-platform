@@ -230,14 +230,14 @@ export const TRANSLATIONS: Record<LanguageCode, BaseTranslations> = {
     },
     hero: {
       badge: "TripAdvisor Travelers' Choice · Baku, Azerbaijan",
-      titlePart1: "Discover the Soul of",
+      titlePart1: "Private & Small-Group Tours in",
       titlePart2: "Azerbaijan",
       subtitle:
         "Boutique private & small-group excursions guided by certified local storytellers. From the historic cobblestones of Baku to the majestic peaks of the Great Caucasus.",
-      ctaBook: "Book an Experience",
-      ctaBrowse: "Browse Itineraries",
+      ctaBook: "Check Tour Dates",
+      ctaBrowse: "View Itineraries",
       statHappy: "Happy Travelers",
-      statTours: "Curated Tours",
+      statTours: "Guided Tours",
       statGuides: "Local Experts",
       statRating: "TripAdvisor Rating",
     },
@@ -254,14 +254,14 @@ export const TRANSLATIONS: Record<LanguageCode, BaseTranslations> = {
       durationFull: "Full day (5–8h)",
       durationMulti: "Multi-day",
       showing: "Showing",
-      toursCount: "handcrafted tours",
+      toursCount: "guided tours",
       noToursFound: "No tours match your criteria.",
       resetFilters: "Reset filters",
     },
     tours: {
-      badge: "Handcrafted Experiences",
+      badge: "Guided Experiences",
       title: "Popular Guided Tours",
-      subtitle: "Each itinerary is meticulously crafted for cultural depth, comfort, and memorable local hospitality.",
+      subtitle: "Each itinerary combines local guides, comfortable transport, and time at the sites that matter.",
       duration: "Duration",
       groupSize: "Small Group",
       fromPrice: "from",
@@ -273,19 +273,19 @@ export const TRANSLATIONS: Record<LanguageCode, BaseTranslations> = {
     whyUs: {
       badge: `The ${CURRENT_BRAND.name} Standard`,
       title: "Why Travelers Choose Us",
-      subtitle: "We believe true travel is measured in authentic human connections, not just checkboxes on a map.",
-      feature1Title: "Certified Local Storytellers",
+      subtitle: "Local guides, clear pricing, and a Baku team you can reach before and during your trip.",
+      feature1Title: "Certified Local Guides",
       feature1Desc: "Born and raised in Azerbaijan, our guides speak your language and know every story behind every stone.",
       feature2Title: "Zero Hidden Fees",
-      feature2Desc: "All entry tickets, comfortable transport, and agreed inclusions are crystal-clear upfront.",
+      feature2Desc: "Entry tickets, transport, and agreed inclusions are listed upfront before you pay.",
       feature3Title: "Guaranteed Departures",
       feature3Desc: "Once confirmed, your private tour runs on schedule with VIP flight and weather monitoring.",
       feature4Title: "24/7 Concierge Support",
-      feature4Desc: "Direct assistance via WhatsApp before, during, and after your trip for effortless peace of mind.",
+      feature4Desc: "Direct assistance via WhatsApp before, during, and after your trip.",
     },
     destinations: {
       badge: "Regions of Wonder",
-      title: "Explore Azerbaijan",
+      title: "Destinations in Azerbaijan",
       subtitle: "Ancient Silk Road caravanserai, bubbling mud volcanoes, and snow-crowned mountain peaks.",
       bakuName: "Baku & Old City",
       bakuDesc: "UNESCO Icherisheher fortress, Flame Towers, and Caspian seaside boulevard.",
@@ -300,7 +300,7 @@ export const TRANSLATIONS: Record<LanguageCode, BaseTranslations> = {
       viewTours: "View Regional Tours",
     },
     reviews: {
-      badge: "Traveler Endorsements",
+      badge: "Traveler Reviews",
       title: "What Our Guests Say",
       subtitle: "Over 500+ five-star reviews across TripAdvisor, Google, and independent travel blogs.",
       ratingText: "4.9 / 5.0 Average Traveler Rating",
@@ -321,7 +321,7 @@ export const TRANSLATIONS: Record<LanguageCode, BaseTranslations> = {
       a5: "Our certified e-Visa team handles expedited government filing within 3 hours, as well as standard 3-business-day processing.",
     },
     footer: {
-      desc: "Boutique private tours, verified airport transfers, and 3-hour expedited e-Visas across Azerbaijan.",
+      desc: "Private and small-group tours, airport transfers, and 3-hour expedited e-Visas across Azerbaijan.",
       quickLinks: "Quick Navigation",
       contact: "Contact Operations",
       rights: `All rights reserved. ${CURRENT_BRAND.legalName}.`,
@@ -347,7 +347,7 @@ export const TRANSLATIONS: Record<LanguageCode, BaseTranslations> = {
       phonePlaceholder: "e.g. +44 7123 456789",
       ratePerGroup: "Rate per group:",
       approxLocal: "Approx. local rate:",
-      submitBtn: "Confirm Tour Reservation →",
+      submitBtn: "Confirm Tour Reservation",
       submittingBtn: "Submitting Reservation...",
       confirmedTitle: "Reservation Confirmed!",
       referenceLabel: "Booking Reference:",
@@ -1477,14 +1477,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           }`}
         >
           <div
-            className={`flex items-center gap-3 rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-2xl backdrop-blur-xl border transition-all ${
+            className={`flex items-center gap-3 rounded-xl px-4 py-3 sm:px-5 sm:py-3.5 text-white shadow-card-hover border ${
               toastData.type === "error"
-                ? "bg-slate-900/95 border-red-500/60 shadow-red-950/50 ring-2 ring-red-500/30"
+                ? "bg-slate-900 border-red-500/60 ring-2 ring-red-500/30"
                 : toastData.type === "warning"
-                ? "bg-slate-900/95 border-amber-500/60 shadow-amber-950/50 ring-2 ring-amber-500/30"
+                ? "bg-slate-900 border-amber-500/60 ring-2 ring-amber-500/30"
                 : toastData.type === "info"
-                ? "bg-[#0f3460]/95 border-sky-400/50 shadow-sky-950/50 ring-1 ring-sky-400/30"
-                : "bg-[#0f3460]/95 border-emerald-500/50 shadow-emerald-950/50 ring-1 ring-emerald-500/30"
+                ? "bg-brand-800 border-sky-400/50 ring-1 ring-sky-400/30"
+                : "bg-brand-800 border-emerald-500/50 ring-1 ring-emerald-500/30"
             }`}
           >
             <div
@@ -1504,7 +1504,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
               {toastData.type === "success" && <CheckCircle2 className="h-4 w-4 sm:h-4.5 sm:w-4.5" strokeWidth={2.5} />}
             </div>
 
-            <div className="flex flex-col pr-1">
+            <div className="flex flex-col pe-1">
               <span className="text-xs sm:text-sm font-semibold tracking-normal text-slate-100 leading-snug">
                 {toastData.message}
               </span>
@@ -1514,7 +1514,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={hideToast}
               aria-label="Close notification"
-              className="ml-auto -mr-1 flex h-6 w-6 items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+              className="ms-auto -me-1 flex h-6 w-6 items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors shrink-0"
             >
               <X className="h-4 w-4" />
             </button>

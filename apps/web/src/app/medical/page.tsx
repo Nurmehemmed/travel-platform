@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, MessageCircle, ArrowLeft, Check } from "lucide-react";
+import { MessageCircle, ArrowLeft, Check, Droplets, Mountain, Waves, Stethoscope, Banknote, PlaneLanding, Languages, BedDouble } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -12,7 +12,7 @@ import { CURRENT_BRAND } from "@/lib/brand";
 const PACKAGES = [
   {
     id: "naftalan",
-    icon: "🛁",
+    icon: Droplets,
     image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80",
     days: 5,
     includes: ["Hotel (Naftalan Resort)", "Daily crude oil bath therapy", "Doctor consultations", "Baku ↔ Naftalan transfer", "Breakfast & dinner"],
@@ -20,7 +20,7 @@ const PACKAGES = [
   },
   {
     id: "shahdag",
-    icon: "🏔️",
+    icon: Mountain,
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
     days: 4,
     includes: ["Mountain lodge accommodation", "Guided alpine hikes", "Hydrotherapy & sauna access", "Baku → Shahdag transfer", "Half-board meals"],
@@ -28,7 +28,7 @@ const PACKAGES = [
   },
   {
     id: "thermal",
-    icon: "♨️",
+    icon: Waves,
     image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80",
     days: 3,
     includes: ["Nakhchivan thermal springs", "Hot spring pool sessions", "Traditional Azerbaijani spa", "Transfer from Baku (flight)", "Hotel accommodation"],
@@ -44,7 +44,7 @@ export default function MedicalTourismPage() {
   const title    = language === "AZ" ? "Sağlık & Wellness Paketləri" : language === "RU" ? "Оздоровление в Азербайджане" : language === "AR" ? "السياحة الصحية والعلاجية" : "Health & Wellness in Azerbaijan";
   const subtitle = language === "AZ" ? "Naftalanın neft terapiyasından Şahdağ sağlamlıq retreatına qədər — unikal Azərbaycan wellness paketləri." : language === "RU" ? "От уникальных нефтяных ванн Нафталана до горного велнеса Шахдага." : language === "AR" ? "من حمامات النفط الفريدة في نفطلان إلى الهواء الجبلي في شهداغ." : "From Naftalan crude oil baths to Shahdag mountain wellness — unique Azerbaijan health packages.";
   const daysLabel = language === "AZ" ? "gün" : language === "RU" ? "дней" : language === "AR" ? "أيام" : "Days";
-  const bookBtn  = language === "AZ" ? "WhatsApp ilə Sifariş" : language === "RU" ? "Забронировать" : language === "AR" ? "احجز الآن" : "Book via WhatsApp";
+  const bookBtn  = language === "AZ" ? "WhatsApp ilə Sifariş" : language === "RU" ? "Забронировать" : language === "AR" ? "احجز الآن" : "Request Package via WhatsApp";
   const backHome = language === "AZ" ? "Əsas Səhifə" : language === "RU" ? "Главная" : language === "AR" ? "الرئيسية" : "Back to Home";
 
   const pkgNames = [
@@ -60,17 +60,17 @@ export default function MedicalTourismPage() {
   ];
 
   const whyPoints = [
-    { icon: "🏥", text: language === "AZ" ? "JCI sertifikatlı tibb müəssisələri" : language === "RU" ? "Клиники с сертификатом JCI" : language === "AR" ? "مرافق طبية معتمدة من JCI" : "JCI-accredited medical facilities" },
-    { icon: "💰", text: language === "AZ" ? "Avropadan 60-80% ucuz" : language === "RU" ? "На 60–80% дешевле, чем в Европе" : language === "AR" ? "أرخص بنسبة 60-80% من أوروبا" : "60–80% lower cost than European clinics" },
-    { icon: "🛫", text: language === "AZ" ? "Birbaşa reyslərlə əlçatımlı" : language === "RU" ? "Прямые рейсы из многих стран" : language === "AR" ? "رحلات مباشرة من دول عديدة" : "Direct flights from many countries" },
-    { icon: "🌐", text: language === "AZ" ? "Ərəbcə & rusca danışan heyət" : language === "RU" ? "Русскоязычный персонал" : language === "AR" ? "طاقم طبي ناطق بالعربية" : "Arabic & Russian-speaking staff" },
-    { icon: "🏨", text: language === "AZ" ? "Premium hamısı daxil paketlər" : language === "RU" ? "Пакеты «всё включено»" : language === "AR" ? "باقات شاملة فاخرة" : "All-inclusive premium packages" },
+    { icon: Stethoscope, text: language === "AZ" ? "JCI sertifikatlı tibb müəssisələri" : language === "RU" ? "Клиники с сертификатом JCI" : language === "AR" ? "مرافق طبية معتمدة من JCI" : "JCI-accredited medical facilities" },
+    { icon: Banknote, text: language === "AZ" ? "Avropadan 60-80% ucuz" : language === "RU" ? "На 60–80% дешевле, чем в Европе" : language === "AR" ? "أرخص بنسبة 60-80% من أوروبا" : "60–80% lower cost than European clinics" },
+    { icon: PlaneLanding, text: language === "AZ" ? "Birbaşa reyslərlə əlçatımlı" : language === "RU" ? "Прямые рейсы из многих стран" : language === "AR" ? "رحلات مباشرة من دول عديدة" : "Direct flights from many countries" },
+    { icon: Languages, text: language === "AZ" ? "Ərəbcə & rusca danışan heyət" : language === "RU" ? "Русскоязычный персонал" : language === "AR" ? "طاقم طبي ناطق بالعربية" : "Arabic & Russian-speaking staff" },
+    { icon: BedDouble, text: language === "AZ" ? "Premium hamısı daxil paketlər" : language === "RU" ? "Пакеты «всё включено»" : language === "AR" ? "باقات شاملة فاخرة" : "All-inclusive premium packages" },
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen bg-surface-sky">
       {/* Navbar */}
-      <header className="sticky top-0 z-50 bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10">
+      <header className="sticky top-0 z-50 bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10">
         <div className="container-section flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <BrandLogo variant="light" />
@@ -83,13 +83,9 @@ export default function MedicalTourismPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative py-24 overflow-hidden text-center" style={{ backgroundColor: "#0f3460" }}>
-        <div className="absolute inset-0 opacity-15">
-          <div className="absolute top-0 right-0 h-96 w-96 rounded-full" style={{ backgroundColor: "#f59e0b", filter: "blur(100px)" }} />
-          <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full" style={{ backgroundColor: "#22c55e", filter: "blur(80px)" }} />
-        </div>
+      <section className="relative py-24 overflow-hidden text-center bg-brand-800">
         <div className="container-section relative z-10 max-w-3xl mx-auto">
-          <span className="inline-block rounded-full px-4 py-1.5 text-xs font-bold tracking-widest mb-6" style={{ backgroundColor: "rgba(245,158,11,0.2)", color: "#f59e0b" }}>
+          <span className="inline-block rounded-full px-4 py-1.5 text-xs font-bold tracking-widest mb-6 bg-accent-500/20 text-accent-500">
             {badge}
           </span>
           <h1 className="font-display text-5xl md:text-6xl font-black text-white leading-tight mb-6">{title}</h1>
@@ -97,8 +93,7 @@ export default function MedicalTourismPage() {
           <a
             href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'm interested in a Medical / Wellness tourism package in Azerbaijan.`)}`}
             target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold text-sm hover:opacity-90 hover:scale-105 transition-all shadow-lg"
-            style={{ backgroundColor: "#f59e0b", color: "#061225" }}
+            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold text-sm bg-accent-500 text-brand-900 hover:bg-accent-400 transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
             {bookBtn}
@@ -107,12 +102,12 @@ export default function MedicalTourismPage() {
       </section>
 
       {/* Why points strip */}
-      <section className="py-10" style={{ backgroundColor: "#071d3b" }}>
+      <section className="py-10 bg-brand-900">
         <div className="container-section">
           <div className="flex flex-wrap justify-center gap-3">
             {whyPoints.map((pt, i) => (
               <div key={i} className="flex items-center gap-2.5 rounded-full bg-white/5 border border-white/10 px-5 py-3 text-sm text-white/70">
-                <span>{pt.icon}</span><span>{pt.text}</span>
+                <pt.icon className="h-4 w-4 text-accent-400 shrink-0" /><span>{pt.text}</span>
               </div>
             ))}
           </div>
@@ -128,12 +123,11 @@ export default function MedicalTourismPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {PACKAGES.map((pkg, i) => (
-              <div key={pkg.id} className="rounded-2xl overflow-hidden bg-white shadow-card border border-slate-100 flex flex-col hover:-translate-y-1 transition-transform duration-300">
-                <div className="relative h-52 overflow-hidden">
-                  <Image src={pkg.image} alt={pkgNames[i] ?? ""} fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover" }} className="object-cover" />
+              <div key={pkg.id} className="rounded-2xl overflow-hidden bg-white shadow-card border border-slate-100 flex flex-col hover:shadow-card-hover transition-shadow duration-200">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image src={pkg.image} alt={pkgNames[i] ?? ""} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute top-3 left-3 text-3xl">{pkg.icon}</div>
-                  <div className="absolute bottom-3 right-3 rounded-full bg-white/20 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-white">{pkg.days} {daysLabel}</div>
+                                    <div className="absolute bottom-3 end-3 rounded-full bg-brand-900/80 px-3 py-1 text-xs font-semibold text-white">{pkg.days} {daysLabel}</div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <h3 className="font-display text-xl font-bold text-slate-900 mb-2">{pkgNames[i]}</h3>
@@ -154,8 +148,7 @@ export default function MedicalTourismPage() {
                     <a
                       href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'm interested in the "${pkgNames[i]}" wellness package (${pkg.days} days, from $${pkg.priceFrom}).`)}`}
                       target="_blank" rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold text-white hover:opacity-90 transition-all"
-                      style={{ backgroundColor: "#0f3460" }}
+                      className="flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold text-white bg-brand-800 hover:bg-brand-700 transition-colors"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />{bookBtn}
                     </a>
@@ -168,27 +161,26 @@ export default function MedicalTourismPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 text-center" style={{ backgroundColor: "#0f3460" }}>
+      <section className="py-16 text-center bg-brand-800">
         <div className="container-section max-w-2xl mx-auto">
           <h2 className="font-display text-3xl font-bold text-white mb-4">
             {language === "AZ" ? "Fərdi Proqram İstəyirsiniz?" : language === "RU" ? "Нужна индивидуальная программа?" : language === "AR" ? "هل تريد برنامجاً مخصصاً؟" : "Need a Custom Programme?"}
           </h2>
           <p className="text-white/60 mb-8 text-sm">
-            {language === "AZ" ? "Komandamız sağlamlıq hədəflərinizə uyğun paket hazırlayacaq." : language === "RU" ? "Наша команда составит программу под ваши цели." : language === "AR" ? "سيقوم فريقنا بإعداد برنامج يناسب أهدافك." : "Our team will craft a package tailored to your health goals."}
+            {language === "AZ" ? "Komandamız sağlamlıq hədəflərinizə uyğun paket hazırlayacaq." : language === "RU" ? "Наша команда составит программу под ваши цели." : language === "AR" ? "سيقوم فريقنا بإعداد برنامج يناسب أهدافك." : "Our team will build a package around your health goals."}
           </p>
           <a
             href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent("Hello! I'd like a custom Medical Tourism programme in Azerbaijan.")}`}
             target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold text-sm hover:opacity-90 hover:scale-105 transition-all shadow-lg"
-            style={{ backgroundColor: "#f59e0b", color: "#061225" }}
+            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold text-sm bg-accent-500 text-brand-900 hover:bg-accent-400 transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
-            {language === "AZ" ? "WhatsApp ilə Əlaqə" : language === "RU" ? "Написать в WhatsApp" : language === "AR" ? "تواصل عبر واتساب" : "Contact via WhatsApp"}
+            {language === "AZ" ? "WhatsApp ilə Əlaqə" : language === "RU" ? "Написать в WhatsApp" : language === "AR" ? "تواصل عبر واتساب" : "Ask a Specialist on WhatsApp"}
           </a>
         </div>
       </section>
 
-      <footer className="py-8 text-center text-xs text-white/40" style={{ backgroundColor: "#061225" }}>
+      <footer className="py-8 text-center text-xs text-white/40 bg-brand-900">
         <Link href="/" className="hover:text-white/80 transition-colors">© {CURRENT_BRAND.name} · {new Date().getFullYear()} · All rights reserved</Link>
       </footer>
     </div>

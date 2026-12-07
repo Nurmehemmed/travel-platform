@@ -89,7 +89,7 @@ export function TransferPolicyModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 md:p-6 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 md:p-6 bg-slate-950/70 backdrop-blur-sm">
       <div className="relative flex flex-col w-full max-w-3xl h-[90vh] max-h-[720px] rounded-2xl bg-white shadow-2xl border border-sky-100 overflow-hidden">
         {/* ═══════════════════════════════════════════════════════ MODAL HEADER */}
         <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0f3460] to-[#1a4478] text-white shrink-0">

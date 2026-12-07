@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, ArrowRight, Compass } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import { useLanguage, LanguageCode } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
 
@@ -72,39 +72,30 @@ export default function FloatingCustomItinerary() {
   return (
     <aside
       aria-label="Interactive Custom Itinerary Planner"
-      className="fixed bottom-4 sm:bottom-6 left-3 sm:left-6 z-40 print:hidden transition-all duration-300 pointer-events-auto animate-fade-in"
+      className="fixed bottom-4 sm:bottom-6 start-3 sm:start-6 z-40 print:hidden transition-all duration-300 pointer-events-auto animate-fade-in"
     >
       <Link
         href="/custom-itinerary"
         aria-label="Build your custom private Azerbaijan and Caucasus itinerary"
-        className="group relative flex items-center rounded-full p-1.5 sm:pl-2.5 sm:pr-4 sm:py-2 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:scale-105 active:scale-95 border border-amber-400/40 hover:border-amber-300 bg-[#0f3460]/95 hover:bg-[#133e73] text-white"
-        style={{
-          boxShadow:
-            "0 12px 35px -5px rgba(15, 52, 96, 0.6), 0 0 20px -5px rgba(245, 158, 11, 0.35)",
-        }}
+        className="group relative flex items-center rounded-full p-1.5 sm:ps-2.5 sm:pe-4 sm:py-2 shadow-lg transition-colors duration-200 border border-accent-400/40 hover:border-accent-300 bg-brand-800 hover:bg-brand-700 text-white"
       >
-        {/* Glowing Icon Container */}
-        <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold shadow-md transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
-          <Sparkles className="h-4 w-4" />
-          <span className="absolute -top-0.5 -right-0.5 flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-200 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
-          </span>
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-500 text-brand-900">
+          <Compass className="h-4 w-4" />
         </div>
 
         {/* Text Details - Visible on sm screens and up */}
-        <div className="hidden sm:flex flex-col text-left leading-none sm:ml-2">
+        <div className="hidden sm:flex flex-col text-start leading-none sm:ms-2">
           <span className="text-[9px] font-bold uppercase tracking-wider text-amber-300/90">
             {t.subtitle}
           </span>
           <span className="text-xs sm:text-sm font-black text-white sm:mt-0.5 flex items-center gap-1">
             {t.title}
-            <ArrowRight className="h-3 w-3 text-amber-400 transition-transform duration-200 group-hover:translate-x-1" />
+            <ArrowRight className="h-3 w-3 text-accent-400 rtl:rotate-180 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
           </span>
         </div>
 
         {/* Builder Badge (hidden on smallest screens) */}
-        <span className="hidden sm:inline-block ml-1 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">
+        <span className="hidden sm:inline-block ms-1 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">
           {t.badge}
         </span>
       </Link>

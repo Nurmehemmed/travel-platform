@@ -10,9 +10,7 @@ import {
   MessageCircle,
   ChevronDown,
   ChevronUp,
-  Sparkles,
   MapPin,
-  Globe,
   Plane,
   ShieldCheck,
   Compass,
@@ -323,13 +321,11 @@ export const HomeTransferPromo: React.FC = () => {
       : packages.filter((p) => p.countryKey === activeCountry);
 
   return (
-    <section id="combo-tours" className="py-20" style={{ backgroundColor: "#0b2246" }}>
+    <section id="combo-tours" className="py-20 bg-brand-900">
       <div className="container-section">
-        {/* Section Header */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-3 backdrop-blur-md" style={{ backgroundColor: "rgba(245, 158, 11, 0.15)", border: "1px solid rgba(245, 158, 11, 0.3)" }}>
-            <Globe className="h-3.5 w-3.5 text-[#f59e0b]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-[#f59e0b]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-2xl">
+            <p className="section-label mb-2 text-accent-400">
               {language === "AZ"
                 ? "REGİONAL KOMBİNASİYA TURLARI"
                 : language === "RU"
@@ -337,46 +333,42 @@ export const HomeTransferPromo: React.FC = () => {
                 : language === "AR"
                 ? "جولات كومبو الإقليمية"
                 : "REGIONAL COMBO JOURNEYS"}
-            </span>
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-3 tracking-tight">
+              {language === "AZ"
+                ? "Çox Ölkəli Kombinasiya Paketləri"
+                : language === "RU"
+                ? "Многострановые комбо-туры"
+                : language === "AR"
+                ? "باقات جولات متعددة الدول"
+                : "Multi-Country Combo Packages"}
+            </h2>
+            <p className="text-white/75 text-sm sm:text-base leading-relaxed">
+              {language === "AZ"
+                ? "Azərbaycanı Gürcüstan, Özbəkistan və Türkiyə ilə birləşdirən eksklüziv səyahət paketləri — şəxsi sürücü, uçuş koordinasiyası və butik otellər daxil olmaqla."
+                : language === "RU"
+                ? "Эксклюзивные маршруты, объединяющие Азербайджан с Грузией, Узбекистаном и Турцией — персональные трансферы, авиабилеты и проверенные отели «под ключ»."
+                : language === "AR"
+                ? "رحلات سياحية خاصة تجمع أذربيجان مع جورجيا وأوزبكستان وتركيا بكل سلاسة وراحة، مع سائق خاص وأفضل الفنادق وتنسيق الرحلات كاملاً."
+                : "Cross-border itineraries uniting Azerbaijan with Georgia, Uzbekistan, and Turkey — with private chauffeur, flight transfers, and vetted boutique hotels."}
+            </p>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            {language === "AZ"
-              ? "Çox Ölkəli Kombinasiya Paketləri"
-              : language === "RU"
-              ? "Многострановые комбо-туры"
-              : language === "AR"
-              ? "باقات جولات متعددة الدول"
-              : "Multi-Country Combo Packages"}
-          </h2>
-
-          <p className="text-white/70 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            {language === "AZ"
-              ? "Azərbaycanı Gürcüstan, Özbəkistan və Türkiyə ilə birləşdirən eksklüziv səyahət paketləri — şəxsi sürücü, uçuş koordinasiyası və butik otellər daxil olmaqla."
-              : language === "RU"
-              ? "Эксклюзивные маршруты, объединяющие Азербайджан с Грузией, Узбекистаном и Турцией — персональные трансферы, авиабилеты и проверенные отели «под ключ»."
-              : language === "AR"
-              ? "رحلات سياحية خاصة تجمع أذربيجان مع جورجيا وأوزبكستان وتركيا بكل سلاسة وراحة، مع سائق خاص وأفضل الفنادق وتنسيق الرحلات كاملاً."
-              : "Seamless cross-border journeys uniting Azerbaijan with Georgia, Uzbekistan, and Turkey — complete with VIP private chauffeur, flights, and handpicked boutique hotels."}
-          </p>
-
-          {/* Country Filter Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {[
-              { id: "all", label: language === "AZ" ? "Bütün Ölkələr (3)" : language === "RU" ? "Все направления (3)" : language === "AR" ? "جميع الدول (3)" : "All Destinations (3)", icon: "🌐" },
-              { id: "georgia", label: language === "AZ" ? "🇬🇪 Gürcüstan" : language === "RU" ? "🇬🇪 Грузия" : language === "AR" ? "🇬🇪 جورجيا" : "🇬🇪 Georgia", icon: "🇬🇪" },
-              { id: "uzbekistan", label: language === "AZ" ? "🇺🇿 Özbəkistan" : language === "RU" ? "🇺🇿 Узбекистан" : language === "AR" ? "🇺🇿 أوزبكستان" : "🇺🇿 Uzbekistan", icon: "🇺🇿" },
-              { id: "turkey", label: language === "AZ" ? "🇹🇷 Türkiyə" : language === "RU" ? "🇹🇷 Турция" : language === "AR" ? "🇹🇷 تركيا" : "🇹🇷 Turkey", icon: "🇹🇷" },
+              { id: "all", label: language === "AZ" ? "Bütün Ölkələr (3)" : language === "RU" ? "Все направления (3)" : language === "AR" ? "جميع الدول (3)" : "All Destinations (3)" },
+              { id: "georgia", label: language === "AZ" ? "Gürcüstan" : language === "RU" ? "Грузия" : language === "AR" ? "جورجيا" : "Georgia" },
+              { id: "uzbekistan", label: language === "AZ" ? "Özbəkistan" : language === "RU" ? "Узбекистан" : language === "AR" ? "أوزبكستان" : "Uzbekistan" },
+              { id: "turkey", label: language === "AZ" ? "Türkiyə" : language === "RU" ? "Турция" : language === "AR" ? "تركيا" : "Turkey" },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveCountry(tab.id as CountryFilter)}
-                className="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
-                style={
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer border ${
                   activeCountry === tab.id
-                    ? { backgroundColor: "#f59e0b", color: "#061225", boxShadow: "0 4px 14px rgba(245, 158, 11, 0.4)" }
-                    : { backgroundColor: "rgba(255, 255, 255, 0.08)", color: "#ffffff", border: "1px solid rgba(255, 255, 255, 0.15)" }
-                }
+                    ? "bg-accent-500 text-brand-900 border-accent-500"
+                    : "bg-white/10 text-white border-white/15 hover:bg-white/15"
+                }`}
               >
                 {tab.label}
               </button>
@@ -384,8 +376,7 @@ export const HomeTransferPromo: React.FC = () => {
           </div>
         </div>
 
-        {/* 3 Combo Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {filteredPackages.map((pkg) => {
             const isExpanded = expandedId === pkg.id;
 
@@ -394,78 +385,61 @@ export const HomeTransferPromo: React.FC = () => {
             return (
               <div
                 key={pkg.id}
-                className="group relative rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-2xl"
-                style={{
-                  border: "1px solid rgba(255,255,255,0.14)",
-                  backgroundColor: "rgba(15, 34, 64, 0.85)",
-                  backdropFilter: "blur(12px)",
-                }}
+                className="group relative rounded-2xl overflow-hidden flex flex-col border border-white/15 bg-brand-800 shadow-card transition-colors duration-200 hover:border-accent-400/50"
               >
-                {/* Hero Image */}
-                <div className="relative h-56 w-full overflow-hidden">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <Image
                     src={pkg.image}
                     alt={pkg.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    style={{ objectFit: "cover" }}
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b2246] via-[#0b2246]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-800 via-brand-800/35 to-transparent" />
 
-                  {/* Top Badges */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-                    <span
-                      className="rounded-full px-3 py-1 text-[11px] font-bold text-[#061225] shadow-md"
-                      style={{ backgroundColor: "#f59e0b" }}
-                    >
+                  <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between pointer-events-none">
+                    <span className="rounded-full bg-accent-500 px-3 py-1 text-[11px] font-bold text-brand-900">
                       {pkg.badge}
                     </span>
-                    <span className="rounded-full bg-black/60 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] font-semibold text-white flex items-center gap-1.5">
-                      <Clock className="h-3 w-3 text-[#f59e0b]" />
+                    <span className="rounded-full bg-brand-900/85 border border-white/15 px-3 py-1 text-[11px] font-semibold text-white flex items-center gap-1.5">
+                      <Clock className="h-3 w-3 text-accent-400" />
                       {pkg.days} {language === "AZ" ? "Gün" : language === "RU" ? "дней" : language === "AR" ? "أيام" : "Days"} / {pkg.nights} {language === "AZ" ? "Gecə" : language === "RU" ? "ночей" : language === "AR" ? "ليال" : "Nights"}
                     </span>
                   </div>
 
-                  {/* Bottom Country Pair Strip */}
-                  <div className="absolute bottom-3 left-3.5 flex items-center gap-2">
-                    <span className="text-xl drop-shadow-md">{pkg.flags}</span>
-                    <span className="text-xs font-bold text-white tracking-wide uppercase px-2.5 py-0.5 rounded bg-black/50 backdrop-blur-sm border border-white/20">
+                  <div className="absolute bottom-3 start-3.5 flex items-center gap-2">
+                    <span className="text-xs font-bold text-white tracking-wide uppercase px-2.5 py-0.5 rounded bg-brand-900/80 border border-white/15">
                       {pkg.countryName}
                     </span>
                   </div>
                 </div>
 
-                {/* Card Content Body */}
-                <div className="p-6 flex flex-col flex-1">
-                  <h3 className="font-display text-xl font-bold text-white mb-1.5 group-hover:text-[#f59e0b] transition-colors leading-snug">
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="font-display text-xl font-bold text-white mb-1.5 group-hover:text-accent-400 transition-colors leading-snug">
                     {pkg.title}
                   </h3>
 
-                  <div className="flex items-center gap-1.5 text-xs text-white/60 mb-4">
-                    <MapPin className="h-3.5 w-3.5 text-[#f59e0b] shrink-0" />
+                  <div className="flex items-center gap-1.5 text-xs text-white/65 mb-4">
+                    <MapPin className="h-3.5 w-3.5 text-accent-400 shrink-0" />
                     <span className="line-clamp-1">{pkg.route}</span>
                   </div>
 
-                  {/* Highlights Bullet List */}
                   <div className="space-y-2 mb-5">
                     {pkg.highlights.map((item, idx) => (
                       <div key={idx} className="flex items-start gap-2 text-xs text-white/80">
-                        <Check className="h-3.5 w-3.5 text-[#f59e0b] shrink-0 mt-0.5" />
+                        <Check className="h-3.5 w-3.5 text-accent-400 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </div>
                     ))}
                   </div>
 
-                  {/* Expandable Daily Itinerary Accordion */}
                   <div className="mb-5">
                     <button
                       onClick={() => setExpandedId(isExpanded ? null : pkg.id)}
-                      className="w-full flex items-center justify-between py-2 px-3 rounded-lg text-xs font-semibold text-white/80 hover:text-white transition-colors cursor-pointer"
-                      style={{ backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}
+                      className="w-full flex items-center justify-between py-2 px-3 rounded-lg text-xs font-semibold text-white/85 hover:text-white bg-white/[0.06] border border-white/10 transition-colors cursor-pointer"
                     >
                       <span className="flex items-center gap-1.5">
-                        <Compass className="h-3.5 w-3.5 text-[#f59e0b]" />
+                        <Compass className="h-3.5 w-3.5 text-accent-400" />
                         {language === "AZ"
                           ? isExpanded ? "Marşrut detallarını gizlət" : "Gündəlik proqramı göstər"
                           : language === "RU"
@@ -478,41 +452,36 @@ export const HomeTransferPromo: React.FC = () => {
                     </button>
 
                     {isExpanded && (
-                      <div
-                        className="mt-3 space-y-2.5 p-3 rounded-xl border text-xs"
-                        style={{ backgroundColor: "rgba(0,0,0,0.3)", borderColor: "rgba(255,255,255,0.1)" }}
-                      >
+                      <div className="mt-3 space-y-2.5 p-3 rounded-xl border border-white/10 bg-brand-900/60 text-xs">
                         {pkg.itinerary.map((stop, sIdx) => (
-                          <div key={sIdx} className="border-l-2 border-[#f59e0b] pl-3 py-0.5">
-                            <p className="font-bold text-[#f59e0b] text-[11px] uppercase tracking-wide">
+                          <div key={sIdx} className="border-s-2 border-accent-500 ps-3 py-0.5">
+                            <p className="font-bold text-accent-400 text-[11px] uppercase tracking-wide">
                               {stop.day}: {stop.title}
                             </p>
-                            <p className="text-white/70 text-[11px] mt-0.5 leading-relaxed">{stop.desc}</p>
+                            <p className="text-white/75 text-[11px] mt-0.5 leading-relaxed">{stop.desc}</p>
                           </div>
                         ))}
                       </div>
                     )}
                   </div>
 
-                  {/* Trust Micro-Badges */}
-                  <div className="flex flex-wrap items-center gap-2 pt-2 pb-4 mb-4 border-t border-white/10 text-[11px] text-white/50">
+                  <div className="flex flex-wrap items-center gap-2 pt-2 pb-4 mb-4 border-t border-white/10 text-[11px] text-white/60">
                     <span className="flex items-center gap-1">
                       <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
                       {language === "AZ" ? "Sürücü daxil" : language === "RU" ? "Водитель вкл." : language === "AR" ? "سائق خاص" : "Chauffeur incl."}
                     </span>
-                    <span>•</span>
+                    <span>·</span>
                     <span className="flex items-center gap-1">
                       <Plane className="h-3.5 w-3.5 text-sky-400" />
-                      {language === "AZ" ? "Sərhəd transferi" : language === "RU" ? "Стыковка границ" : language === "AR" ? "تنسيق الحدود" : "Border transit"}
+                      {language === "AZ" ? "Sərhəd transferi" : language === "RU" ? "Стыковка границ" : language === "AR" ? "تنسيق الحدود" : "Flight transfers"}
                     </span>
-                    <span>•</span>
-                    <span>{language === "AZ" ? "Butik otellər" : language === "RU" ? "Отели 4-5★" : language === "AR" ? "فنادق مختارة" : "Curated hotels"}</span>
+                    <span>·</span>
+                    <span>{language === "AZ" ? "Butik otellər" : language === "RU" ? "Отели 4-5★" : language === "AR" ? "فنادق مختارة" : "4–5★ hotels"}</span>
                   </div>
 
-                  {/* Price & Action Row */}
                   <div className="mt-auto flex items-center justify-between gap-3 pt-3 border-t border-white/10">
                     <div>
-                      <span className="text-[10px] text-white/40 block uppercase tracking-wider">
+                      <span className="text-[10px] text-white/50 block uppercase tracking-wider">
                         {language === "AZ" ? "Adambaşına" : language === "RU" ? "За человека от" : language === "AR" ? "للشخص يبدأ من" : "From / Person"}
                       </span>
                       <div className="flex items-baseline gap-1">
@@ -521,22 +490,19 @@ export const HomeTransferPromo: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      {/* Customize link to itinerary builder */}
                       <Link
                         href={`/custom-itinerary?combo=${pkg.countryKey}`}
-                        className="rounded-full px-3 py-2 text-xs font-semibold text-white/80 hover:text-white transition-colors border border-white/20 hover:border-white/40"
+                        className="rounded-full px-3 py-2 text-xs font-semibold text-white/85 hover:text-white transition-colors border border-white/20 hover:border-white/40"
                         title={language === "AZ" ? "Fərdiləşdir" : language === "RU" ? "Настроить" : language === "AR" ? "تخصيص" : "Customize"}
                       >
                         {language === "AZ" ? "Fərdiləşdir" : language === "RU" ? "Настроить" : language === "AR" ? "تعديل" : "Customize"}
                       </Link>
 
-                      {/* WhatsApp quote request */}
                       <a
                         href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(waText)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-[#061225] transition-all duration-200 hover:opacity-95 hover:scale-105 shadow-md"
-                        style={{ backgroundColor: "#f59e0b" }}
+                        className="flex items-center gap-1.5 rounded-full bg-accent-500 hover:bg-accent-400 px-4 py-2 text-xs font-bold text-brand-900 transition-colors duration-150"
                       >
                         <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                         {language === "AZ" ? "Sorğu ver" : language === "RU" ? "Запросить" : language === "AR" ? "استفسر" : "Inquire"}
@@ -549,60 +515,49 @@ export const HomeTransferPromo: React.FC = () => {
           })}
         </div>
 
-        {/* Grand 4-Country / Bespoke Silk Road Odyssey Banner */}
-        <div
-          className="mt-12 rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-          style={{
-            background: "linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(15, 34, 64, 0.95) 100%)",
-            border: "1px solid rgba(245, 158, 11, 0.35)",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
-          }}
-        >
+        <div className="mt-10 rounded-2xl p-6 sm:p-8 bg-brand-800 border border-accent-500/35 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold text-[#f59e0b] mb-3 bg-black/40 border border-[#f59e0b]/30">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>
-                {language === "AZ"
-                  ? "🇦🇿 🇬🇪 🇺🇿 🇹🇷 Hər 3 Ölkəni Birləşdirin"
-                  : language === "RU"
-                  ? "🇦🇿 🇬🇪 🇺🇿 🇹🇷 Объедините все 3 страны"
-                  : language === "AR"
-                  ? "🇦🇿 🇬🇪 🇺🇿 🇹🇷 اجمع الدول الثلاث معاً"
-                  : "🇦🇿 🇬🇪 🇺🇿 🇹🇷 Combine All 3 Countries"}
-              </span>
-            </div>
+            <p className="section-label text-accent-400 mb-2">
+              {language === "AZ"
+                ? "Hər 3 Ölkəni Birləşdirin"
+                : language === "RU"
+                ? "Объедините все 3 страны"
+                : language === "AR"
+                ? "اجمع الدول الثلاث معاً"
+                : "Combine All 3 Countries"}
+            </p>
 
-            <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2 leading-tight">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2 leading-tight">
               {language === "AZ"
                 ? "Fərdi Çoxölkəli İpək Yolu Səyahəti İstəyirsiniz?"
                 : language === "RU"
                 ? "Хотите индивидуальный маршрут по Шёлковому пути?"
                 : language === "AR"
                 ? "هل ترغب في جولة خاصة تجمع هذه الدول حسب رغبتك؟"
-                : "Looking for a Custom Multi-Country Silk Road Expedition?"}
+                : "Planning a Custom Multi-Country Silk Road Route?"}
             </h3>
 
-            <p className="text-white/70 text-xs sm:text-sm leading-relaxed mb-4">
+            <p className="text-white/75 text-xs sm:text-sm leading-relaxed mb-4">
               {language === "AZ"
                 ? "Azərbaycan, Gürcüstan, Özbəkistan və Türkiyə üzrə istədiyiniz gün sayını, görmək istədiyiniz şəhərləri və nəqliyyat növünü seçin. Səyahət mütəxəssislərimiz 30 dəqiqə ərzində şəxsi təklifinizi hazırlayacaq."
                 : language === "RU"
-                ? "Скомбинируйте Азербайджан, Грузию, Узбекистан и Турцию в один грандиозный тур. Выберите даты, уровень отелей и личный автомобиль — наши консьержи рассчитают индивидуальную программу за 30 минут."
+                ? "Скомбинируйте Азербайджан, Грузию, Узбекистан и Турцию в один маршрут. Выберите даты, уровень отелей и личный автомобиль — наши консьержи рассчитают индивидуальную программу за 30 минут."
                 : language === "AR"
                 ? "اجمع بين أذربيجان وجورجيا وأوزبكستان وتركيا في رحلة واحدة متكاملة. حدد عدد الأيام والفنادق المفضلة، وسيقوم فريقنا بتصميم خطة الرحلة المخصصة لك في غضون 30 دقيقة."
-                : "Combine Azerbaijan, Georgia, Uzbekistan, and Turkey into an epic cross-continental voyage. Pick your exact duration, boutique stays, and VIP chauffeurs — our Silk Road travel designers prepare a bespoke quotation in 30 minutes."}
+                : "Combine Azerbaijan, Georgia, Uzbekistan, and Turkey into one private itinerary. Pick your trip length, hotel standard, and private vehicles — our Baku planners send an itemized quote within 30 minutes."}
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-white/80">
               <span className="flex items-center gap-1.5">
-                <Check className="h-4 w-4 text-[#f59e0b]" />
-                {language === "AZ" ? "Şəxsi VIP Sürücü və Nəqliyyat" : language === "RU" ? "Индивидуальный VIP-транспорт" : language === "AR" ? "سيارة خاصة مع سائق محترف" : "Private VIP Chauffeur & Transfers"}
+                <Check className="h-4 w-4 text-accent-400" />
+                {language === "AZ" ? "Şəxsi VIP Sürücü və Nəqliyyat" : language === "RU" ? "Индивидуальный VIP-транспорт" : language === "AR" ? "سيارة خاصة مع سائق محترف" : "Private Chauffeur & Transfers"}
               </span>
               <span className="flex items-center gap-1.5">
-                <Check className="h-4 w-4 text-[#f59e0b]" />
+                <Check className="h-4 w-4 text-accent-400" />
                 {language === "AZ" ? "Sərhəd və Uçuş Koordinasiyası" : language === "RU" ? "Координация перелетов и границ" : language === "AR" ? "تنسيق كامل للحدود والطيران" : "Cross-Border & Flight Coordination"}
               </span>
               <span className="flex items-center gap-1.5">
-                <Check className="h-4 w-4 text-[#f59e0b]" />
+                <Check className="h-4 w-4 text-accent-400" />
                 {language === "AZ" ? "24/7 Şəxsi WhatsApp Bələdçisi" : language === "RU" ? "Поддержка 24/7 в WhatsApp" : language === "AR" ? "خدمة كونسيرج 24/7 عبر واتساب" : "24/7 Dedicated Travel Concierge"}
               </span>
             </div>
@@ -611,8 +566,7 @@ export const HomeTransferPromo: React.FC = () => {
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
             <Link
               href="/custom-itinerary?combo=grand"
-              className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-[#061225] transition-all duration-200 hover:scale-105 shadow-xl"
-              style={{ backgroundColor: "#f59e0b" }}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 hover:bg-accent-400 px-6 py-3.5 text-sm font-bold text-brand-900 transition-colors duration-150"
             >
               <span>
                 {language === "AZ"
@@ -623,7 +577,7 @@ export const HomeTransferPromo: React.FC = () => {
                   ? "صمم خطة رحلتك المخصصة"
                   : "Build Custom Itinerary"}
               </span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </Link>
 
             <a
@@ -632,7 +586,7 @@ export const HomeTransferPromo: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white/90 hover:text-white transition-colors bg-white/10 hover:bg-white/20 border border-white/20"
             >
-              <MessageCircle className="h-4 w-4 text-[#f59e0b]" />
+              <MessageCircle className="h-4 w-4 text-accent-400" />
               <span>
                 {language === "AZ"
                   ? "Mütəxəssislə Əlaqə"

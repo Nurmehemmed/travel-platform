@@ -6,7 +6,7 @@ export const TRANSFER_PAGE_TRANSLATIONS: Record<LanguageCode, TransferPageTransl
   EN: {
     headerBadge: "Airport Transfer",
     heroBadge: "24/7 Flight-Monitored Chauffeur Service",
-    heroTitle: "Seamless Airport Transfers in Azerbaijan",
+    heroTitle: "Fixed-Rate Airport Transfers in Azerbaijan",
     heroDesc:
       "Fixed-rate, reliable airport pick-up and drop-off across Baku (GYD) and Ganja (GJA). Free 60-minute wait time with real-time flight tracking.",
     back: "Back",

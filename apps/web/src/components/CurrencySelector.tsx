@@ -61,7 +61,7 @@ export function CurrencySelector({
 
       {isOpen && (
         <div
-          className="absolute end-0 top-full mt-2 w-44 max-w-[calc(100vw-2rem)] rounded-2xl p-1.5 shadow-2xl z-50 animate-scale-up border"
+          className="absolute end-0 top-full mt-2 w-44 max-w-[calc(100vw-2rem)] rounded-2xl p-1.5 shadow-2xl z-50 border"
           style={{
             backgroundColor: isDark ? "#0f3460" : "#ffffff",
             borderColor: isDark ? "rgba(255,255,255,0.15)" : "#e2e8f0",

@@ -349,14 +349,14 @@ export default function CustomItineraryClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f0f9ff] text-slate-900 pb-20">
+    <div className="min-h-screen bg-surface-sky text-slate-900 pb-20">
       {/* ═══════════════════════════════════════════════════════ NAVBAR */}
       <header
         dir={isRtl ? "rtl" : "ltr"}
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-[#0f3460] border-b border-transparent shadow-none"
+            ? "bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10"
+            : "bg-brand-800 border-b border-transparent shadow-none"
         }`}
       >
         <div className="container-section flex h-16 items-center justify-between gap-3">
@@ -382,19 +382,14 @@ export default function CustomItineraryClient() {
       </header>
 
       {/* ── Hero Title ── */}
-      <section className="bg-gradient-to-b from-[#0a203d] via-[#0f3460] to-[#0f3460] text-white py-12 sm:py-16 border-b border-white/10 relative overflow-hidden">
-        {/* Ambient Glowing Blobs */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -top-10 -right-10 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="container-section text-center max-w-3xl mx-auto relative z-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-3.5 shadow-sm backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
-            <span>{tItinerary.badge}</span>
+      <section className="bg-brand-800 text-white py-12 sm:py-16 border-b border-white/10">
+        <div className="container-section text-center max-w-3xl mx-auto">
+          <span className="inline-block section-label text-accent-400 mb-3.5">
+            {tItinerary.badge}
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
             {tItinerary.heroTitle}{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-200 to-amber-400">
+            <span className="text-accent-400">
               {tItinerary.heroHighlight}
             </span>
           </h1>
@@ -457,7 +452,7 @@ export default function CustomItineraryClient() {
       <main className="container-section max-w-4xl mx-auto">
         {/* ── STEP 1: DURATION & TRAVELERS ── */}
         {step === 1 && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-md animate-scale-up space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-md space-y-6">
             <div>
               <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
                 {tItinerary.step1Title}
@@ -576,7 +571,7 @@ export default function CustomItineraryClient() {
 
         {/* ── STEP 2: DESTINATIONS & THEMES ── */}
         {step === 2 && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-md animate-scale-up space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-md space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
@@ -663,7 +658,7 @@ export default function CustomItineraryClient() {
 
         {/* ── STEP 3: HOTELS & VEHICLES ── */}
         {step === 3 && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-md animate-scale-up space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-md space-y-6">
             <div>
               <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
                 {tItinerary.step3Title}
@@ -849,7 +844,7 @@ export default function CustomItineraryClient() {
 
         {/* ── STEP 4: SUCCESS / CONFIRMATION ── */}
         {step === 4 && (
-          <div className="bg-white rounded-3xl p-8 sm:p-12 border border-sky-100 shadow-xl text-center max-w-xl mx-auto animate-scale-up">
+          <div className="bg-white rounded-3xl p-8 sm:p-12 border border-sky-100 shadow-xl text-center max-w-xl mx-auto">
             <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-6">
               <CheckCircle2 className="h-10 w-10" />
             </div>

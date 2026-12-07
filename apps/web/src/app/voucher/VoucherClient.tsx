@@ -132,10 +132,9 @@ export default function VoucherClient() {
       />
 
       {/* Main Luxury Voucher Card */}
-      <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200/80 print:shadow-none print:border-none print:rounded-none print:max-w-full print-avoid-break">
+      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-card-hover overflow-hidden border border-slate-200/80 print:shadow-none print:border-none print:rounded-none print:max-w-full print-avoid-break">
         {/* Voucher Header Banner */}
         <div className="bg-[#0f3460] text-white p-8 sm:p-10 relative overflow-hidden border-b-4 border-amber-500 print:p-5 print:border-b-2">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
@@ -156,7 +155,7 @@ export default function VoucherClient() {
             </div>
 
             {/* Reference Badge & QR Code */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-right flex items-center sm:flex-col sm:items-end justify-between sm:justify-center gap-2 print:border-white/30">
+            <div className="bg-white/10 rounded-2xl p-4 border border-white/20 text-end flex items-center sm:flex-col sm:items-end justify-between sm:justify-center gap-2 print:border-white/30">
               <div>
                 <span className="text-[11px] uppercase tracking-wider text-amber-300 font-semibold block">Booking Reference</span>
                 <span className="font-mono text-xl sm:text-2xl font-black text-white tracking-wider">{bookingRef}</span>

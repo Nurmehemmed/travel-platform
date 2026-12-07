@@ -6,6 +6,7 @@
  */
 
 import { CURRENT_BRAND } from "./brand";
+import { logger } from "./logger";
 
 export interface EmailOptions {
   to: string;
@@ -19,7 +20,7 @@ export async function sendTransactionalEmail(options: EmailOptions): Promise<boo
   const fromEmail = process.env.FROM_EMAIL || `${CURRENT_BRAND.name} Support <noreply@${CURRENT_BRAND.domain}>`;
 
   if (!apiKey) {
-    console.log(`[Email Dispatcher] (RESEND_API_KEY not configured): Would email "${subject}" to ${to}`);
+    logger.debug(`[Email Dispatcher] (RESEND_API_KEY not configured): Would email "${subject}" to ${to}`);
     return false;
   }
 

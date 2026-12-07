@@ -27,7 +27,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
   };
 
   return (
-    <div style={{ backgroundColor: "#f0f9ff" }} className="py-10">
+    <div className="bg-surface-sky py-10">
       <div className="container-section">
         <form
           onSubmit={handleSearchSubmit}
@@ -56,8 +56,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
           </div>
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-xl px-5 sm:px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 cursor-pointer shrink-0 shadow-sm"
-            style={{ backgroundColor: "#0f3460" }}
+            className="flex items-center justify-center gap-2 rounded-xl bg-brand-800 hover:bg-brand-700 px-5 sm:px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 cursor-pointer shrink-0 shadow-sm"
           >
             <Search className="h-4 w-4" />
             <span>{t.nav.tours}</span>

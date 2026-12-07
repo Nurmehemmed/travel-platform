@@ -18,13 +18,13 @@ export const HomeFaq: React.FC<HomeFaqProps> = ({
   const { settings: siteConfig } = useSiteSettings();
 
   return (
-<section id="faq" className="py-24" style={{ backgroundColor: "#faf6f0" }}>
+<section id="faq" className="py-24 bg-surface-muted">
         <div className="container-section max-w-4xl">
           <div className="text-center mb-14">
             <p className="section-label mb-3">
               {t.faq.badge}
             </p>
-            <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight mb-4" style={{ color: "#0f3460" }}>
+            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-4 text-brand-800">
               {t.faq.title}
             </h2>
             <p className="text-slate-600 max-w-2xl mx-auto text-base md:text-lg">
@@ -92,34 +92,26 @@ export const HomeFaq: React.FC<HomeFaqProps> = ({
               return (
                 <div
                   key={faq.question}
-                  className="rounded-2xl border transition-all duration-200 overflow-hidden"
-                  style={{
-                    backgroundColor: "#ffffff",
-                    borderColor: isOpen ? "#f59e0b" : "#e8dfd2",
-                    boxShadow: isOpen
-                      ? "0 10px 25px -5px rgba(19, 62, 53, 0.08)"
-                      : "0 1px 3px rgba(0,0,0,0.03)",
-                  }}
+                  className={`rounded-2xl border bg-white transition-colors duration-200 overflow-hidden ${
+                    isOpen ? "border-accent-500 shadow-card" : "border-slate-200"
+                  }`}
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                    className="w-full text-start px-6 py-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
                     aria-expanded={isOpen}
                   >
                     <span
-                      className="font-semibold text-base md:text-lg transition-colors"
-                      style={{ color: isOpen ? "#0f3460" : "#1e293b" }}
+                      className={`font-semibold text-base md:text-lg transition-colors ${
+                        isOpen ? "text-brand-800" : "text-slate-800"
+                      }`}
                     >
                       {faq.question}
                     </span>
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
+                        isOpen ? "rotate-180 bg-brand-800 text-white" : "bg-surface-sky text-brand-800"
                       }`}
-                      style={{
-                        backgroundColor: isOpen ? "#0f3460" : "#f0f9ff",
-                        color: isOpen ? "#ffffff" : "#0f3460",
-                      }}
                     >
                       <ChevronDown className="h-4 w-4" />
                     </span>
@@ -136,10 +128,9 @@ export const HomeFaq: React.FC<HomeFaqProps> = ({
           </div>
 
           <div
-            className="mt-12 text-center p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4"
-            style={{ backgroundColor: "#f0e7d8", border: "1px dashed #f59e0b" }}
+            className="mt-12 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-sky border border-sky-200"
           >
-            <div className="text-left">
+            <div className="text-start">
               <p className="font-bold text-slate-900 text-base">{t.footer.contact}</p>
               <p className="text-xs md:text-sm text-slate-600 mt-0.5">
                 {t.footer.supportAvailable}
@@ -149,10 +140,9 @@ export const HomeFaq: React.FC<HomeFaqProps> = ({
               href={siteConfig.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white shadow-sm hover:opacity-90 transition-opacity shrink-0"
-              style={{ backgroundColor: "#0f3460" }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-800 hover:bg-brand-700 transition-colors shrink-0"
             >
-              <MessageCircle className="h-4 w-4 text-[#f59e0b]" />
+              <MessageCircle className="h-4 w-4 text-accent-500" />
               WhatsApp ({siteConfig.contact.whatsappPhone})
             </a>
           </div>

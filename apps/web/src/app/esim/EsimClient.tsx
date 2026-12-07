@@ -151,11 +151,11 @@ Please send me the QR code activation details.`;
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(lpaCode)}`;
 
   return (
-    <div className="min-h-screen bg-[#f0f9ff] text-slate-900 pb-20">
+    <div className="min-h-screen bg-surface-sky text-slate-900 pb-20">
       {/* ── Navbar ── */}
-      <header className="sticky top-0 z-50 bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10">
+      <header className="sticky top-0 z-50 bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10">
         <div className="container-section flex h-16 items-center justify-between gap-3">
-          <Link href="/" className="flex shrink-0 items-center" aria-label="Bakuya — Home">
+          <Link href="/" className="flex shrink-0 items-center" aria-label={`${CURRENT_BRAND.name} — Home`}>
             <BrandLogo variant="header" />
           </Link>
 
@@ -176,19 +176,16 @@ Please send me the QR code activation details.`;
       </header>
 
       {/* ── Hero Section ── */}
-      <section className="bg-gradient-to-b from-[#0a203d] via-[#0f3460] to-[#0f3460] text-white py-14 sm:py-20 border-b border-white/10 relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-56 bg-purple-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-10 -right-10 w-80 h-80 bg-sky-500/15 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="container-section text-center max-w-3xl mx-auto relative z-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold bg-purple-400/20 text-purple-300 border border-purple-400/30 mb-4 shadow-sm backdrop-blur-md">
-            <Wifi className="h-3.5 w-3.5 text-purple-300 animate-pulse" />
+      <section className="bg-brand-800 text-white py-14 sm:py-20 border-b border-white/10">
+        <div className="container-section text-center max-w-3xl mx-auto">
+          <span className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold bg-purple-400/20 text-purple-200 border border-purple-400/30 mb-4">
+            <Wifi className="h-3.5 w-3.5 text-purple-300" />
             <span>{tEsim.heroBadge}</span>
           </span>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
             {tEsim.heroTitle1}{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-pink-300 to-amber-300">
+            <span className="text-accent-400">
               {tEsim.heroTitle2}
             </span>
           </h1>
@@ -199,15 +196,15 @@ Please send me the QR code activation details.`;
 
           {/* Value Badges */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-white/90 font-medium">
-            <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1.5 border border-white/15 backdrop-blur-md">
+            <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1.5 border border-white/15">
               <Zap className="h-3.5 w-3.5 text-amber-400" />
               <span>{tEsim.feature1Title}</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1.5 border border-white/15 backdrop-blur-md">
+            <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1.5 border border-white/15">
               <Globe2 className="h-3.5 w-3.5 text-sky-400" />
               <span>{tEsim.feature3Title}</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1.5 border border-white/15 backdrop-blur-md">
+            <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1.5 border border-white/15">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
               <span>{tEsim.feature2Title}</span>
             </div>
@@ -219,7 +216,7 @@ Please send me the QR code activation details.`;
       <main className="container-section max-w-5xl mx-auto -mt-6 sm:-mt-8 relative z-20 space-y-12">
         {/* ── Payment Success Notification & Instant QR Delivery Voucher ── */}
         {paymentParamStatus === "success" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-emerald-500 animate-scale-up text-center space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-emerald-500 text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
               <span>{tEsim.paySuccessBadge}</span>

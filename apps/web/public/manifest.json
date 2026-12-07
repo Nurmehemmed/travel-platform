@@ -1,11 +1,11 @@
 {
-  "name": "Bakuya — Azerbaijan Tours & Travel",
-  "short_name": "Bakuya",
-  "description": "Handcrafted Azerbaijan tours, e-Visa processing, and travel experiences. Explore Baku, the Great Caucasus, and more.",
+  "name": "Azetravel24.com — Azerbaijan Tours & Travel",
+  "short_name": "Azetravel24",
+  "description": "25+ years of travel experience across Azerbaijan: private & small-group tours, official ASAN e-Visas, and 24/7 Baku airport transfers.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f0f9ff",
-  "theme_color": "#f59e0b",
+  "theme_color": "#0f3460",
   "orientation": "any",
   "icons": [
     {

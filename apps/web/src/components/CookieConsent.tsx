@@ -111,18 +111,16 @@ export function CookieConsent() {
   return (
     <div
       dir={isRtl ? "rtl" : "ltr"}
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 animate-in fade-in slide-in-from-bottom-5 duration-300"
+      className="fixed bottom-4 start-4 end-4 sm:start-auto sm:end-6 sm:max-w-md z-50 animate-fade-in"
     >
-      <div className="relative overflow-hidden rounded-2xl bg-[#0b1329]/95 backdrop-blur-xl border border-white/15 p-5 shadow-2xl text-white">
-        {/* Glow accent */}
-        <div className="absolute -top-10 -right-10 w-28 h-28 bg-emerald-500/15 rounded-full blur-2xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl bg-brand-900 border border-white/15 p-5 shadow-card-hover text-white">
 
         <div className="flex items-start gap-3">
           <div className="w-9 h-9 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center shrink-0 text-amber-400">
             <Cookie className="w-5 h-5" />
           </div>
 
-          <div className="flex-1 pr-4">
+          <div className="flex-1 pe-4">
             <div className="flex items-center gap-2 mb-1">
               <h4 className="text-sm font-semibold tracking-wide text-white">{t.title}</h4>
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -153,7 +151,7 @@ export function CookieConsent() {
             </button>
             <button
               onClick={() => handleConsent("all")}
-              className="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-950 bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 shadow-md transition-all active:scale-95"
+              className="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-950 bg-accent-400 hover:bg-accent-300 transition-colors"
             >
               {t.acceptAll}
             </button>

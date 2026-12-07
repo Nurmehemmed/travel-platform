@@ -571,7 +571,7 @@ export function MapLocationPickerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 md:p-6 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 md:p-6 bg-slate-950/70 backdrop-blur-sm">
       {/* Leaflet CSS Inject */}
       <link
         rel="stylesheet"
@@ -715,7 +715,7 @@ export function MapLocationPickerModal({
         <div className="p-4 sm:p-5 bg-white border-t border-slate-200 shrink-0 space-y-3 shadow-lg">
           {/* Unserviceable Warning Banner (if Caspian Sea or border clicked) */}
           {!serviceability.isServiceable && (
-            <div className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-900 text-xs animate-fadeIn">
+            <div className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-xl bg-rose-50 border border-rose-200/80 text-rose-900 text-xs">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-100 text-rose-600">
                   <AlertTriangle className="h-4 w-4" />

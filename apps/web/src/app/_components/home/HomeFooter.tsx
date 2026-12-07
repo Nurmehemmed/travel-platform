@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { MapPin, MessageCircle, Globe, Shield, Star, Award, Heart, Check, Phone, Share2, Copy, CheckCheck, Download } from "lucide-react";
+import { MessageCircle, Globe, Star, Award, Share2, Copy, CheckCheck, Download, MapPin, Mail } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -22,22 +22,20 @@ export const HomeFooter: React.FC = () => {
   };
 
   return (
-<footer style={{ backgroundColor: "#061225" }} className="pt-16 pb-12 text-white border-t border-white/10">
+<footer className="pt-16 pb-12 text-white border-t border-white/10 bg-brand-900">
         <div className="container-section">
-          {/* Main Footer Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-            {/* Col 1: Brand & Bio */}
             <div>
               <div className="mb-4">
                 <BrandLogo variant="footer" />
               </div>
               <p className="text-xs text-white/70 leading-relaxed mb-6">
-                Discover the soul of Azerbaijan with boutique private tours, 24/7 airport pickups, and expedited 3-hour official e-Visas. Handcrafted with local passion.
+                {t.footer.desc}
               </p>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">
                 <div className="flex items-center gap-0.5">
                   {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} className="h-3.5 w-3.5 fill-[#f59e0b] text-[#f59e0b]" />
+                    <Star key={s} className="h-3.5 w-3.5 fill-accent-500 text-accent-500" />
                   ))}
                 </div>
                 <span className="text-xs font-bold text-white">{siteConfig.marketing.tripadvisorRating || "4.9"}/5</span>
@@ -45,7 +43,6 @@ export const HomeFooter: React.FC = () => {
               </div>
             </div>
 
-            {/* Col 2: Navigation Links */}
             <div>
               <p className="font-bold text-white text-sm mb-4 uppercase tracking-wider">
                 {language === "AZ" ? "Sürətli Keçidlər" : language === "RU" ? "Навигация" : "Quick Links"}
@@ -89,20 +86,19 @@ export const HomeFooter: React.FC = () => {
               </ul>
             </div>
 
-            {/* Col 3: Contact & Support */}
             <div>
               <p className="font-bold text-white text-sm mb-4 uppercase tracking-wider">
                 {t.footer.contact}
               </p>
               <div className="space-y-3 text-xs text-white/70">
                 <p className="flex items-center gap-2">
-                  <span className="text-amber-400">📍</span> {siteConfig.contact.officeAddress || "Nizami Street 48, Baku, Azerbaijan"}
+                  <MapPin className="h-3.5 w-3.5 text-accent-400 shrink-0" /> {siteConfig.contact.officeAddress || "Nizami Street 48, Baku, Azerbaijan"}
                 </p>
                 <p className="flex items-center gap-2">
-                  <span className="text-amber-400">💬</span> WhatsApp: {siteConfig.contact.whatsappPhone}
+                  <MessageCircle className="h-3.5 w-3.5 text-accent-400 shrink-0" /> WhatsApp: {siteConfig.contact.whatsappPhone}
                 </p>
                 <p className="flex items-center gap-2">
-                  <span className="text-amber-400">✉️</span> {siteConfig.contact.supportEmail || "info@bakuya.com"}
+                  <Mail className="h-3.5 w-3.5 text-accent-400 shrink-0" /> {siteConfig.contact.supportEmail || CURRENT_BRAND.supportEmail}
                 </p>
                 <p className="text-[11px] text-white/50 pt-1">
                   {t.footer.supportAvailable}
@@ -169,7 +165,7 @@ export const HomeFooter: React.FC = () => {
                 </span>
                 <div className="flex items-center gap-1.5">
                   <a
-                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Discover Azerbaijan with ${CURRENT_BRAND.name}: https://bakuya.com`)}`}
+                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Discover Azerbaijan with ${CURRENT_BRAND.name}: https://${CURRENT_BRAND.domain}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Share ${CURRENT_BRAND.name} on WhatsApp`}
@@ -178,7 +174,7 @@ export const HomeFooter: React.FC = () => {
                     WA
                   </a>
                   <a
-                    href={`https://t.me/share/url?url=${encodeURIComponent("https://bakuya.com")}&text=${encodeURIComponent(`Discover Azerbaijan with ${CURRENT_BRAND.name} — Tours & Travel Experiences`)}`}
+                    href={`https://t.me/share/url?url=${encodeURIComponent(`https://${CURRENT_BRAND.domain}`)}&text=${encodeURIComponent(`Discover Azerbaijan with ${CURRENT_BRAND.name} — Tours & Travel Experiences`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Share ${CURRENT_BRAND.name} on Telegram`}
@@ -187,7 +183,7 @@ export const HomeFooter: React.FC = () => {
                     TG
                   </a>
                   <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent("https://bakuya.com")}`}
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://${CURRENT_BRAND.domain}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Share ${CURRENT_BRAND.name} on Facebook`}
@@ -210,9 +206,9 @@ export const HomeFooter: React.FC = () => {
           </div>
 
           {/* PDF Brochure Download CTA */}
-          <div className="my-10 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ backgroundColor: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.25)" }}>
+          <div className="my-10 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-accent-500/10 border border-accent-500/25">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: "rgba(245,158,11,0.2)" }}>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-500/20">
                 <Download className="h-5 w-5 text-amber-400" />
               </div>
               <div>
@@ -228,11 +224,10 @@ export const HomeFooter: React.FC = () => {
               href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`I'd like to receive the ${CURRENT_BRAND.name} tour catalogue (PDF brochure).`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-[#061225] transition-all hover:opacity-90 hover:scale-105"
-              style={{ backgroundColor: "#f59e0b" }}
+              className="shrink-0 flex items-center gap-2 rounded-full bg-accent-500 hover:bg-accent-400 px-5 py-2.5 text-xs font-bold text-brand-900 transition-colors"
             >
               <Download className="h-3.5 w-3.5" />
-              {language === "AZ" ? "PDF Yüklə" : language === "RU" ? "Скачать PDF" : language === "AR" ? "تحميل PDF" : "Download PDF"}
+              {language === "AZ" ? "PDF Yüklə" : language === "RU" ? "Скачать PDF" : language === "AR" ? "تحميل PDF" : "Request PDF"}
             </a>
           </div>
 

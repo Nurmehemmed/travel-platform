@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X, Check, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { X, Check, ShieldCheck, CheckCircle2, CreditCard, Banknote } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { useSettings } from "@/lib/settings-context";
@@ -73,7 +73,7 @@ export function TourReservationModal({
       const data = await res.json();
       if (data.success) {
         if (paymentMethod === "online" && data.paymentUrl) {
-          showToast("Redirecting to secure card checkout...", "info");
+          showToast("Redirecting to secure card checkout…", "info");
           window.location.href = data.paymentUrl;
           return;
         }
@@ -102,19 +102,19 @@ export function TourReservationModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 animate-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl shadow-2xl bg-white border border-slate-200 animate-scale-up overflow-hidden">
+      <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-2xl shadow-card-hover bg-white border border-slate-200 overflow-hidden">
         {bookingSuccess ? (
           <div className="text-center p-6 sm:p-8 relative">
             <button
               onClick={onClose}
-              className="absolute top-5 right-5 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="absolute top-5 end-5 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
@@ -135,8 +135,7 @@ export function TourReservationModal({
             <button
               type="button"
               onClick={handleDone}
-              className="rounded-xl px-6 py-2.5 text-xs font-bold text-white shadow-md cursor-pointer"
-              style={{ backgroundColor: "#0f3460" }}
+              className="rounded-xl px-6 py-2.5 text-xs font-bold text-white bg-brand-800 hover:bg-brand-700 transition-colors cursor-pointer"
             >
               {t.bookingModal.doneBtn}
             </button>
@@ -147,7 +146,7 @@ export function TourReservationModal({
             <div className="shrink-0 p-5 sm:p-6 pb-3 border-b border-slate-100 bg-white relative">
               <button
                 onClick={onClose}
-                className="absolute top-5 right-5 z-20 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="absolute top-5 end-5 z-20 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" />
@@ -279,7 +278,7 @@ export function TourReservationModal({
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900">💳 Down Payment ({depositPercent}%)</span>
+                      <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5"><CreditCard className="h-3.5 w-3.5 text-sky-600" />Down Payment ({depositPercent}%)</span>
                       <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-sky-500 text-white">
                         Recommended
                       </span>
@@ -298,7 +297,7 @@ export function TourReservationModal({
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900">💵 Pay on Tour Day</span>
+                      <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5"><Banknote className="h-3.5 w-3.5 text-amber-600" />Pay on Tour Day</span>
                     </div>
                     <p className="text-[10px] text-slate-500 mt-1">
                       Zero deposit now · {formatPrice(tour.price)} in cash/card to your guide.
@@ -352,8 +351,7 @@ export function TourReservationModal({
               <button
                 type="submit"
                 disabled={bookingSubmitting}
-                className="w-full rounded-xl py-3 text-xs font-bold text-white shadow-lg transition-all duration-200 hover:opacity-95 cursor-pointer mt-2 disabled:opacity-50"
-                style={{ backgroundColor: "#0f3460" }}
+                className="w-full rounded-xl py-3 text-xs font-bold text-white bg-brand-800 hover:bg-brand-700 transition-colors duration-200 cursor-pointer mt-2 disabled:opacity-50"
               >
                 {bookingSubmitting
                   ? t.bookingModal.submittingBtn

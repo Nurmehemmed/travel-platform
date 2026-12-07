@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSiteSettings } from "@/lib/settings-context";
 import { useLanguage } from "@/lib/i18n";
-import { Sparkles, ArrowRight, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 
 export function AnnouncementBanner() {
   const { settings } = useSiteSettings();
@@ -22,7 +22,7 @@ export function AnnouncementBanner() {
       ? "En savoir plus"
       : language === "DE"
       ? "Mehr erfahren"
-      : "Learn More";
+      : "View Details";
 
   const announcementBadge =
     settings.announcement.badge ||
@@ -61,14 +61,10 @@ export function AnnouncementBanner() {
 
   return (
     <div
-      className="relative z-50 py-2.5 px-4 text-xs sm:text-sm font-medium text-slate-900 border-b border-amber-400/30 flex items-center justify-between shadow-sm transition-all"
-      style={{
-        background: "linear-gradient(90deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%)",
-      }}
+      className="relative z-50 py-2.5 px-4 text-xs sm:text-sm font-medium text-slate-900 border-b border-accent-600/30 flex items-center justify-between bg-accent-400"
     >
-      <div className="flex-1 flex items-center justify-center gap-2 sm:gap-3 text-center pr-6 sm:pr-0">
+      <div className="flex-1 flex items-center justify-center gap-2 sm:gap-3 text-center pe-6 sm:pe-0">
         <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-950 text-amber-300 shadow-sm uppercase tracking-wider">
-          <Sparkles className="h-3 w-3" />
           {announcementBadge}
         </span>
 
@@ -79,10 +75,10 @@ export function AnnouncementBanner() {
         {settings.announcement.link && (
           <Link
             href={settings.announcement.link}
-            className="inline-flex items-center gap-1 font-bold text-slate-950 hover:underline shrink-0 ml-1 text-xs"
+            className="inline-flex items-center gap-1 font-bold text-slate-950 hover:underline shrink-0 ms-1 text-xs"
           >
             <span>{learnMoreText}</span>
-            <ArrowRight className="h-3 w-3" />
+            <ArrowRight className="h-3 w-3 rtl:rotate-180" />
           </Link>
         )}
       </div>
@@ -91,7 +87,7 @@ export function AnnouncementBanner() {
         onClick={handleDismiss}
         type="button"
         aria-label="Dismiss Announcement"
-        className="text-slate-950/70 hover:text-slate-950 p-1 rounded-md hover:bg-black/5 transition-colors absolute right-2 sm:right-4 cursor-pointer"
+        className="text-slate-950/70 hover:text-slate-950 p-1 rounded-md hover:bg-black/5 transition-colors absolute end-2 sm:end-4 cursor-pointer"
       >
         <X className="h-3.5 w-3.5" />
       </button>

@@ -9,12 +9,12 @@ import {
   Clock,
   ChevronRight,
   Info,
-  Sparkles,
   AlertCircle,
   HelpCircle,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { GUARANTEED_TOURS_I18N } from "@/lib/tours-i18n";
+import { DatePicker } from "@/components/DatePicker";
 import { TourWaitlistModal } from "@/components/TourWaitlistModal";
 import type { TourDepartureSlot } from "@/services/tour.service";
 
@@ -157,7 +157,7 @@ export function TourDeparturesPicker({
                 <div
                   key={slot.id}
                   onClick={() => handleSelectSlot(slot)}
-                  className={`relative p-2.5 sm:p-3 rounded-xl border text-left transition-all duration-150 cursor-pointer select-none ${
+                  className={`relative p-2.5 sm:p-3 rounded-xl border text-start transition-all duration-150 cursor-pointer select-none ${
                     isSelected
                       ? "border-[#0f3460] bg-blue-50/60 shadow-sm ring-1 ring-[#0f3460]"
                       : isSoldOut
@@ -192,7 +192,7 @@ export function TourDeparturesPicker({
                         Sold Out · Waitlist
                       </span>
                     ) : isFewLeft ? (
-                      <span className="font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200/60 flex items-center gap-1 animate-pulse">
+                      <span className="font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200/60 flex items-center gap-1">
                         <Zap className="h-3 w-3 fill-amber-500 text-amber-500" />
                         {text.onlySpotsLeft(slot.availableSeats)}
                       </span>
@@ -235,7 +235,7 @@ export function TourDeparturesPicker({
           className="text-xs text-[#0f3460] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
         >
           <span>{text.customDateRequest}</span>
-          <ChevronRight className={`h-3 w-3 transition-transform ${showCustomDate ? "rotate-90" : ""}`} />
+          <ChevronRight className={`h-3 w-3 transition-transform ${showCustomDate ? "rotate-90" : "rtl:rotate-180"}`} />
         </button>
 
         <span className="text-[11px] text-slate-400">
@@ -249,12 +249,10 @@ export function TourDeparturesPicker({
           <p className="text-[11px] text-slate-500">
             {text.customDateHint}
           </p>
-          <input
-            type="date"
+          <DatePicker
             value={selectedDate}
-            min={new Date(Date.now() + 86400000).toISOString().split("T")[0]}
-            onChange={(e) => handleCustomDateChange(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:border-[#0f3460]"
+            minDate={new Date(Date.now() + 86400000).toISOString().split("T")[0]}
+            onChange={(val) => handleCustomDateChange(val)}
           />
         </div>
       )}

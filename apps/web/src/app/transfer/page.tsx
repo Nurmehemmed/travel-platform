@@ -15,7 +15,6 @@ import {
   Briefcase,
   HelpCircle,
   ChevronDown,
-  Sparkles,
   PhoneCall,
   Search,
   Calendar,
@@ -216,13 +215,13 @@ export default function TransferLandingPage() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen bg-surface-sky">
       {/* ═══════════════════════════════════════════════════════ HEADER */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-[#0f3460] border-b border-transparent shadow-none"
+            ? "bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10"
+            : "bg-brand-800 border-b border-transparent shadow-none"
         }`}
       >
         <div className="container-section flex h-16 items-center justify-between gap-2">
@@ -255,31 +254,22 @@ export default function TransferLandingPage() {
             <Link
               href="/transfer/book"
               aria-label="Book Airport Transfer"
-              className="rounded-full px-2.5 sm:px-5 py-1.5 sm:py-2 text-xs font-bold transition-all duration-200 hover:scale-105 shadow-md flex items-center gap-1 sm:gap-1.5 text-white shrink-0 whitespace-nowrap"
-              style={{ backgroundColor: "#0284c7" }}
+              className="rounded-full px-2.5 sm:px-5 py-1.5 sm:py-2 text-xs font-bold transition-all duration-200 shadow-md flex items-center gap-1 sm:gap-1.5 text-white bg-sky-600 hover:bg-sky-700 shrink-0 whitespace-nowrap"
             >
               <span className="hidden sm:inline">{t.nav.bookTransfer}</span>
               <span className="sm:hidden">{t.tours.bookNow || "Book"}</span>
-              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 rtl:rotate-180" />
             </Link>
           </div>
         </div>
       </header>
 
       {/* ═══════════════════════════════════════════════════════ HERO */}
-      <section className="relative z-10 py-12 sm:py-16 md:py-24" style={{ backgroundColor: "#0f3460" }}>
-        {/* Background glow effects container */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />
-        </div>
+      <section className="relative z-10 py-12 sm:py-16 md:py-24 bg-brand-800">
 
         <div className="container-section relative z-10 max-w-5xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/15 px-4 py-1.5 text-xs font-semibold text-sky-300 mb-4 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5 text-sky-300 shrink-0" />
-              <span>{t.transferPage.heroBadge}</span>
-            </div>
+            <p className="section-label text-sky-300 mb-4">{t.transferPage.heroBadge}</p>
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight break-words">
               {t.transferPage.heroTitle}
             </h1>
@@ -289,7 +279,7 @@ export default function TransferLandingPage() {
           </div>
 
           {/* ══════════════ ROUTE & LIVE PRICE CALCULATOR WIDGET ══════════════ */}
-          <div className="rounded-2xl bg-white p-4 sm:p-8 shadow-2xl border border-sky-100 max-w-4xl mx-auto">
+          <div className="rounded-2xl bg-white p-4 sm:p-8 shadow-card-hover border border-sky-100 max-w-4xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-6">
               <h2 className="text-base font-bold text-slate-800 flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-sky-600 shrink-0" />
@@ -306,8 +296,8 @@ export default function TransferLandingPage() {
                       : "hover:text-slate-900"
                   }`}
                 >
-                  <span className="sm:hidden text-[11px] font-bold">🛬 {directionShortLabels.arrival}</span>
-                  <span className="hidden sm:inline">🛬 {t.transferPage.arrival}</span>
+                  <span className="sm:hidden text-[11px] font-bold">{directionShortLabels.arrival}</span>
+                  <span className="hidden sm:inline">{t.transferPage.arrival}</span>
                 </button>
                 <button
                   type="button"
@@ -318,8 +308,8 @@ export default function TransferLandingPage() {
                       : "hover:text-slate-900"
                   }`}
                 >
-                  <span className="sm:hidden text-[11px] font-bold">🛫 {directionShortLabels.departure}</span>
-                  <span className="hidden sm:inline">🛫 {t.transferPage.departure}</span>
+                  <span className="sm:hidden text-[11px] font-bold">{directionShortLabels.departure}</span>
+                  <span className="hidden sm:inline">{t.transferPage.departure}</span>
                 </button>
                 <button
                   type="button"
@@ -330,8 +320,8 @@ export default function TransferLandingPage() {
                       : "hover:text-slate-900"
                   }`}
                 >
-                  <span className="sm:hidden text-[11px] font-bold">🔄 {directionShortLabels.roundTrip}</span>
-                  <span className="hidden sm:inline">🔄 {t.transferPage.roundTrip}</span>
+                  <span className="sm:hidden text-[11px] font-bold">{directionShortLabels.roundTrip}</span>
+                  <span className="hidden sm:inline">{t.transferPage.roundTrip}</span>
                 </button>
               </div>
             </div>
@@ -512,7 +502,7 @@ export default function TransferLandingPage() {
                   className="w-full sm:w-auto rounded-xl bg-[#0f3460] hover:bg-[#1a4478] text-white px-5 py-2.5 text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap cursor-pointer"
                 >
                   <span>{t.transferPage.proceedBooking}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                 </button>
               )}
             </div>
@@ -597,7 +587,7 @@ export default function TransferLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ FLEET OVERVIEW */}
-      <section className="py-16" style={{ backgroundColor: "#f8fafc" }}>
+      <section className="py-16 bg-surface-muted">
         <div className="container-section max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold text-sky-600 uppercase tracking-wider">
@@ -677,7 +667,7 @@ export default function TransferLandingPage() {
                       className="rounded-xl bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
                     >
                       <span>{t.transferPage.bookVehicle} {getVehicleLabel(vc.id)}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                     </button>
                   </div>
                 </div>
@@ -735,7 +725,7 @@ export default function TransferLandingPage() {
                     className="w-full rounded-xl bg-slate-100 hover:bg-sky-100 text-sky-700 py-2 text-xs font-bold transition-all flex items-center justify-center gap-1.5"
                   >
                     <span>{t.transferPage.bookFrom} {airport.code}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                   </button>
                 </div>
               </div>
@@ -745,7 +735,7 @@ export default function TransferLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ FAQ ACCORDION */}
-      <section className="py-16" style={{ backgroundColor: "#f0f9ff" }}>
+      <section className="py-16 bg-surface-sky">
         <div className="container-section max-w-3xl mx-auto">
           <div className="text-center mb-10">
             <span className="text-xs font-bold text-sky-600 uppercase tracking-wider">
@@ -789,7 +779,7 @@ export default function TransferLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ BOTTOM CTA */}
-      <section className="py-16" style={{ backgroundColor: "#0f3460" }}>
+      <section className="py-16 bg-brand-800">
         <div className="container-section max-w-4xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {t.transferPage.bottomTitle}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, MessageCircle, ArrowLeft, Users, Check, Building2, Award, Globe } from "lucide-react";
+import { MessageCircle, ArrowLeft, Check, Building2, Trophy, Mic } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -11,19 +11,19 @@ import { CURRENT_BRAND } from "@/lib/brand";
 const SERVICES = [
   {
     id: "meetings",
-    icon: "🏢",
+    icon: Building2,
     image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
     includes: ["Venue sourcing & setup", "Audio-visual equipment", "Catering & F&B management", "Accommodation block booking", "Team transfers & logistics"],
   },
   {
     id: "incentive",
-    icon: "🏆",
+    icon: Trophy,
     image: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=800&q=80",
     includes: ["Custom group tour programme", "Private gala dinner in Baku", "Helicopter transfers", "Team-building activities", "Silk Road cultural experiences"],
   },
   {
     id: "conferences",
-    icon: "🎤",
+    icon: Mic,
     image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80",
     includes: ["Conference hall booking (up to 500 pax)", "Simultaneous interpretation", "Exhibition space coordination", "Press & media support", "Post-event city tour"],
   },
@@ -36,7 +36,7 @@ export default function MicePage() {
   const badge    = language === "AZ" ? "KORPORATİV TURİZM" : language === "RU" ? "КОРПОРАТИВНЫЙ ТУРИЗМ" : language === "AR" ? "سياحة الأعمال MICE" : "MICE & CORPORATE";
   const title    = language === "AZ" ? "Korporativ Tədbirlər & MICE" : language === "RU" ? "Корпоративные туры и MICE" : language === "AR" ? "الفعاليات المؤسسية وسياحة الأعمال" : "Corporate Events & MICE in Azerbaijan";
   const subtitle = language === "AZ" ? "Beynəlxalq konfranslar, incentive turlar, korporativ toplantılar — Bakının möhtəşəm yerləri ilə tam xidmət." : language === "RU" ? "Международные конференции, инсентив-туры, корпоративные встречи — полный сервис в великолепных местах Баку." : language === "AR" ? "مؤتمرات دولية ورحلات تحفيزية واجتماعات مؤسسية — خدمات كاملة في أماكن باكو الرائعة." : "International conferences, incentive tours, corporate meetings — full-service at Baku's stunning venues.";
-  const ctaBtn   = language === "AZ" ? "Bizimlə Əlaqə" : language === "RU" ? "Связаться с нами" : language === "AR" ? "تواصل معنا" : "Get in Touch";
+  const ctaBtn   = language === "AZ" ? "Bizimlə Əlaqə" : language === "RU" ? "Связаться с нами" : language === "AR" ? "تواصل معنا" : "Request Event Proposal";
   const backHome = language === "AZ" ? "Əsas Səhifə" : language === "RU" ? "Главная" : language === "AR" ? "الرئيسية" : "Back to Home";
 
   const svcNames = [
@@ -59,9 +59,9 @@ export default function MicePage() {
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen bg-surface-sky">
       {/* Navbar */}
-      <header className="sticky top-0 z-50 bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10">
+      <header className="sticky top-0 z-50 bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10">
         <div className="container-section flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <BrandLogo variant="light" />
@@ -73,20 +73,15 @@ export default function MicePage() {
       </header>
 
       {/* Hero */}
-      <section className="relative py-24 overflow-hidden text-center" style={{ backgroundColor: "#0f3460" }}>
-        <div className="absolute inset-0 opacity-15">
-          <div className="absolute top-0 left-1/3 h-96 w-96 rounded-full" style={{ backgroundColor: "#f59e0b", filter: "blur(120px)" }} />
-          <div className="absolute bottom-0 right-0 h-64 w-64 rounded-full" style={{ backgroundColor: "#3b82f6", filter: "blur(80px)" }} />
-        </div>
+      <section className="relative py-24 overflow-hidden text-center bg-brand-800">
         <div className="container-section relative z-10 max-w-3xl mx-auto">
-          <span className="inline-block rounded-full px-4 py-1.5 text-xs font-bold tracking-widest mb-6" style={{ backgroundColor: "rgba(245,158,11,0.2)", color: "#f59e0b" }}>{badge}</span>
+          <span className="inline-block rounded-full px-4 py-1.5 text-xs font-bold tracking-widest mb-6 bg-accent-500/20 text-accent-500">{badge}</span>
           <h1 className="font-display text-5xl md:text-6xl font-black text-white leading-tight mb-6">{title}</h1>
           <p className="text-white/70 text-lg leading-relaxed mb-10">{subtitle}</p>
           <a
             href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'm interested in a MICE / Corporate event package in Azerbaijan.`)}`}
             target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold text-sm hover:opacity-90 hover:scale-105 transition-all shadow-lg"
-            style={{ backgroundColor: "#f59e0b", color: "#061225" }}
+            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold text-sm bg-accent-500 text-brand-900 hover:bg-accent-400 transition-colors"
           >
             <MessageCircle className="h-4 w-4" />{ctaBtn}
           </a>
@@ -94,12 +89,12 @@ export default function MicePage() {
       </section>
 
       {/* Stats strip */}
-      <div style={{ backgroundColor: "#0c2d54" }}>
+      <div className="bg-brand-900">
         <div className="container-section">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col items-center py-6 px-4 text-center">
-                <span className="font-display text-2xl font-bold" style={{ color: "#f59e0b" }}>{s.value}</span>
+                <span className="font-display text-2xl font-bold text-accent-500">{s.value}</span>
                 <span className="mt-1 text-xs text-white/60">{s.label}</span>
               </div>
             ))}
@@ -116,11 +111,10 @@ export default function MicePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {SERVICES.map((svc, i) => (
-              <div key={svc.id} className="rounded-2xl overflow-hidden bg-white shadow-card border border-slate-100 flex flex-col hover:-translate-y-1 transition-transform duration-300">
-                <div className="relative h-52 overflow-hidden">
-                  <Image src={svc.image} alt={svcNames[i] ?? ""} fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover" }} className="object-cover" />
+              <div key={svc.id} className="rounded-2xl overflow-hidden bg-white shadow-card border border-slate-100 flex flex-col hover:shadow-card-hover transition-shadow duration-200">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image src={svc.image} alt={svcNames[i] ?? ""} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                  <div className="absolute top-3 left-3 text-3xl">{svc.icon}</div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <h3 className="font-display text-xl font-bold text-slate-900 mb-2">{svcNames[i]}</h3>
@@ -136,8 +130,7 @@ export default function MicePage() {
                     <a
                       href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'm interested in the "${svcNames[i]}" MICE/Corporate service.`)}`}
                       target="_blank" rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold text-white hover:opacity-90 transition-all"
-                      style={{ backgroundColor: "#0f3460" }}
+                      className="w-full flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold text-white bg-brand-800 hover:bg-brand-700 transition-colors"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       {language === "AZ" ? "Sorğu Göndər" : language === "RU" ? "Запросить предложение" : language === "AR" ? "طلب عرض سعر" : "Request Proposal"}
@@ -151,7 +144,7 @@ export default function MicePage() {
       </section>
 
       {/* Contact form CTA */}
-      <section className="py-20" style={{ backgroundColor: "#0f3460" }}>
+      <section className="py-20 bg-brand-800">
         <div className="container-section max-w-2xl mx-auto text-center">
           <h2 className="font-display text-3xl font-bold text-white mb-4">
             {language === "AZ" ? "Tədbirinizi Planlaşdıraq" : language === "RU" ? "Спланируем ваше мероприятие" : language === "AR" ? "دعنا نخطط لفعاليتك" : "Let's Plan Your Event"}
@@ -163,8 +156,7 @@ export default function MicePage() {
             <a
               href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'd like to discuss a MICE/Corporate event in Azerbaijan.`)}`}
               target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-bold text-sm hover:opacity-90 hover:scale-105 transition-all shadow-lg"
-              style={{ backgroundColor: "#f59e0b", color: "#061225" }}
+              className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-bold text-sm bg-accent-500 text-brand-900 hover:bg-accent-400 transition-colors"
             >
               <MessageCircle className="h-4 w-4" />WhatsApp
             </a>
@@ -178,7 +170,7 @@ export default function MicePage() {
         </div>
       </section>
 
-      <footer className="py-8 text-center text-xs text-white/40" style={{ backgroundColor: "#061225" }}>
+      <footer className="py-8 text-center text-xs text-white/40 bg-brand-900">
         <Link href="/" className="hover:text-white/80 transition-colors">© {CURRENT_BRAND.name} · {new Date().getFullYear()} · All rights reserved</Link>
       </footer>
     </div>

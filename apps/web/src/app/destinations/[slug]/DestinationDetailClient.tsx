@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   MapPin, Clock, Users, Star, Compass, CheckCircle2,
-  ChevronRight, Sparkles, MessageCircle, ArrowRight, Utensils,
+  ChevronRight, MessageCircle, ArrowRight, Utensils,
   Calendar, ShieldCheck, Heart
 } from "lucide-react";
 import { DestinationDetailData } from "@/lib/destinations-data";
@@ -45,14 +45,14 @@ export default function DestinationDetailClient({
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f0f9ff] text-slate-900 pb-20">
+    <div className="min-h-screen bg-surface-sky text-slate-900 pb-20">
       {/* ═══════════════════════════════════════════════════════ NAVBAR */}
       <header
         dir={isRtl ? "rtl" : "ltr"}
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-[#0f3460] border-b border-transparent shadow-none"
+            ? "bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10"
+            : "bg-brand-800 border-b border-transparent shadow-none"
         }`}
       >
         <div className="container-section flex h-16 items-center justify-between gap-3">
@@ -64,7 +64,6 @@ export default function DestinationDetailClient({
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <Link href="/#destinations" className="text-white font-bold">Destinations</Link>
             <Link href="/custom-itinerary" className="text-amber-300 hover:text-white font-bold flex items-center gap-1">
-              <Sparkles className="h-3.5 w-3.5" />
               <span>Custom Tour</span>
             </Link>
             <Link href="/visa" className="hover:text-white transition-colors">e-Visa</Link>
@@ -100,7 +99,7 @@ export default function DestinationDetailClient({
           sizes="100vw"
           className="object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0f3460] via-[#0f3460]/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-800 via-brand-800/50 to-transparent" />
 
         <div className="container-section relative z-10 pb-8 text-white">
           <div className="flex items-center gap-2 text-xs text-white/70 mb-2">
@@ -165,22 +164,21 @@ export default function DestinationDetailClient({
           </div>
 
           {/* Right sidebar: Bespoke CTA card */}
-          <div className="rounded-3xl p-6 bg-gradient-to-br from-[#0f3460] to-[#1a4478] text-white shadow-xl space-y-4">
+          <div className="rounded-3xl p-6 bg-brand-800 text-white shadow-card-hover space-y-4">
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-              <Sparkles className="h-3 w-3" />
               <span>Tailor-Made Tour</span>
             </span>
             <h3 className="font-display text-xl font-bold">
               Want a Private VIP Journey to {destination.name}?
             </h3>
             <p className="text-xs text-white/70 leading-relaxed">
-              Design a fully customized itinerary with dedicated Mercedes chauffeur, handpicked boutique hotels, and licensed historian guides.
+              Build a custom itinerary with a private chauffeur, hotels matched to your budget, and licensed local guides.
             </p>
             <Link
               href="/custom-itinerary"
               className="block w-full text-center rounded-2xl py-3 px-4 text-xs font-bold bg-amber-500 text-[#061225] hover:opacity-90 transition-opacity shadow-md"
             >
-              Open Interactive Tour Planner &rarr;
+              Plan Your Custom Itinerary
             </Link>
           </div>
         </section>
@@ -258,7 +256,7 @@ export default function DestinationDetailClient({
                 Tours & Day Trips Visiting {destination.name}
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Handcrafted small-group & private experiences with 100% guaranteed departures.
+                Small-group and private tours with guaranteed departures.
               </p>
             </div>
             <Link

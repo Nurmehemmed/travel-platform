@@ -19,8 +19,11 @@ const globalForDb = globalThis as unknown as {
   conn?: postgres.Sql;
 };
 
-// `max: 5` provides headroom for concurrent queries and transactions in serverless environments.
-const maxConnections = process.env.DB_MAX_CONNECTIONS ? Number(process.env.DB_MAX_CONNECTIONS) : 5;
+// Use `max: 1` automatically in Vercel serverless functions unless overridden via `DB_MAX_CONNECTIONS`.
+const defaultMaxConnections = process.env.VERCEL === "1" ? 1 : 5;
+const maxConnections = process.env.DB_MAX_CONNECTIONS
+  ? Number(process.env.DB_MAX_CONNECTIONS)
+  : defaultMaxConnections;
 
 const queryClient =
   globalForDb.conn ??

@@ -62,7 +62,7 @@ export const VisaModal: React.FC<VisaModalProps> = ({
           role="dialog"
         >
           <div
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-8 shadow-2xl animate-scale-up"
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-8 shadow-2xl"
             style={{ backgroundColor: "#f0f9ff", border: "1px solid #e0f2fe" }}
           >
             <button

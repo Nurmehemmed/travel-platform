@@ -22,11 +22,11 @@ export const TOUR_FILTERS = ["All", "City", "Day Trip", "Overnight", "Adventure"
 
 export const HERO_SLIDES = [
   {
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80&auto=format&fm=webp",
-    alt: "Great Caucasus Mountains in Azerbaijan",
-    badge: "TripAdvisor Travelers' Choice · Baku, Azerbaijan",
-    title: "Into the Great Caucasus",
-    subtitle: "Highland villages, Silk Road caravansaries, and mountain air — Azerbaijan beyond the city.",
+    image: "/images/hero-baku-island.jpg",
+    alt: "Baku landmarks floating island featuring Maiden Tower, Flame Towers, Heydar Aliyev Center, and cable cars",
+    badge: "25+ Years of Travel Experience · Baku, Azerbaijan",
+    title: "Baku & The Great Caucasus",
+    subtitle: "Private & small-group journeys from historic Icherisheher and the Flame Towers to alpine Caucasus villages.",
     primaryCta: { text: "Explore Our Tours", href: "#tours" },
     secondaryCta: { text: "Airport Transfer", href: "/transfer" },
   },

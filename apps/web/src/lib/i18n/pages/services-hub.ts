@@ -32,7 +32,7 @@ export const SERVICES_HUB_TRANSLATIONS: Record<LanguageCode, ServicesHubTranslat
   EN: {
     badge: "AZERBAIJAN TRAVEL ESSENTIALS",
     title: "Everything You Need for Your Azerbaijan Journey",
-    subtitle: "From official ASAN e-Visas and 4G/5G eSIMs to 24/7 Baku airport chauffeur transfers and bespoke tours — book seamlessly.",
+    subtitle: "From official ASAN e-Visas and 4G/5G eSIMs to 24/7 Baku airport chauffeur transfers and custom tours — all bookable in one place.",
     services: {
       esim: {
         id: "esim",
@@ -60,9 +60,9 @@ export const SERVICES_HUB_TRANSLATIONS: Record<LanguageCode, ServicesHubTranslat
       },
       custom: {
         id: "custom",
-        badge: "100% BESPOKE",
+        badge: "PRIVATE ITINERARIES",
         title: "Custom Itinerary Planner",
-        desc: "Design your personalized multi-day journey with transparent pricing, private vehicles, and boutique or 5-star hotels.",
+        desc: "Plan a multi-day journey with transparent pricing, private vehicles, and boutique or 5-star hotels.",
         features: ["Bespoke day-by-day planner", "Private vehicle & driver", "30-min quote response"],
         cta: "Build My Itinerary",
       },
@@ -72,7 +72,7 @@ export const SERVICES_HUB_TRANSLATIONS: Record<LanguageCode, ServicesHubTranslat
         title: "Medical & Naftalan SPA",
         desc: "World-famous therapeutic crude oil bath sanitariums in Naftalan, thermal springs, and physiotherapy retreats.",
         features: ["Certified Naftalan clinics", "Doctor consultations included", "All-inclusive wellness stays"],
-        cta: "Explore Medical Tours",
+        cta: "View Wellness Packages",
       },
       mice: {
         id: "mice",

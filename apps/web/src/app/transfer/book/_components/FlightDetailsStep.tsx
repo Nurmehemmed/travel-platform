@@ -151,7 +151,7 @@ export const FlightDetailsStep: React.FC<FlightDetailsStepProps> = ({
 
         {/* Real-time Lead Time Warning for Primary Flight */}
         {primaryLeadCheck && !primaryLeadCheck.valid && (
-          <div className="mt-3 rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-900 flex items-start gap-2.5 animate-fadeIn">
+          <div className="mt-3 rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-900 flex items-start gap-2.5">
             <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
             <div className="space-y-1.5 flex-1">
               <p className="font-bold text-rose-800">{primaryLeadCheck.error}</p>
@@ -245,7 +245,7 @@ export const FlightDetailsStep: React.FC<FlightDetailsStepProps> = ({
 
                   {/* Return Flight Lead Time or Ordering Warning */}
                   {returnLeadCheck && !returnLeadCheck.valid && (
-                    <div className="mt-3 rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-900 flex items-start gap-2.5 animate-fadeIn">
+                    <div className="mt-3 rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs text-rose-900 flex items-start gap-2.5">
                       <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
                       <div className="space-y-1 flex-1">
                         <p className="font-bold text-rose-800">{returnLeadCheck.error}</p>

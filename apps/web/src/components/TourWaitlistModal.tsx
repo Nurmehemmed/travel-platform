@@ -4,6 +4,7 @@ import { useState } from "react";
 import { X, BellRing, CheckCircle2, ShieldCheck, Clock, Users } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { GUARANTEED_TOURS_I18N } from "@/lib/tours-i18n";
+import { CustomSelect } from "@/components/CustomSelect";
 
 interface TourWaitlistModalProps {
   isOpen: boolean;
@@ -91,7 +92,7 @@ export function TourWaitlistModal({
         <div className="bg-gradient-to-r from-[#061225] to-[#0f3460] p-6 text-white relative">
           <button
             onClick={handleClose}
-            className="absolute top-4 right-4 p-1.5 rounded-full bg-white/10 text-white/80 hover:bg-white/20 transition-colors"
+            className="absolute top-4 end-4 p-1.5 rounded-full bg-white/10 text-white/80 hover:bg-white/20 transition-colors"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
@@ -154,7 +155,7 @@ export function TourWaitlistModal({
                     required
                     value={travelerName}
                     onChange={(e) => setTravelerName(e.target.value)}
-                    placeholder="e.g. John Doe"
+                    placeholder="e.g. Sarah Mitchell"
                     className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#0f3460]"
                   />
                 </div>
@@ -163,17 +164,14 @@ export function TourWaitlistModal({
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Number of Guests *
                   </label>
-                  <select
+                  <CustomSelect
                     value={guests}
-                    onChange={(e) => setGuests(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#0f3460]"
-                  >
-                    {[1, 2, 3, 4, 5, 6, 8, 10].map((num) => (
-                      <option key={num} value={num}>
-                        {num} {num === 1 ? "Traveler" : "Travelers"}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => setGuests(Number(val))}
+                    options={[1, 2, 3, 4, 5, 6, 8, 10].map((num) => ({
+                      value: num,
+                      label: `${num} ${num === 1 ? "Traveler" : "Travelers"}`,
+                    }))}
+                  />
                 </div>
               </div>
 

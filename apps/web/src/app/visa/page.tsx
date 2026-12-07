@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   ShieldCheck, Clock, CheckCircle2, AlertCircle, ArrowRight,
-  Search, FileText, Sparkles, HelpCircle, MapPin, ChevronRight, ChevronDown, Globe, AlertTriangle, Car
+  Search, FileText, HelpCircle, MapPin, ChevronRight, ChevronDown, Globe, AlertTriangle, Car
 } from "lucide-react";
 import { COUNTRIES, getCountryEligibility } from "@/lib/visa-countries";
 import { LanguageSelector } from "@/components/LanguageSelector";
@@ -46,7 +46,7 @@ export default function VisaLandingPage() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen bg-surface-sky">
       {/* ═══════════════════════════════════════════════════════ HEADER */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
@@ -96,7 +96,7 @@ export default function VisaLandingPage() {
       </header>
 
       {/* ═══════════════════════════════════════════════════════ HERO */}
-      <section className="relative z-10 py-12 sm:py-16 md:py-24" style={{ backgroundColor: "#0f3460" }}>
+      <section className="relative z-10 py-12 sm:py-16 md:py-24 bg-brand-800">
         <div className="container-section relative z-10 text-center max-w-3xl mx-auto">
           <span
             className="inline-block rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-widest mb-4"
@@ -157,7 +157,7 @@ export default function VisaLandingPage() {
                   <div className="rounded-xl p-4 bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-bold text-sm">🎉 You Do Not Need a Visa!</p>
+                      <p className="font-bold text-sm">No visa needed for your passport</p>
                       <p className="text-xs text-emerald-800 mt-1 leading-relaxed">
                         Citizens of <b>{eligibilityResult.name}</b> are exempt from visa requirements ({eligibilityResult.stayDuration}).
                         You can enter Azerbaijan directly with your valid national passport or ID card!
@@ -168,9 +168,9 @@ export default function VisaLandingPage() {
 
                 {eligibilityResult.category === "evisa_eligible" && (
                   <div className="rounded-xl p-4 bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
-                    <Sparkles className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+                    <FileText className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-bold text-sm">✓ 100% Eligible for Official e-Visa</p>
+                      <p className="font-bold text-sm">Eligible for the official e-Visa</p>
                       <p className="text-xs text-amber-800 mt-1 leading-relaxed">
                         Citizens of <b>{eligibilityResult.name}</b> can obtain a single-entry electronic visa online.
                         Choose between <b>Standard (3 Days)</b> or <b>Urgent (3 Hours)</b> processing below.
@@ -212,7 +212,7 @@ export default function VisaLandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Standard Tier */}
-            <div className="rounded-3xl bg-white p-8 border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+            <div className="rounded-2xl bg-white p-7 border border-slate-200 shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <span className="rounded-full bg-slate-100 text-slate-700 font-semibold px-3 py-1 text-xs uppercase tracking-wider">
@@ -224,7 +224,7 @@ export default function VisaLandingPage() {
                 </div>
                 <h3 className="font-display text-2xl font-bold text-slate-900 mb-2">{t.visaPage.standardTitle}</h3>
                 <p className="text-xs text-slate-500 mb-6">
-                  Perfect for travelers planning their journey ahead. Valid for 90 days with a 30-day stay.
+                  For travelers applying ahead of their trip. Valid for 90 days with a 30-day stay.
                 </p>
 
                 <div className="mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-100">
@@ -258,17 +258,17 @@ export default function VisaLandingPage() {
                 href="/visa/apply?type=standard"
                 className="w-full rounded-2xl py-3.5 text-center text-xs font-semibold text-slate-800 border border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer"
               >
-                {t.visaPage.applyStandard} &rarr;
+                {t.visaPage.applyStandard}
               </Link>
             </div>
 
             {/* Urgent Tier */}
             <div
-              className="rounded-3xl p-8 shadow-xl relative overflow-hidden flex flex-col justify-between text-white"
+              className="rounded-2xl p-7 shadow-card-hover relative overflow-hidden flex flex-col justify-between text-white"
               style={{ backgroundColor: "#0f3460", border: "2px solid #f59e0b" }}
             >
               <div className="absolute top-0 right-0 bg-[#f59e0b] text-[#061225] text-[10px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-bl-xl">
-                ⚡ Most Popular for Quick Trips
+                Best for short-notice trips
               </div>
 
               <div>
@@ -404,7 +404,7 @@ export default function VisaLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ FOOTER */}
-      <footer className="py-10 text-center text-xs text-slate-500" style={{ backgroundColor: "#f0f9ff" }}>
+      <footer className="py-10 text-center text-xs text-slate-500 bg-surface-sky">
         <p>&copy; {new Date().getFullYear()} {CURRENT_BRAND.name} &middot; Official Partner for Azerbaijan Travel & e-Visa Assistance.</p>
         <p className="mt-1">Compatible with the State Agency for Public Service and Social Innovations under the President of the Republic of Azerbaijan (ASAN Visa).</p>
       </footer>

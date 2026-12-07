@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Fraunces } from "next/font/google";
+import { Outfit, Fraunces, Noto_Sans_Arabic } from "next/font/google";
 import "@travel/ui/styles";
 import { LanguageProvider } from "@/lib/i18n";
 import { SettingsProvider } from "@/lib/settings-context";
@@ -21,6 +21,13 @@ const fraunces = Fraunces({
   subsets: ["latin", "latin-ext"],
   display: "swap",
   variable: "--font-display",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  display: "swap",
+  variable: "--font-arabic",
   weight: ["400", "500", "600", "700", "800"],
 });
 
@@ -337,7 +344,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${fraunces.variable} font-body`}
+      className={`${outfit.variable} ${fraunces.variable} ${notoArabic.variable} font-body`}
       suppressHydrationWarning
     >
       <head>
@@ -351,12 +358,12 @@ export default function RootLayout({
         {/* Preconnect to Unsplash CDN — saves ~300ms DNS+TCP+TLS on mobile */}
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
-        {/* Preload LCP hero image — matches raw Unsplash URL (unoptimized=true on first slide) */}
+        {/* Preload LCP hero image — matches local hero image (unoptimized=true on first slide) */}
         <link
           rel="preload"
           as="image"
-          type="image/webp"
-          href="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80&auto=format&fm=webp"
+          type="image/jpeg"
+          href="/images/hero-baku-island.jpg"
           fetchPriority="high"
         />
         <script

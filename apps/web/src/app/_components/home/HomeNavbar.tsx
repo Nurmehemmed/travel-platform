@@ -3,14 +3,14 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
-  MapPin, Shield, Star, Award, ChevronDown, User as UserIcon, LogOut, Bookmark, FileText, Car,
-  Sparkles, Globe, Menu, X, Share2, Copy, CheckCheck, Loader2, Heart, Check, ArrowRight, Wifi,
-  HeartPulse, Briefcase
+  Shield, ChevronDown, LogOut, Bookmark, FileText, Car,
+  Compass, Menu, X, Heart, Wifi, HeartPulse, Briefcase
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { CurrencySelector } from "@/components/CurrencySelector";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CURRENT_BRAND } from "@/lib/brand";
 import type { AuthUser } from "@/components/AuthModal";
 
 interface HomeNavbarProps {
@@ -83,361 +83,348 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
   const { language, t, isRtl } = useLanguage();
 
   return (
-<header
-        dir={isRtl ? "rtl" : "ltr"}
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-[#0f3460] border-b border-transparent shadow-none"
-        }`}
-      >
-        <div className="container-section flex h-16 items-center justify-between gap-3 relative z-20">
-          {/* Logo — always shrink-0 so it never gets crushed */}
-          <Link href="/" className="flex shrink-0 items-center" aria-label="Bakuya — Discover Azerbaijan">
-            <BrandLogo variant="header" />
-          </Link>
+    <header
+      dir={isRtl ? "rtl" : "ltr"}
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10"
+          : "bg-brand-800 border-b border-transparent shadow-none"
+      }`}
+    >
+      <div className="container-section flex h-16 items-center justify-between gap-3 relative z-20">
+        <Link href="/" className="flex shrink-0 items-center" aria-label={`${CURRENT_BRAND.name} — Discover Azerbaijan`}>
+          <BrandLogo variant="header" />
+        </Link>
 
-          {/* Nav links — min-w-0 so it can shrink for long translations, no shrink-0 */}
-          <nav className="hidden xl:flex items-center gap-3 min-w-0 flex-1 justify-center">
-            {/* ── Services Dropdown (Pill button with badge, placed first) ── */}
-            <div
-              id="services-dropdown-container"
-              className="relative shrink-0"
-              onMouseEnter={handleServicesMouseEnter}
-              onMouseLeave={handleServicesMouseLeave}
+        <nav className="hidden xl:flex items-center gap-3 min-w-0 flex-1 justify-center">
+          <div
+            id="services-dropdown-container"
+            className="relative shrink-0"
+            onMouseEnter={handleServicesMouseEnter}
+            onMouseLeave={handleServicesMouseLeave}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                if (servicesTimeoutRef.current) {
+                  clearTimeout(servicesTimeoutRef.current);
+                  servicesTimeoutRef.current = null;
+                }
+                setServicesDropdownOpen((prev) => !prev);
+              }}
+              className={`flex items-center gap-1.5 text-xs font-bold transition-colors duration-150 cursor-pointer py-1.5 px-3 rounded-full border whitespace-nowrap shrink-0 ${
+                servicesDropdownOpen
+                  ? "bg-accent-400 text-brand-900 border-accent-300 ring-2 ring-accent-400/30"
+                  : "bg-white/10 hover:bg-white/20 text-white border-white/20 hover:border-accent-400/60"
+              }`}
+              aria-expanded={servicesDropdownOpen}
             >
-              <button
-                type="button"
-                onClick={() => {
-                  if (servicesTimeoutRef.current) {
-                    clearTimeout(servicesTimeoutRef.current);
-                    servicesTimeoutRef.current = null;
-                  }
-                  setServicesDropdownOpen((prev) => !prev);
-                }}
-                className={`flex items-center gap-1.5 text-xs font-bold transition-colors duration-150 cursor-pointer py-1.5 px-3 rounded-full border whitespace-nowrap shadow-sm shrink-0 ${
-                  servicesDropdownOpen
-                    ? "bg-amber-400 text-[#061225] border-amber-300 ring-2 ring-amber-400/30"
-                    : "bg-white/10 hover:bg-white/20 text-white border-white/20 hover:border-amber-400/60"
+              <span>
+                {language === "AZ"
+                  ? "Xidmətlər"
+                  : language === "RU"
+                  ? "Услуги"
+                  : language === "FR"
+                  ? "Services"
+                  : language === "AR"
+                  ? "الخدمات"
+                  : language === "DE"
+                  ? "Services"
+                  : "Services"}
+              </span>
+              <span className={`text-[9px] font-black rounded-full px-1.5 py-0.5 leading-none shrink-0 border ${
+                servicesDropdownOpen
+                  ? "bg-brand-900 text-accent-300 border-transparent"
+                  : "bg-accent-400/20 text-accent-300 border-accent-400/30"
+              }`}>
+                6
+              </span>
+              <ChevronDown
+                className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
+                  servicesDropdownOpen ? "rotate-180 text-brand-900" : "text-white/70"
                 }`}
-                aria-expanded={servicesDropdownOpen}
+              />
+            </button>
+
+            {servicesDropdownOpen && (
+              <div
+                className="absolute start-0 top-full pt-2 w-[350px] sm:w-[370px] z-50 max-h-[calc(100vh-5rem)] overflow-y-auto"
+                onMouseEnter={handleServicesMouseEnter}
+                onMouseLeave={handleServicesMouseLeave}
               >
-                <Sparkles className={`h-3.5 w-3.5 shrink-0 ${servicesDropdownOpen ? "text-[#061225]" : "text-amber-400"}`} />
-                <span>
-                  {language === "AZ"
-                    ? "Xidmətlər"
-                    : language === "RU"
-                    ? "Услуги"
-                    : language === "FR"
-                    ? "Services"
-                    : language === "AR"
-                    ? "الخدمات"
-                    : language === "DE"
-                    ? "Services"
-                    : "Services"}
-                </span>
-                <span className={`text-[9px] font-black rounded-full px-1.5 py-0.5 leading-none shrink-0 border ${
-                  servicesDropdownOpen
-                    ? "bg-[#061225] text-amber-300 border-transparent"
-                    : "bg-amber-400/20 text-amber-300 border-amber-400/30"
-                }`}>
-                  6
-                </span>
-                <ChevronDown
-                  className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
-                    servicesDropdownOpen ? "rotate-180 text-[#061225]" : "text-white/70"
-                  }`}
-                />
-              </button>
-
-              {servicesDropdownOpen && (
-                <div
-                  className="absolute start-0 top-full pt-2 w-[350px] sm:w-[370px] z-50 max-h-[calc(100vh-5rem)] overflow-y-auto"
-                  onMouseEnter={handleServicesMouseEnter}
-                  onMouseLeave={handleServicesMouseLeave}
-                >
-                  <div
-                    className="rounded-2xl p-2.5 shadow-2xl backdrop-blur-xl border border-white/10 space-y-1"
-                    style={{ backgroundColor: "#061225" }}
-                  >
-                    <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-white/10 mb-1 flex items-center justify-between">
-                      <span>
-                        {language === "AZ"
-                          ? "Səyahət Xidmətləri"
-                          : language === "RU"
-                          ? "Туристические Услуги"
-                          : language === "FR"
-                          ? "Services Touristiques"
-                          : language === "AR"
-                          ? "خدمات السفر"
-                          : language === "DE"
-                          ? "Reise-Services"
-                          : "Travel Services"}
-                      </span>
-                      <span className="text-[9px] text-amber-400 font-semibold">6 Services</span>
-                    </div>
-
-                    {/* 1. eSIM Internet */}
-                    <Link
-                      href="/esim"
-                      onClick={closeServicesDropdown}
-                      className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
-                    >
-                      <div className="p-2 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <Wifi className="h-4 w-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                            {language === "AZ" ? "eSIM Mobil İnternet" : language === "RU" ? "eSIM Интернет" : language === "FR" ? "eSIM Internet" : language === "AR" ? "شريحة إنترنت eSIM" : language === "DE" ? "eSIM Internet" : "Tourist eSIM Internet"}
-                          </span>
-                          <span className="rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
-                            4G/5G
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
-                          {language === "AZ"
-                            ? "Sürətli internet, ani QR kod aktivasiyası"
-                            : language === "RU"
-                            ? "Высокоскоростной интернет, мгновенный QR"
-                            : language === "FR"
-                            ? "Internet 4G/5G, activation QR immédiate"
-                            : language === "AR"
-                            ? "إنترنت 4G/5G فائق السرعة مع رمز QR فوري"
-                            : language === "DE"
-                            ? "Highspeed 4G/5G, sofortige QR-Aktivierung"
-                            : "High-speed 4G/5G tourist data, instant QR"}
-                        </p>
-                      </div>
-                    </Link>
-
-                    {/* 2. e-Visa */}
-                    <Link
-                      href="/visa"
-                      onClick={closeServicesDropdown}
-                      className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
-                    >
-                      <div className="p-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <FileText className="h-4 w-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                            {t.nav.evisa}
-                          </span>
-                          <span className="rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
-                            {t.nav.fastBadge || "3h"}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
-                          {language === "AZ"
-                            ? "Rəsmi ASAN Elektron Viza"
-                            : language === "RU"
-                            ? "Официальная виза ASAN за 3 часа"
-                            : language === "FR"
-                            ? "e-Visa officiel ASAN en 3h"
-                            : language === "AR"
-                            ? "تأشيرة ASAN الرسمية خلال 3 ساعات"
-                            : language === "DE"
-                            ? "Offizielles ASAN e-Visum in 3 Std."
-                            : "Official ASAN 3-hour electronic visa"}
-                        </p>
-                      </div>
-                    </Link>
-
-                    {/* 3. Airport Transfer */}
-                    <Link
-                      href="/transfer"
-                      onClick={closeServicesDropdown}
-                      className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
-                    >
-                      <div className="p-2 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <Car className="h-4 w-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                            {t.nav.transfer}
-                          </span>
-                          <span className="rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
-                            24/7 VIP
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
-                          {language === "AZ"
-                            ? "GYD Hava Limanı transferi · Qadın sürücü seçimi"
-                            : language === "RU"
-                            ? "Трансфер из GYD · Женщина-водитель"
-                            : language === "FR"
-                            ? "Transfert aéroport GYD · Option chauffeuse"
-                            : language === "AR"
-                            ? "توصيل مطار باكو · خيار سائقة أنثى"
-                            : language === "DE"
-                            ? "Baku GYD Transfer · Chauffeurin"
-                            : "Baku GYD Airport pickup · Female chauffeur"}
-                        </p>
-                      </div>
-                    </Link>
-
-                    {/* 4. Custom Itinerary */}
-                    <Link
-                      href="/custom-itinerary"
-                      onClick={closeServicesDropdown}
-                      className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
-                    >
-                      <div className="p-2 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <Sparkles className="h-4 w-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                            {language === "AZ"
-                              ? "Fərdi Tur Planlayıcı"
-                              : language === "RU"
-                              ? "Конструктор Туров"
-                              : language === "FR"
-                              ? "Circuit Sur-Mesure"
-                              : language === "AR"
-                              ? "تصميم برنامج خاص"
-                              : language === "DE"
-                              ? "Individueller Reiseplaner"
-                              : "Custom Tour Planner"}
-                          </span>
-                          <span className="rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
-                            {language === "AZ"
-                              ? "Fərdi"
-                              : language === "RU"
-                              ? "Под ключ"
-                              : language === "FR"
-                              ? "Sur-Mesure"
-                              : language === "AR"
-                              ? "خاص"
-                              : language === "DE"
-                              ? "Individuell"
-                              : "Bespoke"}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
-                          {language === "AZ"
-                            ? "Fərdi səyahət marşrutu qurun"
-                            : language === "RU"
-                            ? "Индивидуальный маршрут под ключ"
-                            : language === "FR"
-                            ? "Votre voyage personnalisé en Azerbaïdjan"
-                            : language === "AR"
-                            ? "صمم برنامجك السياحي الخاص"
-                            : language === "DE"
-                            ? "Maßgeschneiderte Reise durch Aserbaidschan"
-                            : "Tailor-made Caucasus bespoke journeys"}
-                        </p>
-                      </div>
-                    </Link>
-
-                    {/* 5. Medical Tourism & SPA */}
-                    <Link
-                      href="/medical"
-                      onClick={closeServicesDropdown}
-                      className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
-                    >
-                      <div className="p-2 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <HeartPulse className="h-4 w-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                            {language === "AZ"
-                              ? "Müalicəvi Turizm & Naftalan"
-                              : language === "RU"
-                              ? "Медицинский Туризм и СПА"
-                              : language === "FR"
-                              ? "Tourisme Médical & Spa"
-                              : language === "AR"
-                              ? "السياحة العلاجية ونفطالان"
-                              : language === "DE"
-                              ? "Medizintourismus & Kur"
-                              : "Medical Tourism & SPA"}
-                          </span>
-                          <span className="rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
-                            {language === "AZ"
-                              ? "Sağlamlıq"
-                              : language === "RU"
-                              ? "СПА и отдых"
-                              : language === "FR"
-                              ? "Bien-être"
-                              : language === "AR"
-                              ? "صحة واستجمام"
-                              : language === "DE"
-                              ? "Wellness"
-                              : "Wellness & SPA"}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
-                          {language === "AZ"
-                            ? "Naftalan neft vannaları və sanatoriya istirahəti"
-                            : language === "RU"
-                            ? "Лечебная нафталановая нефть и санатории"
-                            : language === "FR"
-                            ? "Bains de pétrole de Naftalan et séjours bien-être"
-                            : language === "AR"
-                            ? "حمامات نفط نفطالان ومصحات الاستشفاء"
-                            : language === "DE"
-                            ? "Naftalan Heilölbäder & Sanatorien"
-                            : "Naftalan crude oil baths & sanatorium retreats"}
-                        </p>
-                      </div>
-                    </Link>
-
-                    {/* 6. MICE & Corporate */}
-                    <Link
-                      href="/mice"
-                      onClick={closeServicesDropdown}
-                      className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
-                    >
-                      <div className="p-2 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <Briefcase className="h-4 w-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                            {language === "AZ"
-                              ? "MICE & Korporativ Tədbirlər"
-                              : language === "RU"
-                              ? "MICE и Корпоративы"
-                              : language === "FR"
-                              ? "MICE & Événements Pro"
-                              : language === "AR"
-                              ? "سياحة المؤتمرات والشركات"
-                              : language === "DE"
-                              ? "MICE & Firmenevents"
-                              : "MICE & Corporate Events"}
-                          </span>
-                          <span className="rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
-                            {language === "AZ"
-                              ? "B2B Qrup"
-                              : language === "AR"
-                              ? "وفود B2B"
-                              : "B2B"}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
-                          {language === "AZ"
-                            ? "Konfranslar, şirkət səfərləri və qrup logistikası"
-                            : language === "RU"
-                            ? "Конференции, деловой туризм и трансферы"
-                            : language === "FR"
-                            ? "Séminaires d'entreprise et congrès à Bakou"
-                            : language === "AR"
-                            ? "تنظيم المؤتمرات وفعاليات الشركات والوفود"
-                            : language === "DE"
-                            ? "Kongresse, Tagungen und Firmenevents in Baku"
-                            : "Conferences, team retreats & corporate travel"}
-                        </p>
-                      </div>
-                    </Link>
+                <div className="rounded-2xl p-2.5 shadow-xl bg-brand-900 border border-white/10 space-y-1">
+                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-white/10 mb-1 flex items-center justify-between">
+                    <span>
+                      {language === "AZ"
+                        ? "Səyahət Xidmətləri"
+                        : language === "RU"
+                        ? "Туристические Услуги"
+                        : language === "FR"
+                        ? "Services Touristiques"
+                        : language === "AR"
+                        ? "خدمات السفر"
+                        : language === "DE"
+                        ? "Reise-Services"
+                        : "Travel Services"}
+                    </span>
+                    <span className="text-[9px] text-accent-400 font-semibold">6 Services</span>
                   </div>
+
+                  <Link
+                    href="/esim"
+                    onClick={closeServicesDropdown}
+                    className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
+                  >
+                    <div className="p-2 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-400 shrink-0">
+                      <Wifi className="h-4 w-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-white group-hover:text-accent-400 transition-colors">
+                          {language === "AZ" ? "eSIM Mobil İnternet" : language === "RU" ? "eSIM Интернет" : language === "FR" ? "eSIM Internet" : language === "AR" ? "شريحة إنترنت eSIM" : language === "DE" ? "eSIM Internet" : "Tourist eSIM Internet"}
+                        </span>
+                        <span className="rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
+                          4G/5G
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                        {language === "AZ"
+                          ? "Sürətli internet, ani QR kod aktivasiyası"
+                          : language === "RU"
+                          ? "Высокоскоростной интернет, мгновенный QR"
+                          : language === "FR"
+                          ? "Internet 4G/5G, activation QR immédiate"
+                          : language === "AR"
+                          ? "إنترنت 4G/5G فائق السرعة مع رمز QR فوري"
+                          : language === "DE"
+                          ? "Highspeed 4G/5G, sofortige QR-Aktivierung"
+                          : "High-speed 4G/5G tourist data, instant QR"}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/visa"
+                    onClick={closeServicesDropdown}
+                    className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
+                  >
+                    <div className="p-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 shrink-0">
+                      <FileText className="h-4 w-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-white group-hover:text-accent-400 transition-colors">
+                          {t.nav.evisa}
+                        </span>
+                        <span className="rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
+                          {t.nav.fastBadge || "3h"}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                        {language === "AZ"
+                          ? "Rəsmi ASAN Elektron Viza"
+                          : language === "RU"
+                          ? "Официальная виза ASAN за 3 часа"
+                          : language === "FR"
+                          ? "e-Visa officiel ASAN en 3h"
+                          : language === "AR"
+                          ? "تأشيرة ASAN الرسمية خلال 3 ساعات"
+                          : language === "DE"
+                          ? "Offizielles ASAN e-Visum in 3 Std."
+                          : "Official ASAN 3-hour electronic visa"}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/transfer"
+                    onClick={closeServicesDropdown}
+                    className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
+                  >
+                    <div className="p-2 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-400 shrink-0">
+                      <Car className="h-4 w-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-white group-hover:text-accent-400 transition-colors">
+                          {t.nav.transfer}
+                        </span>
+                        <span className="rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
+                          24/7 VIP
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                        {language === "AZ"
+                          ? "GYD Hava Limanı transferi · Qadın sürücü seçimi"
+                          : language === "RU"
+                          ? "Трансфер из GYD · Женщина-водитель"
+                          : language === "FR"
+                          ? "Transfert aéroport GYD · Option chauffeuse"
+                          : language === "AR"
+                          ? "توصيل مطار باكو · خيار سائقة أنثى"
+                          : language === "DE"
+                          ? "Baku GYD Transfer · Chauffeurin"
+                          : "Baku GYD Airport pickup · Female chauffeur"}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/custom-itinerary"
+                    onClick={closeServicesDropdown}
+                    className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
+                  >
+                    <div className="p-2 rounded-lg bg-accent-500/15 border border-accent-500/30 text-accent-400 shrink-0">
+                      <Compass className="h-4 w-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-white group-hover:text-accent-400 transition-colors">
+                          {language === "AZ"
+                            ? "Fərdi Tur Planlayıcı"
+                            : language === "RU"
+                            ? "Конструктор Туров"
+                            : language === "FR"
+                            ? "Circuit Sur-Mesure"
+                            : language === "AR"
+                            ? "تصميم برنامج خاص"
+                            : language === "DE"
+                            ? "Individueller Reiseplaner"
+                            : "Custom Tour Planner"}
+                        </span>
+                        <span className="rounded bg-accent-500/20 text-accent-300 border border-accent-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
+                          {language === "AZ"
+                            ? "Fərdi"
+                            : language === "RU"
+                            ? "Под ключ"
+                            : language === "FR"
+                            ? "Sur-Mesure"
+                            : language === "AR"
+                            ? "خاص"
+                            : language === "DE"
+                            ? "Individuell"
+                            : "Private"}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                        {language === "AZ"
+                          ? "Fərdi səyahət marşrutu qurun"
+                          : language === "RU"
+                          ? "Индивидуальный маршрут под ключ"
+                          : language === "FR"
+                          ? "Votre voyage personnalisé en Azerbaïdjan"
+                          : language === "AR"
+                          ? "صمم برنامجك السياحي الخاص"
+                          : language === "DE"
+                          ? "Maßgeschneiderte Reise durch Aserbaidschan"
+                          : "Tailor-made private Caucasus itineraries"}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/medical"
+                    onClick={closeServicesDropdown}
+                    className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
+                  >
+                    <div className="p-2 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 shrink-0">
+                      <HeartPulse className="h-4 w-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-white group-hover:text-accent-400 transition-colors">
+                          {language === "AZ"
+                            ? "Müalicəvi Turizm & Naftalan"
+                            : language === "RU"
+                            ? "Медицинский Туризм и СПА"
+                            : language === "FR"
+                            ? "Tourisme Médical & Spa"
+                            : language === "AR"
+                            ? "السياحة العلاجية ونفطالان"
+                            : language === "DE"
+                            ? "Medizintourismus & Kur"
+                            : "Medical Tourism & SPA"}
+                        </span>
+                        <span className="rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
+                          {language === "AZ"
+                            ? "Sağlamlıq"
+                            : language === "RU"
+                            ? "СПА и отдых"
+                            : language === "FR"
+                            ? "Bien-être"
+                            : language === "AR"
+                            ? "صحة واستجمام"
+                            : language === "DE"
+                            ? "Wellness"
+                            : "Wellness & SPA"}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                        {language === "AZ"
+                          ? "Naftalan neft vannaları və sanatoriya istirahəti"
+                          : language === "RU"
+                          ? "Лечебная нафталановая нефть и санатории"
+                          : language === "FR"
+                          ? "Bains de pétrole de Naftalan et séjours bien-être"
+                          : language === "AR"
+                          ? "حمامات نفط نفطالان ومصحات الاستشفاء"
+                          : language === "DE"
+                          ? "Naftalan Heilölbäder & Sanatorien"
+                          : "Naftalan crude oil baths & sanatorium retreats"}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/mice"
+                    onClick={closeServicesDropdown}
+                    className="flex items-start gap-3 p-2 rounded-xl hover:bg-white/10 transition-colors group"
+                  >
+                    <div className="p-2 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-400 shrink-0">
+                      <Briefcase className="h-4 w-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-white group-hover:text-accent-400 transition-colors">
+                          {language === "AZ"
+                            ? "MICE & Korporativ Tədbirlər"
+                            : language === "RU"
+                            ? "MICE и Корпоративы"
+                            : language === "FR"
+                            ? "MICE & Événements Pro"
+                            : language === "AR"
+                            ? "سياحة المؤتمرات والشركات"
+                            : language === "DE"
+                            ? "MICE & Firmenevents"
+                            : "MICE & Corporate Events"}
+                        </span>
+                        <span className="rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 px-1.5 py-0.5 text-[9px] font-semibold">
+                          {language === "AZ"
+                            ? "B2B Qrup"
+                            : language === "AR"
+                            ? "وفود B2B"
+                            : "B2B"}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                        {language === "AZ"
+                          ? "Konfranslar, şirkət səfərləri və qrup logistikası"
+                          : language === "RU"
+                          ? "Конференции, деловой туризм и трансферы"
+                          : language === "FR"
+                          ? "Séminaires d'entreprise et congrès à Bakou"
+                          : language === "AR"
+                          ? "تنظيم المؤتمرات وفعاليات الشركات والوفود"
+                          : language === "DE"
+                          ? "Kongresse, Tagungen und Firmenevents in Baku"
+                          : "Conferences, team retreats & corporate travel"}
+                      </p>
+                    </div>
+                  </Link>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
+          </div>
 
             {[
               { label: t.nav.tours, href: "#tours" },
@@ -477,14 +464,11 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
               <div className="relative flex items-center justify-center">
                 <Heart
                   className={`h-4 w-4 shrink-0 transition-colors ${
-                    savedTourIds.length > 0 ? "fill-[#f59e0b] text-[#f59e0b]" : "text-white/80"
+                    savedTourIds.length > 0 ? "fill-accent-500 text-accent-500" : "text-white/80"
                   }`}
                 />
                 {savedTourIds.length > 0 && (
-                  <span
-                    className="absolute -top-1.5 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full text-[9px] font-bold px-0.5 shadow-sm"
-                    style={{ backgroundColor: "#f59e0b", color: "#061225" }}
-                  >
+                  <span className="absolute -top-1.5 -end-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-accent-500 text-brand-900 text-[9px] font-bold px-0.5 shadow-sm">
                     {savedTourIds.length}
                   </span>
                 )}
@@ -500,13 +484,9 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                   onClick={() => {
                     setUserDropdownOpen((prev) => !prev);
                   }}
-                  className="flex items-center gap-2 rounded-full py-1.5 px-3 transition-colors hover:bg-white/10 cursor-pointer shrink-0 whitespace-nowrap"
-                  style={{ border: "1px solid rgba(245, 158, 11, 0.4)" }}
+                  className="flex items-center gap-2 rounded-full py-1.5 px-3 border border-accent-500/40 transition-colors hover:bg-white/10 cursor-pointer shrink-0 whitespace-nowrap"
                 >
-                  <div
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm shrink-0"
-                    style={{ backgroundColor: "#f59e0b" }}
-                  >
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-500 text-xs font-bold text-white shadow-sm shrink-0">
                     {currentUser.name
                       ? currentUser.name.charAt(0).toUpperCase()
                       : currentUser.email.charAt(0).toUpperCase()}
@@ -518,13 +498,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                 </button>
 
                 {userDropdownOpen && (
-                  <div
-                    className="absolute end-0 top-full mt-2 w-56 rounded-2xl p-2 shadow-2xl z-50 animate-scale-up"
-                    style={{
-                      backgroundColor: "#f0f9ff",
-                      border: "1px solid #e0f2fe",
-                    }}
-                  >
+                  <div className="absolute end-0 top-full mt-2 w-56 rounded-2xl p-2 bg-surface-sky border border-sky-100 shadow-xl z-50 animate-fade-in">
                     <div className="px-3 py-2 border-b border-slate-200/80 mb-1">
                       <p className="text-xs font-bold text-slate-900 truncate">
                         {currentUser.name || "Traveler"}
@@ -538,10 +512,9 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                       <Link
                         href="/admin"
                         onClick={() => setUserDropdownOpen(false)}
-                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 mb-1 shadow-sm"
-                        style={{ backgroundColor: "#0f3460" }}
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-white bg-brand-800 hover:bg-brand-700 transition-colors mb-1 shadow-sm"
                       >
-                        <Shield className="h-3.5 w-3.5 text-[#f59e0b]" />
+                        <Shield className="h-3.5 w-3.5 text-accent-500" />
                         {t.nav.adminPortal}
                       </Link>
                     )}
@@ -554,10 +527,10 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                         const el = document.getElementById("tours");
                         if (el) el.scrollIntoView({ behavior: "smooth" });
                       }}
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-black/5 transition-colors cursor-pointer text-left"
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-black/5 transition-colors cursor-pointer text-start"
                     >
                       <span className="flex items-center gap-2">
-                        <Bookmark className="h-3.5 w-3.5 text-[#f59e0b]" />
+                        <Bookmark className="h-3.5 w-3.5 text-accent-500" />
                         {t.nav.saved}
                       </span>
                       {savedTourIds.length > 0 && (
@@ -595,8 +568,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                     setAuthMode("signup");
                     setIsAuthOpen(true);
                   }}
-                  className="hidden sm:inline-block rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold transition-all duration-200 hover:opacity-90 hover:shadow-lg cursor-pointer whitespace-nowrap shrink-0"
-                  style={{ backgroundColor: "#f59e0b", color: "#061225" }}
+                  className="hidden sm:inline-block rounded-full bg-accent-500 hover:bg-accent-400 text-brand-900 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {language === "AZ"
                     ? "Qeydiyyat"
@@ -613,7 +585,6 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
               </div>
             )}
 
-            {/* Mobile menu toggle */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -625,12 +596,10 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
           </div>
         </div>
 
-        {/* Mobile slide-down navigation drawer */}
         {mobileMenuOpen && (
-          <div suppressHydrationWarning dir={isRtl ? "rtl" : "ltr"} className="xl:hidden border-t border-white/10 px-4 py-4 space-y-3 bg-[#0f3460] animate-fade-in shadow-xl">
+          <div suppressHydrationWarning dir={isRtl ? "rtl" : "ltr"} className="xl:hidden border-t border-white/10 px-4 py-4 space-y-3 bg-brand-800 animate-fade-in shadow-xl">
             <div className="flex flex-col space-y-1">
-              {/* Services Header */}
-              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400 px-1 pt-1 pb-1 flex items-center justify-between">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-accent-400 px-1 pt-1 pb-1 flex items-center justify-between">
                 <span>
                   {language === "AZ"
                     ? "Səyahət Xidmətləri"
@@ -644,16 +613,15 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                     ? "Reise-Services"
                     : "Travel Services"}
                 </span>
-                <span className="text-[9px] text-amber-300 font-bold bg-amber-400/20 px-1.5 py-0.5 rounded-full border border-amber-400/30">
+                <span className="text-[9px] text-accent-300 font-bold bg-accent-400/20 px-1.5 py-0.5 rounded-full border border-accent-400/30">
                   6 Services
                 </span>
               </div>
 
-              {/* eSIM link in mobile menu */}
               <Link
                 href="/esim"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm shadow-md mt-2 transition-transform active:scale-98 bg-gradient-to-r from-purple-600 to-indigo-600 text-white"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm mt-2 bg-brand-700 hover:bg-brand-600 text-white transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <Wifi className="h-4 w-4" />
@@ -670,27 +638,24 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                 </span>
               </Link>
 
-              {/* e-Visa link in mobile menu */}
               <Link
                 href="/visa"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm shadow-md mt-1 transition-transform active:scale-98"
-                style={{ backgroundColor: "#f59e0b", color: "#061225" }}
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm mt-1 bg-accent-500 text-brand-900 hover:bg-accent-400 transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4" />
                   <span>{t.nav.evisa}</span>
                 </div>
-                <span className="rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wider bg-[#061225] text-[#f59e0b]">
+                <span className="rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wider bg-brand-900 text-accent-400">
                   {t.nav.fastBadge}
                 </span>
               </Link>
 
-              {/* Transfer link in mobile menu */}
               <Link
                 href="/transfer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm shadow-md mt-1 transition-transform active:scale-98 bg-sky-600 text-white"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm mt-1 bg-sky-600 hover:bg-sky-700 text-white transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <Car className="h-4 w-4" />
@@ -701,14 +666,13 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                 </span>
               </Link>
 
-              {/* Custom Itinerary link in mobile menu */}
               <Link
                 href="/custom-itinerary"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm shadow-md mt-1 transition-transform active:scale-98 bg-gradient-to-r from-amber-500 to-amber-600 text-[#061225]"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-sm mt-1 bg-accent-400 hover:bg-accent-300 text-brand-900 transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[#061225]" />
+                  <Compass className="h-4 w-4 text-brand-900" />
                   <span>
                     {language === "AZ"
                       ? "Xüsusi Tur Planlayıcı"
@@ -717,12 +681,11 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                       : "Custom Tour Planner"}
                   </span>
                 </div>
-                <span className="rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wider bg-[#061225] text-amber-400">
+                <span className="rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wider bg-brand-900 text-accent-400">
                   Interactive
                 </span>
               </Link>
 
-              {/* Medical & MICE links in mobile menu */}
               <div className="grid grid-cols-2 gap-2 mt-1">
                 <Link
                   href="/medical"
@@ -742,7 +705,6 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                 </Link>
               </div>
 
-              {/* Main navigation / page sections */}
               <div className="pt-3 border-t border-white/10 mt-3 space-y-1">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pb-1">
                   {language === "AZ" ? "Səhifələr" : language === "RU" ? "Разделы" : "Explore"}
@@ -765,19 +727,15 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                 ))}
               </div>
 
-              {/* Auth actions in mobile menu */}
               {currentUser ? (
                 <div className="pt-3 border-t border-white/10 mt-2 flex items-center justify-between animate-fade-in">
                   <div className="flex items-center gap-2">
-                    <div
-                      className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm shrink-0"
-                      style={{ backgroundColor: "#f59e0b" }}
-                    >
+                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-500 text-xs font-bold text-white shadow-sm shrink-0">
                       {currentUser.name
                         ? currentUser.name.charAt(0).toUpperCase()
                         : currentUser.email.charAt(0).toUpperCase()}
                     </div>
-                    <div className="flex flex-col text-left leading-none max-w-[170px]">
+                    <div className="flex flex-col text-start leading-none max-w-[170px]">
                       <span className="text-xs font-bold text-white truncate">
                         {currentUser.name || "Traveler"}
                       </span>
@@ -817,8 +775,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
                       setIsAuthOpen(true);
                       setMobileMenuOpen(false);
                     }}
-                    className="flex-1 py-2 rounded-xl text-xs font-bold transition-all hover:opacity-95 shadow-md text-center cursor-pointer"
-                    style={{ backgroundColor: "#f59e0b", color: "#061225" }}
+                    className="flex-1 py-2 rounded-xl text-xs font-bold bg-accent-500 hover:bg-accent-400 text-brand-900 transition-colors text-center cursor-pointer"
                   >
                     {language === "AZ"
                       ? "Qeydiyyat"

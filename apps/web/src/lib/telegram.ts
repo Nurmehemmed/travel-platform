@@ -22,7 +22,7 @@ export async function sendTelegramVisaAlert(payload: VisaTelegramAlertPayload): 
   const chatId = process.env.TELEGRAM_CHAT_ID;
 
   if (!botToken || !chatId) {
-    console.log(
+    console.info(
       `[Telegram Alert] (Bot token/Chat ID not configured in .env): New ${payload.visaType.toUpperCase()} visa for ${payload.applicantName} (${payload.applicationNumber})`
     );
     return false;
@@ -155,7 +155,7 @@ export async function sendTelegramTransferAlert(
   const chatId = process.env.TELEGRAM_TRANSFER_CHAT_ID || process.env.TELEGRAM_CHAT_ID;
 
   if (!botToken || !chatId) {
-    console.log(
+    console.info(
       `[Telegram Transfer Alert] (not configured): New transfer ${payload.bookingNumber} for ${payload.passengerName}`
     );
     return false;
@@ -277,7 +277,7 @@ export async function sendTelegramTourAlert(
   const chatId = process.env.TELEGRAM_CHAT_ID;
 
   if (!botToken || !chatId) {
-    console.log(
+    console.info(
       `[Telegram Tour Alert] (not configured): New tour ${payload.reservationNumber} for ${payload.travelerName}`
     );
     return false;
@@ -364,7 +364,7 @@ export async function sendTelegramWaitlistAlert(
   const chatId = process.env.TELEGRAM_CHAT_ID;
 
   if (!botToken || !chatId) {
-    console.log(
+    console.info(
       `[Telegram Waitlist Alert] (not configured): Waitlist for ${payload.tourTitle} by ${payload.travelerName}`
     );
     return false;

@@ -224,7 +224,7 @@ export default function HomePage() {
   }, [toursList, activeFilter, searchQuery, savedTourIds]);
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen bg-surface-sky">
       <HomeNavbar
         currentUser={currentUser}
         authChecking={authChecking}
@@ -249,8 +249,6 @@ export default function HomePage() {
 
       <HomeStatsAndTrust />
 
-      <HomeServicesHub />
-
       <HomeSearchBar
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
@@ -268,6 +266,8 @@ export default function HomePage() {
         setActiveFilter={setActiveFilter}
         onBookTour={(tour) => setBookingModalTour(tour)}
       />
+
+      <HomeServicesHub />
 
       <HomeWhyUs />
 

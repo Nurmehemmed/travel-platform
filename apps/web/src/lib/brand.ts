@@ -2,10 +2,10 @@
  * @file brand.ts
  * @description Centralized brand identity configuration.
  * Allows effortless testing and switching of the platform's brand identity
- * (e.g. HiBaku vs Bakuya vs AddmeTour) with 100% clean reversibility.
+ * (e.g. Azetravel24 vs HiBaku vs Bakuya vs AddmeTour) with 100% clean reversibility.
  */
 
-export type BrandKey = "hibaku" | "bakuya" | "addmetour";
+export type BrandKey = "azetravel24" | "hibaku" | "bakuya" | "addmetour";
 
 export interface BrandConfig {
   brandKey: BrandKey;
@@ -28,13 +28,30 @@ export interface BrandConfig {
 
 /**
  * Brand Switcher:
- * - "hibaku"    -> HiBaku ("Hi, Baku! Discover Azerbaijan")
- * - "bakuya"    -> Bakuya ("Bakuya — Discover Azerbaijan")
- * - "addmetour" -> AddmeTour (Original brand identity)
+ * - "azetravel24" -> Azetravel24 ("Azetravel24.com — Discover More · 25+ Years of Travel Experience")
+ * - "hibaku"      -> HiBaku ("Hi, Baku! Discover Azerbaijan")
+ * - "bakuya"      -> Bakuya ("Bakuya — Discover Azerbaijan")
+ * - "addmetour"   -> AddmeTour (Original brand identity)
  */
-export const ACTIVE_BRAND: BrandKey = "bakuya";
+export const ACTIVE_BRAND: BrandKey = "azetravel24";
 
 export const BRANDS: Record<BrandKey, BrandConfig> = {
+  azetravel24: {
+    brandKey: "azetravel24",
+    name: "Azetravel24",
+    brandMark: "Azetravel24.com",
+    subMark: "25+ YEARS OF TRAVEL EXPERIENCE",
+    tagline: "Discover More · 25+ Years of Travel Experience",
+    legalName: "Azetravel24 Travel Services LLC",
+    domain: "azetravel24.com",
+    supportEmail: "info@azetravel24.com",
+    logo: {
+      full: "/images/azetravel24-logo.jpg",
+      emblem: "/images/azetravel24-emblem.png",
+      favicon: "/images/azetravel24-favicon.png",
+      alt: "Azetravel24.com — Discover More · 25+ Years of Travel Experience",
+    },
+  },
   hibaku: {
     brandKey: "hibaku",
     name: "HiBaku",
@@ -58,8 +75,8 @@ export const BRANDS: Record<BrandKey, BrandConfig> = {
     subMark: "DISCOVER AZERBAIJAN",
     tagline: "More Than a Destination",
     legalName: "Bakuya Travel Services LLC",
-    domain: "bakuya.com",
-    supportEmail: "info@bakuya.com",
+    domain: "azetravel24.com",
+    supportEmail: "info@azetravel24.com",
     logo: {
       full: "/images/bakuya-logo.png",
       emblem: "/images/bakuya-emblem.png",
@@ -72,7 +89,7 @@ export const BRANDS: Record<BrandKey, BrandConfig> = {
     name: "AddmeTour",
     brandMark: "addmetour",
     subMark: "Baku & Azerbaijan",
-    tagline: "Handcrafted Local Tours & VIP Travel",
+    tagline: "Private Local Tours & VIP Travel",
     legalName: "AddmeTour Travel Services LLC",
     domain: "addmetour.com",
     supportEmail: "info@addmetour.com",

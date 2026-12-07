@@ -62,7 +62,7 @@ export const NewTourModal: React.FC<NewTourModalProps> = ({
           role="dialog"
         >
           <div
-            className="relative w-full max-w-[520px] rounded-3xl p-8 shadow-2xl animate-scale-up"
+            className="relative w-full max-w-[520px] rounded-3xl p-8 shadow-2xl"
             style={{ backgroundColor: "#f0f9ff", border: "1px solid #e0f2fe" }}
           >
             <button
