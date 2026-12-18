@@ -24,10 +24,13 @@ export default function FloatingTravelServices() {
 
   if (isExcluded) return null;
 
+  const isHomePage = pathname === "/";
   const isVisaPage = pathname.startsWith("/visa");
   const isTransferPage = pathname.startsWith("/transfer");
 
-  const showServices = settings?.operations?.floatingServices !== false;
+  // Keep the homepage open and uncluttered: hide the heavy 2-in-1 service capsule on `/`
+  // (services live cleanly in the hero search card and navigation) and keep only WhatsApp FAB.
+  const showServices = !isHomePage && settings?.operations?.floatingServices !== false;
   const showWhatsapp = settings?.operations?.floatingWhatsapp !== false && Boolean(settings?.contact?.whatsappUrl);
 
   // If all floating widgets on the right dock are disabled, hide the entire aside

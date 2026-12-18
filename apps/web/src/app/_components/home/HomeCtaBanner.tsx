@@ -1,87 +1,109 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import React, { useState } from "react";
+import Image from "next/image";
 import { useLanguage } from "@/lib/i18n";
-import { useSiteSettings } from "@/lib/settings-context";
 
 export const HomeCtaBanner: React.FC = () => {
-  const { language, t } = useLanguage();
-  const { settings: siteConfig } = useSiteSettings();
+  const { language, showToast } = useLanguage();
+  const [email, setEmail] = useState("");
+
+  const heading =
+    language === "AZ"
+      ? "Endirimlər və yeniliklər üçün abunə ol"
+      : language === "RU"
+      ? "Подпишитесь на сезонные предложения"
+      : language === "FR"
+      ? "Recevez nos offres saisonnières"
+      : language === "AR"
+      ? "اشترك للحصول على العروض الموسمية"
+      : language === "DE"
+      ? "Saisonale Angebote & Routen erhalten"
+      : "Subscribe for seasonal offers & new routes";
+
+  const placeholder =
+    language === "AZ"
+      ? "E-poçt ünvanınız"
+      : language === "RU"
+      ? "Ваш email адрес"
+      : language === "AR"
+      ? "بريدك الإلكتروني"
+      : "Your email address";
+
+  const btnText =
+    language === "AZ"
+      ? "Göndər"
+      : language === "RU"
+      ? "Подписаться"
+      : language === "AR"
+      ? "إرسال"
+      : "Send";
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setEmail("");
+    showToast(
+      language === "AZ"
+        ? "Abunəliyiniz qeydə alındı!"
+        : language === "RU"
+        ? "Спасибо! Вы успешно подписаны."
+        : language === "AR"
+        ? "تم تسجيل اشتراكك بنجاح!"
+        : "Thank you! You're subscribed to seasonal updates.",
+      "success"
+    );
+  };
 
   return (
-<section className="py-20 bg-brand-800">
-        <div className="container-section text-center">
-          <p className="section-label mb-4 text-accent-400">
-            {language === "AZ"
-              ? "Boutique Fərdi & Qrup Turları"
-              : language === "RU"
-              ? "Авторские и индивидуальные туры"
-              : language === "FR"
-              ? "Circuits d'Exception sur Mesure"
-              : language === "AR"
-              ? "رحلات سياحية خاصة وتجارب فريدة"
-              : language === "DE"
-              ? "Individuelle & Geführte Rundreisen"
-              : "Boutique Private & Small-Group Travel"}
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6">
-            {language === "AZ"
-              ? "Azərbaycanı Bizimlə Kəşf Edin"
-              : language === "RU"
-              ? "Откройте для себя Азербайджан с нами"
-              : language === "FR"
-              ? "Explorez l'Azerbaïdjan avec nous"
-              : language === "AR"
-              ? "استكشف أذربيجان معنا اليوم"
-              : language === "DE"
-              ? "Entdecken Sie Aserbaidschan mit uns"
-              : "Plan Your Azerbaijan Trip"}
-          </h2>
-          <p className="text-white/80 max-w-xl mx-auto mb-10 text-sm md:text-base leading-relaxed">
-            {language === "AZ"
-              ? "Bakı mütəxəssislərimizlə əlaqə saxlayın, marşrutunuzu planlaşdırın və rezervasiyanızı tez təsdiqləyin."
-              : language === "RU"
-              ? "Свяжитесь с нашими местными экспертами в Баку для составления индивидуальной программы, быстрого подтверждения и комфортного трансфера."
-              : language === "FR"
-              ? "Contactez nos spécialistes locaux à Bakou pour concevoir votre itinéraire personnalisé avec confirmation instantanée et assistance 24/7."
-              : language === "AR"
-              ? "تواصل مع خبرائنا المحليين في باكو لتنسيق برنامج سياحي مخصص، تأكيد فوري، وخدمة نقل مريحة على مدار الساعة."
-              : language === "DE"
-              ? "Kontaktieren Sie unsere lokalen Reiseexperten in Baku für eine individuelle Reiseroute, sofortige Bestätigung und perfekten Service."
-              : "Talk to our Baku travel specialists to plan your itinerary, confirm dates quickly, and get 24/7 support during your trip."}
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="#tours"
-              aria-label="View all tour itineraries"
-              className="rounded-full bg-accent-500 hover:bg-accent-400 text-brand-900 px-8 py-4 font-semibold text-sm transition-colors duration-200"
+    <section className="relative mt-10 bg-cobalt-bright">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
+          {/* Left: Headline + Flush White Email Input + Golden Submit Button */}
+          <div className="lg:col-span-7 text-start">
+            <h2 className="font-sans text-2xl sm:text-3xl font-semibold text-white leading-snug max-w-lg">
+              {heading}
+            </h2>
+
+            <form
+              onSubmit={handleSubmit}
+              className="mt-7 flex flex-col sm:flex-row items-stretch max-w-lg rounded-xl overflow-hidden shadow-search-bar bg-white"
             >
-              {language === "AZ"
-                ? "Bütün Turlara Baxın"
-                : language === "RU"
-                ? "Посмотреть все туры"
-                : language === "FR"
-                ? "Voir tous les circuits"
-                : language === "AR"
-                ? "استعرض جميع الجولات"
-                : language === "DE"
-                ? "Alle Touren ansehen"
-                : "View Tour Itineraries"}
-            </Link>
-            <a
-              href={siteConfig.contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Direct WhatsApp inquiry with travel expert"
-              className="rounded-full border-2 border-white px-8 py-4 font-semibold text-sm text-white transition-colors duration-200 hover:bg-white hover:text-brand-900 flex items-center gap-2"
-            >
-              <MessageCircle className="h-4 w-4" />
-              WhatsApp Direct
-            </a>
+              <input
+                id="home-newsletter-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={placeholder}
+                aria-label={placeholder}
+                className="flex-1 bg-white px-5 py-3.5 text-sm text-ink-heading placeholder:text-ink-muted focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="bg-sun hover:bg-sun-hover text-brand-950 font-semibold text-sm px-8 py-3.5 transition-colors cursor-pointer shrink-0"
+              >
+                {btnText}
+              </button>
+            </form>
+          </div>
+
+          {/* Right: Clean Travel Accent Image Breaking Gently Upward */}
+          <div className="hidden lg:flex lg:col-span-5 justify-end">
+            <div className="relative -mt-24 -mb-6 w-full max-w-[360px] aspect-[4/3] rounded-3xl overflow-hidden shadow-search-bar ring-8 ring-white/25">
+              <Image
+                src="/images/baku-maiden-tower-wide.jpg"
+                alt="Scenic Azerbaijan travel experience"
+                fill
+                sizes="360px"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
   );
 };

@@ -7,33 +7,38 @@ import { TOURS } from "./_components/home/data";
 import {
   HomeNavbar,
   HomeHero,
-  HomeStatsAndTrust,
   HomeSearchBar,
   HomePopularTours,
   HomeWhyUs,
   HomeDestinations,
   HomeTransferPromo,
+  HomeFeaturedTrip,
+  HomeMedicalSpotlight,
   HomeServicesHub,
   HomeTestimonials,
-  HomeTravelGuide,
   HomeFaq,
   HomeCtaBanner,
   HomeFooter,
 } from "./_components/home";
 import type { AuthUser } from "@/components/AuthModal";
 
-// Dynamic Modal Imports
 const AuthModal = dynamic(() => import("@/components/AuthModal"), { ssr: false });
-const TourReservationModal = dynamic(() => import("@/components/TourReservationModal"), { ssr: false });
+const TourReservationModal = dynamic(() => import("@/components/TourReservationModal"), {
+  ssr: false,
+});
 
 export default function HomePage() {
   const [activeFilter, setActiveFilter] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [toursList, setToursList] = useState(TOURS);
-  const [toursLoading, setToursLoading] = useState(false);
+  const [toursLoading] = useState(false);
   const [savedTourIds, setSavedTourIds] = useState<string[]>([]);
-  const [bookingModalTour, setBookingModalTour] = useState<{ id: string; title: string; price: number } | null>(null);
+  const [bookingModalTour, setBookingModalTour] = useState<{
+    id: string;
+    title: string;
+    price: number;
+  } | null>(null);
 
   // Auth state
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
@@ -41,14 +46,14 @@ export default function HomePage() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { language, showToast, t } = useLanguage();
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [shareCopied, setShareCopied] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Hydrate local cache on mount and validate session immediately
   useEffect(() => {
     try {
-      const cached = localStorage.getItem("bakuya_user_session") || localStorage.getItem("addmetour_user_session");
+      const cached =
+        localStorage.getItem("bakuya_user_session") ||
+        localStorage.getItem("addmetour_user_session");
       if (cached) {
         setCurrentUser(JSON.parse(cached));
         setAuthChecking(false);
@@ -84,13 +89,13 @@ export default function HomePage() {
     };
   }, []);
 
-  // Scroll listener
+  // Scroll listener for transparent -> solid white navbar transition
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 20);
+          setIsScrolled(window.scrollY > 24);
           ticking = false;
         });
         ticking = true;
@@ -104,28 +109,8 @@ export default function HomePage() {
     };
   }, []);
 
-  const handleCopyLink = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.origin);
-      setShareCopied(true);
-      showToast(
-        language === "AZ"
-          ? "Keçid kopyalandı!"
-          : language === "RU"
-          ? "Ссылка скопирована!"
-          : "Link copied to clipboard!",
-        "success"
-      );
-      setTimeout(() => setShareCopied(false), 3000);
-    }
-  };
-
-  // Auto-advance hero background slider & fetch tours
+  // Deferred fetch of live tours & saved IDs
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % 3);
-    }, 6000);
-
     const runDeferredTasks = () => {
       try {
         const saved = localStorage.getItem("travel_saved_tour_ids");
@@ -158,15 +143,11 @@ export default function HomePage() {
     if (typeof window !== "undefined" && "requestIdleCallback" in window) {
       const idleId = (window as any).requestIdleCallback(runDeferredTasks, { timeout: 1500 });
       return () => {
-        clearInterval(timer);
         if ((window as any).cancelIdleCallback) (window as any).cancelIdleCallback(idleId);
       };
     } else {
       const timeoutId = setTimeout(runDeferredTasks, 100);
-      return () => {
-        clearInterval(timer);
-        clearTimeout(timeoutId);
-      };
+      return () => clearTimeout(timeoutId);
     }
   }, []);
 
@@ -202,7 +183,6 @@ export default function HomePage() {
     }
   };
 
-  // Filter tours
   const filteredTours = useMemo(() => {
     return toursList.filter((tour) => {
       const matchesCategory =
@@ -224,7 +204,7 @@ export default function HomePage() {
   }, [toursList, activeFilter, searchQuery, savedTourIds]);
 
   return (
-    <div className="min-h-screen bg-surface-sky">
+    <div className="min-h-screen bg-white text-ink-primary">
       <HomeNavbar
         currentUser={currentUser}
         authChecking={authChecking}
@@ -235,56 +215,54 @@ export default function HomePage() {
         savedTourIds={savedTourIds}
         setActiveFilter={setActiveFilter}
         isScrolled={isScrolled}
-        shareCopied={shareCopied}
-        handleCopyLink={handleCopyLink}
       />
 
-      <HomeHero
-        currentSlide={currentSlide}
-        setCurrentSlide={setCurrentSlide}
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        setActiveFilter={setActiveFilter}
-      />
+      <main>
+        {/* 1. Bright Sky Hero + Overlapping Unified Search Card */}
+        <HomeHero />
+        <HomeSearchBar
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          activeFilter={activeFilter}
+          setActiveFilter={setActiveFilter}
+          toursCount={filteredTours.length}
+        />
 
-      <HomeStatsAndTrust />
+        {/* 2. Staggered 4-Column Signature Experiences */}
+        <HomePopularTours
+          toursList={filteredTours}
+          toursLoading={toursLoading}
+          savedTourIds={savedTourIds}
+          toggleSaveTour={toggleSaveTour}
+          activeFilter={activeFilter}
+          setActiveFilter={setActiveFilter}
+          onBookTour={(tour) => setBookingModalTour(tour)}
+          setSearchQuery={setSearchQuery}
+        />
 
-      <HomeSearchBar
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        activeFilter={activeFilter}
-        setActiveFilter={setActiveFilter}
-        toursCount={filteredTours.length}
-      />
+        {/* 3. Merged Trust & Why Us Ice-Blue Band */}
+        <HomeWhyUs />
 
-      <HomePopularTours
-        toursList={filteredTours}
-        toursLoading={toursLoading}
-        savedTourIds={savedTourIds}
-        toggleSaveTour={toggleSaveTour}
-        activeFilter={activeFilter}
-        setActiveFilter={setActiveFilter}
-        onBookTour={(tour) => setBookingModalTour(tour)}
-      />
+        {/* 4. Asymmetric Soft-Lavender Azerbaijan Regions Showcase */}
+        <HomeDestinations />
 
-      <HomeServicesHub />
+        {/* 5. Pale-Lavender Special & Multi-Country Offers Carousel */}
+        <HomeTransferPromo />
 
-      <HomeWhyUs />
+        {/* 6. Featured 2x2 Masonry Bespoke / Group Route Spotlight */}
+        <HomeFeaturedTrip />
 
-      <HomeDestinations />
+        {/* 7. Medical & Naftalan Wellness Spotlight */}
+        <HomeMedicalSpotlight />
 
-      <HomeTransferPromo />
+        {/* 8. Two-Column Hairline Directory: Travel Services & Weekend Tours */}
+        <HomeServicesHub />
 
-      <HomeTestimonials />
-
-      <HomeTravelGuide />
-
-      <HomeFaq
-        openFaq={openFaq}
-        setOpenFaq={setOpenFaq}
-      />
-
-      <HomeCtaBanner />
+        {/* 9. Streamlined Reviews, Compact FAQ & Cornflower Newsletter Strip */}
+        <HomeTestimonials />
+        <HomeFaq openFaq={openFaq} setOpenFaq={setOpenFaq} />
+        <HomeCtaBanner />
+      </main>
 
       <HomeFooter />
 

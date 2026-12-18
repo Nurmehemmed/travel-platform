@@ -57,6 +57,40 @@ const config: Omit<Config, "content"> = {
           subtle:  "#e8f4fd",
           dark:    "#0f3460",
         },
+        // Airy editorial homepage washes & accents (Behance-inspired refresh)
+        wash: {
+          sky:      "#e2f1fd",
+          lavender: "#eef2fd",
+          mist:     "#f4f6fe",
+          input:    "#f2f8fc",
+          heroTop:  "#b8e1ff",
+          heroMid:  "#dcf0ff",
+          heroBot:  "#f3faff",
+        },
+        cobalt: {
+          DEFAULT: "#3d61ae",
+          hover:   "#315198",
+          bright:  "#5591e6",
+          soft:    "#5b98dc",
+        },
+        sun: {
+          DEFAULT: "#f9c835",
+          hover:   "#eab723",
+          warm:    "#e89b35",
+        },
+        coral: {
+          DEFAULT: "#ea6971",
+          soft:    "#fdecee",
+        },
+        ink: {
+          primary: "#3f454c",
+          heading: "#2c3440",
+          muted:   "#7a8088",
+        },
+        footer: {
+          navy:    "#0c2b3b",
+          accent:  "#7db8da",
+        },
       },
       fontFamily: {
         sans:    ["var(--font-body)",    "Outfit",   "system-ui", "sans-serif"],
@@ -70,6 +104,8 @@ const config: Omit<Config, "content"> = {
       boxShadow: {
         card:         "0 4px 24px -4px rgba(15, 23, 42, 0.10), 0 1px 4px -1px rgba(15, 23, 42, 0.05)",
         "card-hover": "0 16px 48px -8px rgba(15, 23, 42, 0.18), 0 2px 8px -2px rgba(15, 23, 42, 0.08)",
+        "soft-card":  "0 12px 36px -8px rgba(45, 76, 130, 0.10), 0 2px 8px -2px rgba(45, 76, 130, 0.04)",
+        "search-bar": "0 20px 50px -12px rgba(45, 86, 148, 0.16), 0 4px 16px -4px rgba(45, 86, 148, 0.06)",
         glass:        "0 8px 32px 0 rgba(15, 52, 96, 0.12)",
         gold:         "0 4px 20px -2px rgba(245, 158, 11, 0.45)",
         sky:          "0 4px 20px -2px rgba(14, 165, 233, 0.40)",

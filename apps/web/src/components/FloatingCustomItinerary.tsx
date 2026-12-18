@@ -52,8 +52,10 @@ export default function FloatingCustomItinerary() {
     return null;
   }
 
-  // Hide on custom-itinerary builder itself, admin dashboard, checkout, or voucher
+  // Hide on homepage (to keep first-impression viewport airy), custom-itinerary builder itself,
+  // admin dashboard, checkout, or voucher
   const isExcluded =
+    pathname === "/" ||
     pathname.startsWith("/custom-itinerary") ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/voucher") ||

@@ -1,174 +1,302 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
-  Wifi,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   FileText,
   Car,
+  Wifi,
   Compass,
   HeartPulse,
   Briefcase,
-  ArrowRight,
-  ShieldCheck,
-  Clock,
-  Headset,
-  CheckCircle2,
 } from "lucide-react";
 import { useLanguage, LanguageCode } from "@/lib/i18n";
+import { useCurrency } from "@/lib/currency-context";
 import { SERVICES_HUB_TRANSLATIONS } from "@/lib/i18n/pages/services-hub";
+import { TOURS } from "./data";
+import { getLocalizedTour } from "@/lib/tours-i18n";
 
 export const HomeServicesHub: React.FC = () => {
   const { language } = useLanguage();
-  const tHub = SERVICES_HUB_TRANSLATIONS[language as LanguageCode] || SERVICES_HUB_TRANSLATIONS.EN;
+  const { formatPrice } = useCurrency();
+  const [viewMode, setViewMode] = useState<"services" | "weekend">("services");
 
-  const servicesConfig = [
+  const tHub =
+    SERVICES_HUB_TRANSLATIONS[language as LanguageCode] ||
+    SERVICES_HUB_TRANSLATIONS.EN;
+
+  const headingFirst =
+    viewMode === "services"
+      ? language === "AZ"
+        ? "SƏYAHƏT"
+        : language === "RU"
+        ? "СЕРВИСЫ"
+        : language === "AR"
+        ? "خدمات"
+        : "TRAVEL"
+      : language === "AZ"
+      ? "HƏFTƏSONU"
+      : language === "RU"
+      ? "УИКЕНД"
+      : language === "AR"
+      ? "جولات"
+      : "WEEKEND";
+
+  const headingSecond =
+    viewMode === "services"
+      ? language === "AZ"
+        ? "XİDMƏTLƏRİ"
+        : language === "RU"
+        ? "ПУТЕШЕСТВИЙ"
+        : language === "AR"
+        ? "السفر"
+        : "ESSENTIALS"
+      : language === "AZ"
+      ? "TURLAR"
+      : language === "RU"
+      ? "ТУРЫ"
+      : language === "AR"
+      ? "نهاية الأسبوع"
+      : "TOURS";
+
+  const servicesRows = [
     {
-      ...tHub.services.esim,
-      href: "/esim",
-      badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
-      icon: Wifi,
-      iconBg: "bg-purple-600",
-      iconColor: "text-white",
-      highlight: true,
-    },
-    {
-      ...tHub.services.visa,
+      id: "visa",
       href: "/visa",
-      badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+      title: tHub.services.visa.title,
+      subtitle:
+        language === "AZ"
+          ? "3 saatlıq təcili və ya standart rəsmi ASAN e-Viza"
+          : language === "RU"
+          ? "Официальная ASAN e-Visa за 3 часа или 3 дня"
+          : language === "AR"
+          ? "تأشيرة ASAN الرسمية خلال 3 ساعات أو 3 أيام"
+          : "Official ASAN e-Visa in 3 hours or 3 days",
+      actionLabel: tHub.services.visa.cta,
       icon: FileText,
-      iconBg: "bg-emerald-600",
-      iconColor: "text-white",
-      highlight: false,
+      tileBg: "bg-emerald-50 text-emerald-600",
     },
     {
-      ...tHub.services.transfer,
+      id: "transfer",
       href: "/transfer",
-      badgeColor: "bg-sky-50 text-sky-700 border-sky-200",
+      title: tHub.services.transfer.title,
+      subtitle:
+        language === "AZ"
+          ? "GYD, GJA və NAJ hava limanlarından 24/7 qarşılama"
+          : language === "RU"
+          ? "Круглосуточные встречи в аэропортах Баку, Гянджи"
+          : language === "AR"
+          ? "استقبال خاص 24/7 من مطار باكو وغنجة"
+          : "24/7 flight-tracked pickup from GYD, GJA & NAJ",
+      actionLabel: `${language === "AZ" ? "Başlayan" : language === "RU" ? "От" : "From"} ${formatPrice(25)}`,
       icon: Car,
-      iconBg: "bg-sky-600",
-      iconColor: "text-white",
-      highlight: false,
+      tileBg: "bg-wash-sky text-cobalt",
     },
     {
-      ...tHub.services.custom,
+      id: "esim",
+      href: "/esim",
+      title: tHub.services.esim.title,
+      subtitle:
+        language === "AZ"
+          ? "Azərbaycan üzrə 4G/5G internet, ani QR aktivasiya"
+          : language === "RU"
+          ? "Быстрый 4G/5G интернет с мгновенной QR-активацией"
+          : language === "AR"
+          ? "إنترنت 4G/5G فائق السرعة مع تفعيل QR فوري"
+          : "4G/5G tourist data with instant QR activation",
+      actionLabel: tHub.services.esim.cta,
+      icon: Wifi,
+      tileBg: "bg-purple-50 text-purple-600",
+    },
+    {
+      id: "custom",
       href: "/custom-itinerary",
-      badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
+      title: tHub.services.custom.title,
+      subtitle:
+        language === "AZ"
+          ? "Öz tarix və büdcənizə uyğun fərdi marşrut planı"
+          : language === "RU"
+          ? "Персональный маршрут под ваши даты и темп"
+          : language === "AR"
+          ? "برنامج خاص مصمم حسب تواريخك وذوقك"
+          : "Bespoke private itinerary tailored to your dates",
+      actionLabel: tHub.services.custom.cta,
       icon: Compass,
-      iconBg: "bg-accent-500",
-      iconColor: "text-brand-900",
-      highlight: false,
+      tileBg: "bg-amber-50 text-sun-warm",
     },
     {
-      ...tHub.services.medical,
+      id: "medical",
       href: "/medical",
-      badgeColor: "bg-rose-50 text-rose-700 border-rose-200",
+      title: tHub.services.medical.title,
+      subtitle:
+        language === "AZ"
+          ? "Naftalan neft vannaları və sanatoriya paketləri"
+          : language === "RU"
+          ? "Санатории Нафталана и оздоровительные программы"
+          : language === "AR"
+          ? "مصحات نفطالان وبرامج الاستشفاء المتكاملة"
+          : "Naftalan crude oil baths & 5-star wellness stays",
+      actionLabel: `${language === "AZ" ? "Başlayan" : language === "RU" ? "От" : "From"} ${formatPrice(320)}`,
       icon: HeartPulse,
-      iconBg: "bg-rose-600",
-      iconColor: "text-white",
-      highlight: false,
+      tileBg: "bg-coral-soft text-coral",
     },
     {
-      ...tHub.services.mice,
+      id: "mice",
       href: "/mice",
-      badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+      title: tHub.services.mice.title,
+      subtitle:
+        language === "AZ"
+          ? "Konfrans, korporativ tədbir və B2B qrup logistikası"
+          : language === "RU"
+          ? "Конференции, корпоративные выезды и B2B-логистика"
+          : language === "AR"
+          ? "تنظيم المؤتمرات وفعاليات الشركات والوفود"
+          : "Conferences, executive retreats & B2B group travel",
+      actionLabel: tHub.services.mice.cta,
       icon: Briefcase,
-      iconBg: "bg-brand-800",
-      iconColor: "text-white",
-      highlight: false,
+      tileBg: "bg-wash-lavender text-cobalt",
     },
   ];
 
+  const weekendTours = TOURS.slice(0, 6).map((tour) => {
+    const localized = getLocalizedTour(tour, language);
+    return {
+      id: tour.id,
+      href: `/tours/${tour.slug}`,
+      title: localized.title,
+      subtitle: `${tour.category} · ${localized.duration}`,
+      actionLabel:
+        language === "AZ"
+          ? `${formatPrice(tour.price)}-dən başlayaraq`
+          : language === "RU"
+          ? `От ${formatPrice(tour.price)}`
+          : language === "AR"
+          ? `ابتداءً من ${formatPrice(tour.price)}`
+          : `Starting from ${formatPrice(tour.price)}`,
+      image: tour.image,
+    };
+  });
+
+  const leftItems =
+    viewMode === "services" ? servicesRows.slice(0, 3) : weekendTours.slice(0, 3);
+  const rightItems =
+    viewMode === "services" ? servicesRows.slice(3, 6) : weekendTours.slice(3, 6);
+
   return (
-    <section id="services" className="py-12 sm:py-16 bg-surface-sky border-b border-sky-100">
-      <div className="container-section">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
-          <div className="max-w-2xl">
-            <p className="section-label mb-2">{tHub.badge}</p>
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
-              {tHub.title}
-            </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
-            {tHub.subtitle}
-          </p>
+    <section id="services" className="py-20 lg:py-24 bg-white border-t border-slate-100">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Centered Two-Tone Uppercase Heading */}
+        <div className="text-center mb-14">
+          <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-wide uppercase">
+            <span className="text-cobalt">{headingFirst}</span>{" "}
+            <span className="text-sun-warm">{headingSecond}</span>
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {servicesConfig.map((srv) => {
-            const Icon = srv.icon;
-            return (
-              <div
-                key={srv.id}
-                className={`group relative rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between border bg-white shadow-card hover:shadow-card-hover ${
-                  srv.highlight
-                    ? "border-brand-300 ring-1 ring-brand-200"
-                    : "border-slate-200/80 hover:border-sky-300"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${srv.iconBg} ${srv.iconColor}`}
-                    >
-                      <Icon className="h-5 w-5" strokeWidth={2.2} />
-                    </div>
+        {/* 2-Column × 3-Row Borderless Hairline Directory */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-8 lg:gap-y-0 lg:gap-x-14 relative">
+          {/* Center thin hairline divider on desktop */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute inset-y-2 start-1/2 -translate-x-1/2 w-px bg-slate-100"
+          />
 
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider border ${srv.badgeColor}`}
-                    >
-                      {srv.badge}
-                    </span>
-                  </div>
+          {[leftItems, rightItems].map((column, colIdx) => (
+            <div key={colIdx} className="space-y-8">
+              {column.map((item) => {
+                const isService = viewMode === "services";
+                const serviceItem = item as (typeof servicesRows)[number];
+                const tourItem = item as (typeof weekendTours)[number];
+                const Icon = isService ? serviceItem.icon : null;
 
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
-                    {srv.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                    {srv.desc}
-                  </p>
-
-                  <ul className="mt-4 pt-4 border-t border-slate-100 space-y-2">
-                    {srv.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-[11px] font-medium text-slate-700">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100">
+                return (
                   <Link
-                    href={srv.href}
-                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 ${
-                      srv.highlight
-                        ? "bg-brand-800 hover:bg-brand-700 text-white"
-                        : "bg-slate-100 hover:bg-brand-800 text-slate-800 hover:text-white"
-                    }`}
+                    key={item.id}
+                    href={item.href}
+                    className="group flex items-center gap-5 py-1 transition-colors"
                   >
-                    <span>{srv.cta}</span>
-                    <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                    {/* Square Rounded Thumbnail or Icon Tile */}
+                    {isService && Icon ? (
+                      <div
+                        className={`flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-[1.03] ${serviceItem.tileBg}`}
+                      >
+                        <Icon className="h-8 w-8 stroke-[1.7]" />
+                      </div>
+                    ) : (
+                      <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl bg-wash-input shadow-soft-card">
+                        <Image
+                          src={tourItem.image}
+                          alt={tourItem.title}
+                          fill
+                          sizes="96px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                    )}
+
+                    {/* Clean 3-Line Minimal Metadata */}
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-sans text-base sm:text-lg font-semibold text-ink-heading group-hover:text-cobalt transition-colors truncate">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs sm:text-sm text-ink-muted line-clamp-1">
+                        {item.subtitle}
+                      </p>
+                      <span className="mt-2.5 inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-cobalt-bright group-hover:text-cobalt transition-colors">
+                        <span>{item.actionLabel}</span>
+                        <ArrowRight className="h-4 w-4 rtl:rotate-180 transition-transform duration-150 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                      </span>
+                    </div>
                   </Link>
-                </div>
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          ))}
         </div>
 
-        <div className="mt-10 pt-6 border-t border-sky-200/60 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
-          <div className="flex items-center gap-2 font-medium">
-            <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-            <span>{tHub.trust1}</span>
-          </div>
-          <div className="flex items-center gap-2 font-medium">
-            <Clock className="h-4 w-4 text-accent-600 shrink-0" />
-            <span>{tHub.trust2}</span>
-          </div>
-          <div className="flex items-center gap-2 font-medium">
-            <Headset className="h-4 w-4 text-sky-600 shrink-0" />
-            <span>{tHub.trust3}</span>
-          </div>
+        {/* Centered Circular Pagination / Directory Switcher */}
+        <div className="mt-14 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setViewMode("services")}
+            aria-label="Show Travel Services"
+            className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors shadow-soft-card cursor-pointer ${
+              viewMode === "weekend"
+                ? "bg-sun-warm text-white hover:bg-sun"
+                : "bg-white text-ink-muted border border-slate-100"
+            }`}
+          >
+            <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+          </button>
+          <span className="text-xs font-medium text-ink-muted px-2">
+            {viewMode === "services"
+              ? language === "AZ"
+                ? "Xidmətlər (1 / 2)"
+                : language === "RU"
+                ? "Услуги (1 / 2)"
+                : "Services (1 / 2)"
+              : language === "AZ"
+              ? "Həftəsonu Turlar (2 / 2)"
+              : language === "RU"
+              ? "Туры выходного дня (2 / 2)"
+              : "Weekend Tours (2 / 2)"}
+          </span>
+          <button
+            type="button"
+            onClick={() => setViewMode("weekend")}
+            aria-label="Show Weekend Tours"
+            className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors shadow-soft-card cursor-pointer ${
+              viewMode === "services"
+                ? "bg-sun-warm text-white hover:bg-sun"
+                : "bg-white text-ink-muted border border-slate-100"
+            }`}
+          >
+            <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+          </button>
         </div>
       </div>
     </section>
