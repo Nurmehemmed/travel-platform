@@ -25,7 +25,8 @@ import {
   ArrowLeft,
   Mail
 } from "lucide-react";
-import LanguageSelector from "@/components/LanguageSelector";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { useLanguage } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
 import { getVehicleConfig } from "@/lib/transfer-zones";
@@ -178,37 +179,24 @@ function TransferTrackContent() {
   };
 
   return (
-    <div className="min-h-screen pb-20 print:pb-0 print:bg-white" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen bg-white text-ink-primary flex flex-col print:bg-white">
       {/* Header */}
-      <header
-        className={`sticky top-0 z-50 transition-all duration-300 print:hidden ${
-          isScrolled
-            ? "bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-[#0f3460] border-b border-transparent shadow-none"
-        }`}
-      >
-        <div className="container-section flex h-16 items-center justify-between">
-          <Link href="/transfer" className="flex items-center gap-2">
-            <BrandLogo variant="header" />
-            <span className="hidden sm:inline-block ml-2 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase bg-sky-400/20 text-sky-200 border border-sky-300/30 whitespace-nowrap">
-              {t.transferPage.headerBadge}
-            </span>
+      <SubpageNavbar
+        backHref="/transfer"
+        backLabel={t.transferPage.headerBadge}
+        badge={t.transferPage.headerBadge}
+        showCurrency={false}
+        rightSlot={
+          <Link
+            href="/transfer/book"
+            className="rounded-xl px-4 py-1.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors shrink-0 whitespace-nowrap"
+          >
+            {t.nav.bookTransfer}
           </Link>
+        }
+      />
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <LanguageSelector variant="dark" />
-            <Link
-              href="/transfer/book"
-              className="rounded-full px-4 py-1.5 text-xs font-bold text-white transition-all hover:bg-sky-600 shrink-0 whitespace-nowrap"
-              style={{ backgroundColor: "#0284c7" }}
-            >
-              {t.nav.bookTransfer}
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <div className="container-section max-w-3xl mx-auto pt-8 print:pt-0 print:max-w-full print:p-0">
+      <div className="mx-auto w-full max-w-3xl px-4 pt-8 pb-16 flex-1 print:pt-0 print:max-w-full print:p-0">
         {/* Success Banner if newly booked/paid */}
         {(isPaid || isConfirmed) && (
           <div className="mb-6 rounded-2xl bg-emerald-500 text-white p-5 shadow-lg flex items-center gap-4 print:hidden">
@@ -527,7 +515,7 @@ function TransferTrackContent() {
 
               <Link
                 href="/transfer/book"
-                className="rounded-xl bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
+                className="rounded-xl bg-cobalt-bright hover:bg-cobalt text-white px-4 py-2 text-xs font-semibold transition-colors flex items-center gap-1.5"
               >
                 <span>{tt.bookAnother}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -535,6 +523,10 @@ function TransferTrackContent() {
             </div>
           </div>
         )}
+      </div>
+
+      <div className="print:hidden">
+        <HomeFooter />
       </div>
     </div>
   );
@@ -544,9 +536,9 @@ export default function TransferTrackPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#f0f9ff]">
-          <div className="flex items-center gap-3 text-sky-700 font-semibold text-sm">
-            <Loader2 className="h-6 w-6 animate-spin text-sky-600" />
+        <div className="min-h-screen flex items-center justify-center bg-white">
+          <div className="flex items-center gap-3 text-cobalt font-semibold text-sm">
+            <Loader2 className="h-6 w-6 animate-spin text-cobalt" />
             <span>Loading transfer details...</span>
           </div>
         </div>

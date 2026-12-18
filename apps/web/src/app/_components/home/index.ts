@@ -1,6 +1,5 @@
 export { HomeNavbar } from "./HomeNavbar";
 export { HomeHero } from "./HomeHero";
-export { HomeStatsAndTrust } from "./HomeStatsAndTrust";
 export { HomeSearchBar } from "./HomeSearchBar";
 export { HomePopularTours } from "./HomePopularTours";
 export { HomeWhyUs } from "./HomeWhyUs";
@@ -10,7 +9,6 @@ export { HomeFeaturedTrip } from "./HomeFeaturedTrip";
 export { HomeMedicalSpotlight } from "./HomeMedicalSpotlight";
 export { HomeServicesHub } from "./HomeServicesHub";
 export { HomeTestimonials } from "./HomeTestimonials";
-export { HomeTravelGuide } from "./HomeTravelGuide";
 export { HomeFaq } from "./HomeFaq";
 export { HomeCtaBanner } from "./HomeCtaBanner";
 export { HomeFooter } from "./HomeFooter";

@@ -45,101 +45,101 @@ export default function FloatingTravelServices() {
     >
       {/* Quick Services Dock (e-Visa / Airport Transfer) */}
       {showServices && isVisaPage && !isTransferPage && (
-        /* CASE 1: On Visa page -> Refined Airport Transfer Pill */
+        /* CASE 1: On Visa page -> Refined Airy Airport Transfer Pill */
         <Link
           href="/transfer"
           aria-label="Book Baku Airport Transfer (GYD)"
-          className="group flex items-center gap-2 sm:gap-2.5 rounded-full ps-2 sm:ps-2.5 pe-2.5 sm:pe-3.5 py-1.5 sm:py-2 shadow-lg bg-brand-900 transition-colors duration-200 border border-white/20 hover:border-sky-300/50 shrink-0"
+          className="group flex items-center gap-2 sm:gap-2.5 rounded-full ps-2 sm:ps-2.5 pe-2.5 sm:pe-3.5 py-1.5 sm:py-2 shadow-search-bar bg-white/95 backdrop-blur-md transition-colors duration-200 border border-sky-100 hover:border-cobalt/40 shrink-0"
         >
-          <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-sky-400/25 text-sky-300 border border-sky-400/40 shadow-sm ">
-            <Car className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.4} />
+          <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-wash-sky text-cobalt shadow-2xs">
+            <Car className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.2} />
           </div>
           <div className="flex flex-col text-start leading-tight">
-            <span className="text-[9px] sm:text-[9.5px] font-extrabold uppercase tracking-wider text-sky-300/90">
+            <span className="hidden sm:block text-[9.5px] font-bold uppercase tracking-wider text-ink-muted">
               {t.nav.transfer} · GYD
             </span>
-            <span className="text-[12.5px] sm:text-[13.5px] font-black text-white flex items-center gap-1 tracking-tight group-hover:text-sky-200 transition-colors">
-              {t.floating.transfer} <ArrowRight className="h-3 w-3 text-sky-400 rtl:rotate-180" />
+            <span className="text-[12px] sm:text-[13.5px] font-semibold text-ink-heading flex items-center gap-1 tracking-tight group-hover:text-cobalt transition-colors">
+              {t.floating.transfer} <ArrowRight className="h-3 w-3 text-cobalt rtl:rotate-180" />
             </span>
           </div>
-          <span className="ms-1 rounded-full px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[8.5px] font-black uppercase tracking-wider bg-sky-400 text-slate-950 shrink-0">
+          <span className="hidden sm:inline-block ms-1 rounded-full px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wider bg-wash-sky text-cobalt shrink-0">
             {t.floating.transferSupport}
           </span>
         </Link>
       )}
 
       {showServices && isTransferPage && !isVisaPage && (
-        /* CASE 2: On Transfer page -> Refined e-Visa Pill */
+        /* CASE 2: On Transfer page -> Refined Airy e-Visa Pill */
         <Link
           href="/visa"
           aria-label="Official Azerbaijan ASAN e-Visa Online Application"
-          className="group flex items-center gap-2 sm:gap-2.5 rounded-full ps-2 sm:ps-2.5 pe-2.5 sm:pe-3.5 py-1.5 sm:py-2 shadow-lg bg-brand-900 transition-colors duration-200 border border-white/20 hover:border-amber-300/50 shrink-0"
+          className="group flex items-center gap-2 sm:gap-2.5 rounded-full ps-2 sm:ps-2.5 pe-2.5 sm:pe-3.5 py-1.5 sm:py-2 shadow-search-bar bg-white/95 backdrop-blur-md transition-colors duration-200 border border-sky-100 hover:border-cobalt/40 shrink-0"
         >
-          <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-amber-400/25 text-amber-300 border border-amber-400/40 shadow-sm ">
-            <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.4} />
+          <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-amber-50 text-sun-warm shadow-2xs">
+            <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.2} />
           </div>
           <div className="flex flex-col text-start leading-tight">
-            <span className="text-[9px] sm:text-[9.5px] font-extrabold uppercase tracking-wider text-amber-300/90">
+            <span className="hidden sm:block text-[9.5px] font-bold uppercase tracking-wider text-ink-muted">
               ASAN · 3H
             </span>
-            <span className="text-[12.5px] sm:text-[13.5px] font-black text-white flex items-center gap-1 tracking-tight group-hover:text-amber-200 transition-colors">
-              {t.floating.evisa} <ArrowRight className="h-3 w-3 text-amber-400 rtl:rotate-180" />
+            <span className="text-[12px] sm:text-[13.5px] font-semibold text-ink-heading flex items-center gap-1 tracking-tight group-hover:text-cobalt transition-colors">
+              {t.floating.evisa} <ArrowRight className="h-3 w-3 text-cobalt rtl:rotate-180" />
             </span>
           </div>
-          <span className="ms-1 rounded-full px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[8.5px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 shrink-0">
+          <span className="hidden sm:inline-block ms-1 rounded-full px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wider bg-sun text-brand-950 shrink-0">
             {t.floating.evisaSpeed}
           </span>
         </Link>
       )}
 
       {showServices && !isVisaPage && !isTransferPage && (
-        /* CASE 3: Everywhere else -> Unified 2-in-1 Compact Refined Capsule */
+        /* CASE 3: Everywhere else -> Unified 2-in-1 Airy White Capsule */
         <div
-          className="relative flex items-center rounded-full p-1 sm:p-1.5 shadow-lg bg-brand-900 border border-white/20 hover:border-amber-400/40 transition-all duration-300 shrink-0"
+          className="relative flex items-center rounded-full p-1 sm:p-1.5 shadow-search-bar bg-white/95 backdrop-blur-md border border-sky-100 transition-all duration-300 shrink-0"
         >
           {/* Left Segment: e-Visa */}
           <Link
             href="/visa"
             aria-label="Official Azerbaijan ASAN e-Visa Application (3h Fast Track)"
-            className="group flex items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3 py-1 sm:py-1.5 transition-all duration-200 hover:bg-amber-400/15 active:scale-95 cursor-pointer whitespace-nowrap"
+            className="group flex items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3 py-1 sm:py-1.5 transition-all duration-200 hover:bg-wash-input active:scale-95 cursor-pointer whitespace-nowrap"
           >
-            <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-amber-400/25 text-amber-300 border border-amber-400/40 shadow-sm ">
-              <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.4} />
+            <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-amber-50 text-sun-warm">
+              <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.2} />
             </div>
             <div className="flex flex-col text-start leading-tight">
-              <span className="text-[9px] sm:text-[9.5px] font-extrabold uppercase tracking-wider text-amber-300/90">
+              <span className="hidden sm:block text-[9.5px] font-bold uppercase tracking-wider text-ink-muted">
                 ASAN · 3H
               </span>
-              <span className="text-[12.5px] sm:text-[13.5px] font-black text-white whitespace-nowrap tracking-tight group-hover:text-amber-200 transition-colors">
+              <span className="text-[12px] sm:text-[13.5px] font-semibold text-ink-heading whitespace-nowrap tracking-tight group-hover:text-cobalt transition-colors">
                 {t.floating.evisa}
               </span>
             </div>
-            <span className="rounded-full px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[8.5px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 shrink-0">
+            <span className="hidden sm:inline-block rounded-full px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wider bg-sun text-brand-950 shrink-0">
               {t.floating.evisaSpeed}
             </span>
           </Link>
 
           {/* Vertical Divider */}
-          <div className="h-5 sm:h-6 w-px bg-white/20 mx-0.5 sm:mx-1 shrink-0" />
+          <div className="h-5 sm:h-6 w-px bg-slate-200 mx-0.5 sm:mx-1 shrink-0" />
 
           {/* Right Segment: Airport Transfer */}
           <Link
             href="/transfer"
             aria-label="Book Baku Airport (GYD) Private Transfer"
-            className="group flex items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3 py-1 sm:py-1.5 transition-all duration-200 hover:bg-sky-400/15 active:scale-95 cursor-pointer whitespace-nowrap"
+            className="group flex items-center gap-1.5 sm:gap-2 rounded-full px-2 sm:px-3 py-1 sm:py-1.5 transition-all duration-200 hover:bg-wash-input active:scale-95 cursor-pointer whitespace-nowrap"
           >
-            <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-sky-400/25 text-sky-300 border border-sky-400/40 shadow-sm ">
-              <Car className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.4} />
+            <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-wash-sky text-cobalt">
+              <Car className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2.2} />
             </div>
             <div className="flex flex-col text-start leading-tight">
-              <span className="text-[9px] sm:text-[9.5px] font-extrabold uppercase tracking-wider text-sky-300/90">
+              <span className="hidden sm:block text-[9.5px] font-bold uppercase tracking-wider text-ink-muted">
                 AIRPORT · GYD
               </span>
-              <span className="text-[12.5px] sm:text-[13.5px] font-black text-white whitespace-nowrap tracking-tight group-hover:text-sky-200 transition-colors">
+              <span className="text-[12px] sm:text-[13.5px] font-semibold text-ink-heading whitespace-nowrap tracking-tight group-hover:text-cobalt transition-colors">
                 {t.floating.transfer}
               </span>
             </div>
-            <span className="rounded-full px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[8.5px] font-black uppercase tracking-wider bg-sky-400 text-slate-950 shrink-0">
+            <span className="hidden sm:inline-block rounded-full px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wider bg-wash-sky text-cobalt shrink-0">
               {t.floating.transferSupport}
             </span>
           </Link>
@@ -158,7 +158,7 @@ export default function FloatingTravelServices() {
         >
           {/* Online Pulse Indicator */}
           <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5 sm:h-3 sm:w-3">
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-emerald-400 border-2 border-[#0b1e3b]" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-emerald-400 border-2 border-white" />
           </span>
 
           <svg

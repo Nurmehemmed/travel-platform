@@ -13,11 +13,10 @@ import { TourDetailData } from "@/lib/tours-data";
 import { useLanguage } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { useSiteSettings } from "@/lib/settings-context";
-import { LanguageSelector } from "@/components/LanguageSelector";
-import { CurrencySelector } from "@/components/CurrencySelector";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { DatePicker } from "@/components/DatePicker";
 import { TourDeparturesPicker } from "@/components/TourDeparturesPicker";
-import { BrandLogo } from "@/components/BrandLogo";
 import { CURRENT_BRAND } from "@/lib/brand";
 
 
@@ -88,7 +87,6 @@ export default function TourDetailClient({ tour, relatedTours }: TourDetailClien
   const [selectedAddOnIds, setSelectedAddOnIds] = useState<string[]>(["lunch"]);
   const [isAddonsOpen, setIsAddonsOpen] = useState(false);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [isSaved, setIsSaved] = useState(false);
 
@@ -101,15 +99,6 @@ export default function TourDetailClient({ tour, relatedTours }: TourDetailClien
   const [submitting, setSubmitting] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"online" | "on_arrival">("online");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     try {
@@ -236,79 +225,66 @@ Please confirm guide availability and pickup details.`;
   };
 
   return (
-    <div className="min-h-screen bg-surface-sky text-slate-900 pb-20">
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* ═══════════════════════════════════════════════════════ NAVBAR */}
-      <header
-        dir={isRtl ? "rtl" : "ltr"}
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-brand-800 border-b border-transparent shadow-none"
-        }`}
-      >
-        <div className="container-section flex h-16 items-center justify-between gap-3">
-          <Link href="/" className="flex shrink-0 items-center gap-2 group">
-            <BrandLogo variant="light" />
-          </Link>
-
-          <nav className="hidden lg:flex items-center gap-4 text-sm font-medium text-white/80">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <Link href="/#tours" className="text-white font-bold">All Tours</Link>
-            <Link href="/visa" className="hover:text-white transition-colors">e-Visa</Link>
-            <Link href="/transfer" className="hover:text-white transition-colors">Airport Transfer</Link>
-            <Link href="/#reviews" className="hover:text-white transition-colors">Reviews</Link>
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <LanguageSelector variant="dark" />
-            <CurrencySelector variant="dark" />
-            <a
-              href={settings?.contact?.whatsappUrl || "https://wa.me/994551003146"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold bg-amber-500 text-[#061225] hover:opacity-90 transition-opacity"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-
-        </div>
-      </header>
+      <SubpageNavbar
+        backHref="/#tours"
+        backLabel="All Tours"
+        centerNav={
+          <>
+            <Link href="/" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Home</Link>
+            <Link href="/#tours" className="text-sm font-medium text-cobalt transition-colors">All Tours</Link>
+            <Link href="/visa" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">e-Visa</Link>
+            <Link href="/transfer" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Airport Transfer</Link>
+            <Link href="/#reviews" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Reviews</Link>
+          </>
+        }
+        rightSlot={
+          <a
+            href={settings?.contact?.whatsappUrl || "https://wa.me/994551003146"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-sun hover:bg-sun-hover text-brand-950 transition-colors"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            <span>WhatsApp</span>
+          </a>
+        }
+      />
 
       {/* ── Breadcrumbs ── */}
-      <div className="container-section py-3 text-xs text-slate-500 flex items-center gap-2">
-        <Link href="/" className="hover:text-sky-600 transition-colors">Home</Link>
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pt-5 pb-2 text-xs text-ink-muted flex items-center gap-2">
+        <Link href="/" className="hover:text-cobalt transition-colors">Home</Link>
         <ChevronRight className="h-3 w-3" />
-        <Link href="/#tours" className="hover:text-sky-600 transition-colors">Tours</Link>
+        <Link href="/#tours" className="hover:text-cobalt transition-colors">Tours</Link>
         <ChevronRight className="h-3 w-3" />
-        <span className="text-slate-800 font-semibold truncate max-w-[240px] sm:max-w-none">{tour.title}</span>
+        <span className="text-ink-heading font-medium truncate max-w-[240px] sm:max-w-none">{tour.title}</span>
       </div>
 
       {/* ═══════════════════════════════════════════════════════ MAIN CONTENT */}
-      <main className="container-section py-4">
+      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-4 pb-24 lg:pb-16">
         {/* Title Header */}
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-2">
+            <div className="flex flex-wrap items-center gap-2 mb-2.5">
               {tour.badge && (
-                <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${tour.badgeColor || "bg-amber-500 text-slate-900"}`}>
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sun/25 text-brand-950">
                   {tour.badge}
                 </span>
               )}
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-wash-sky text-cobalt">
                 {tour.category}
               </span>
-              <div className="flex items-center gap-1 text-xs font-bold text-slate-800 bg-white px-2.5 py-0.5 rounded-full shadow-sm border border-slate-200">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              <div className="flex items-center gap-1 text-xs font-semibold text-ink-heading bg-wash-input px-3 py-1 rounded-full">
+                <Star className="h-3.5 w-3.5 fill-sun text-sun" />
                 <span>{tour.rating}</span>
-                <span className="text-slate-400 font-normal">({tour.reviewCount} verified reviews)</span>
+                <span className="text-ink-muted font-normal">({tour.reviewCount} verified reviews)</span>
               </div>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
+            <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl font-semibold text-ink-heading leading-tight">
               {tour.title}
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 mt-1.5 font-medium">
+            <p className="text-sm sm:text-base text-ink-muted mt-1.5 font-normal">
               {tour.tagline}
             </p>
           </div>
@@ -317,16 +293,16 @@ Please confirm guide availability and pickup details.`;
             <button
               onClick={toggleSave}
               aria-label={isSaved ? "Remove from saved tours" : "Save this tour"}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-wash-input hover:bg-wash-sky text-xs font-medium text-ink-heading transition-colors cursor-pointer"
             >
-              <Heart className={`h-4 w-4 ${isSaved ? "fill-[#f59e0b] text-[#f59e0b]" : "text-slate-400"}`} />
+              <Heart className={`h-4 w-4 ${isSaved ? "fill-coral text-coral" : "text-ink-muted"}`} />
               <span>{isSaved ? "Saved" : "Save"}</span>
             </button>
             <button
               onClick={handleShare}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-wash-input hover:bg-wash-sky text-xs font-medium text-ink-heading transition-colors cursor-pointer"
             >
-              <Share2 className="h-4 w-4 text-slate-400" />
+              <Share2 className="h-4 w-4 text-ink-muted" />
               <span>Share</span>
             </button>
           </div>
@@ -413,8 +389,8 @@ Please confirm guide availability and pickup details.`;
           {/* LEFT 2 COLS: Tour Description, Highlights, Itinerary, Inclusions */}
           <div className="lg:col-span-2 space-y-10">
             {/* Overview */}
-            <section className="bg-white rounded-2xl p-6 border border-sky-100 shadow-card">
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-4">Tour Overview</h2>
+            <section className="bg-white rounded-2xl p-6 border border-sky-100/80 shadow-soft-card">
+              <h2 className="font-sans text-xl font-bold text-ink-heading mb-4">Tour Overview</h2>
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
                 {tour.desc}
               </p>
@@ -431,9 +407,9 @@ Please confirm guide availability and pickup details.`;
             </section>
 
             {/* Step-by-Step Day Timeline Itinerary */}
-            <section className="bg-white rounded-2xl p-6 border border-sky-100 shadow-card">
+            <section className="bg-white rounded-2xl p-6 border border-sky-100/80 shadow-soft-card">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="font-display text-xl font-bold text-slate-900">Day-by-Day Itinerary</h2>
+                <h2 className="font-sans text-xl font-bold text-ink-heading">Day-by-Day Itinerary</h2>
                 <span className="text-xs font-semibold text-sky-600 bg-sky-50 px-3 py-1 rounded-full">
                   {tour.itinerary.length} Stops Included
                 </span>
@@ -468,8 +444,8 @@ Please confirm guide availability and pickup details.`;
             </section>
 
             {/* Inclusions vs Exclusions */}
-            <section className="bg-white rounded-2xl p-6 border border-sky-100 shadow-card">
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-6">What&apos;s Included & Excluded</h2>
+            <section className="bg-white rounded-2xl p-6 border border-sky-100/80 shadow-soft-card">
+              <h2 className="font-sans text-xl font-bold text-ink-heading mb-6">What&apos;s Included & Excluded</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <h3 className="flex items-center gap-2 font-bold text-emerald-800 text-sm mb-3">
@@ -504,8 +480,8 @@ Please confirm guide availability and pickup details.`;
             </section>
 
             {/* Meeting Point & Directions */}
-            <section className="bg-white rounded-2xl p-6 border border-sky-100 shadow-card">
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-4">Meeting Point & Instructions</h2>
+            <section className="bg-white rounded-2xl p-6 border border-sky-100/80 shadow-soft-card">
+              <h2 className="font-sans text-xl font-bold text-ink-heading mb-4">Meeting Point & Instructions</h2>
               <div className="p-4 rounded-2xl bg-sky-50 border border-sky-100 flex flex-col sm:flex-row items-start justify-between gap-4">
                 <div className="space-y-1">
                   <span className="font-bold text-slate-800 text-sm flex items-center gap-1.5">
@@ -527,8 +503,8 @@ Please confirm guide availability and pickup details.`;
             </section>
 
             {/* Frequently Asked Questions */}
-            <section className="bg-white rounded-2xl p-6 border border-sky-100 shadow-card">
-              <h2 className="font-display text-xl font-bold text-slate-900 mb-6">Frequently Asked Questions</h2>
+            <section className="bg-white rounded-2xl p-6 border border-sky-100/80 shadow-soft-card">
+              <h2 className="font-sans text-xl font-bold text-ink-heading mb-6">Frequently Asked Questions</h2>
               <div className="space-y-3">
                 {tour.faqs.map((faq, idx) => {
                   const isOpen = openFaqIndex === idx;
@@ -559,7 +535,7 @@ Please confirm guide availability and pickup details.`;
 
           {/* ═══════════════════════════════════════════════════════ RIGHT STICKY SIDEBAR: BOOKING ENGINE */}
           <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto space-y-4 pr-0.5">
-            <div className="bg-white rounded-2xl p-5 sm:p-6 border-2 border-amber-400/80 shadow-card-hover relative overflow-hidden">
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-sky-100 shadow-soft-card relative overflow-hidden">
               <div className="flex items-baseline justify-between mb-4">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total from</span>
@@ -741,14 +717,13 @@ Please confirm guide availability and pickup details.`;
               </div>
 
               {/* Dual Booking CTAs */}
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
-                  className="w-full rounded-2xl py-3.5 px-4 text-xs font-bold text-white shadow-lg transition-all hover:opacity-95 active:scale-98 cursor-pointer flex items-center justify-center gap-2"
-                  style={{ backgroundColor: "#0f3460" }}
+                  className="w-full rounded-xl py-3.5 px-4 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-soft-card"
                 >
-                  <Calendar className="h-4 w-4 text-amber-400" />
+                  <Calendar className="h-4 w-4" />
                   <span>Reserve Date ({depositPercent}% Deposit or Pay on Tour Day)</span>
                 </button>
 
@@ -756,8 +731,7 @@ Please confirm guide availability and pickup details.`;
                   href={buildWhatsAppMessage()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full rounded-2xl py-3.5 px-4 text-xs font-bold text-[#061225] shadow-md transition-all hover:opacity-90 active:scale-98 cursor-pointer flex items-center justify-center gap-2 border border-amber-400"
-                  style={{ backgroundColor: "#f59e0b" }}
+                  className="w-full rounded-xl py-3.5 px-4 text-xs font-semibold text-brand-950 bg-sun hover:bg-sun-hover transition-colors cursor-pointer flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Book via WhatsApp</span>
@@ -777,16 +751,16 @@ Please confirm guide availability and pickup details.`;
         </div>
 
         {/* ═══════════════════════════════════════════════════════ RELATED TOURS */}
-        <section className="mt-16 pt-10 border-t border-slate-200">
-          <h2 className="font-display text-2xl font-bold text-slate-900 mb-6">You Might Also Like</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section className="mt-16 pt-12 border-t border-slate-100">
+          <h2 className="font-sans text-2xl font-semibold text-ink-heading mb-8">You Might Also Like</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {relatedTours.map((rel) => (
               <Link
                 key={rel.id}
                 href={`/tours/${rel.slug}`}
-                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col"
+                className="group rounded-2xl bg-white overflow-hidden shadow-soft-card hover:shadow-search-bar transition-shadow flex flex-col"
               >
-                <div className="relative h-44 overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden bg-wash-input">
                   <Image
                     src={rel.heroImage}
                     alt={rel.title}
@@ -794,22 +768,18 @@ Please confirm guide availability and pickup details.`;
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute top-2 left-2 rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-amber-500 text-slate-900">
-                    {rel.category}
-                  </span>
                 </div>
-                <div className="p-4 flex flex-col flex-1">
-                  <div className="flex items-center gap-1 text-xs font-bold text-slate-800 mb-1">
-                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    <span>{rel.rating}</span>
-                    <span className="text-slate-400 font-normal">({rel.reviewCount})</span>
-                  </div>
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-sky-600 transition-colors line-clamp-2">
+                <div className="p-5 flex flex-col flex-1">
+                  <span className="text-[11px] font-medium text-cobalt mb-1">{rel.category} · {rel.duration}</span>
+                  <h3 className="font-sans font-semibold text-ink-heading text-base group-hover:text-cobalt transition-colors line-clamp-2">
                     {rel.title}
                   </h3>
-                  <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-xs text-slate-500 font-medium">{rel.duration}</span>
-                    <span className="text-base font-black text-slate-900">{formatPrice(rel.price)}</span>
+                  <div className="mt-auto pt-4 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted">
+                      <Star className="h-3.5 w-3.5 fill-sun text-sun" />
+                      {rel.rating} ({rel.reviewCount})
+                    </span>
+                    <span className="text-lg font-bold text-ink-heading">{formatPrice(rel.price)}</span>
                   </div>
                 </div>
               </Link>
@@ -818,35 +788,37 @@ Please confirm guide availability and pickup details.`;
         </section>
       </main>
 
+      <HomeFooter />
+
       {/* ═══════════════════════════════════════════════════════ MOBILE STICKY ACTION BAR */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 bg-brand-900 border-t border-white/15 p-3 sm:p-3.5 z-40 shadow-lg flex items-center justify-between gap-3 safe-area-pb">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-100 p-3 sm:p-3.5 z-40 shadow-search-bar flex items-center justify-between gap-3 safe-area-pb">
         <div>
-          <span className="text-[10px] text-slate-400 block uppercase font-bold tracking-wider">
+          <span className="text-[10px] text-ink-muted block uppercase font-semibold tracking-wider">
             Total ({adults} {adults === 1 ? "Guest" : "Guests"})
           </span>
           <div className="flex items-baseline gap-1">
-            <span className="text-xl font-black text-amber-400">{formatPrice(grandTotalUSD)}</span>
-            <span className="text-[10px] text-slate-400">total</span>
+            <span className="text-xl font-bold text-ink-heading">{formatPrice(grandTotalUSD)}</span>
+            <span className="text-[10px] text-ink-muted">total</span>
           </div>
-          <span className="text-[9.5px] text-emerald-400 font-bold flex items-center gap-1 mt-0.5">
-            <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0" /> Free cancellation (24h)
+          <span className="text-[10px] text-emerald-600 font-medium flex items-center gap-1 mt-0.5">
+            <CheckCircle2 className="h-3 w-3 text-emerald-600 shrink-0" /> Free cancellation (24h)
           </span>
         </div>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="px-3.5 sm:px-4 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-400 text-slate-950 text-xs font-black flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="px-4 py-2.5 rounded-xl bg-cobalt-bright hover:bg-cobalt text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <Calendar className="h-3.5 w-3.5" />
-            <span>Reserve (Pay Later)</span>
+            <span>Reserve</span>
           </button>
           <a
             href={buildWhatsAppMessage()}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Book via WhatsApp"
-            className="p-2.5 rounded-xl bg-emerald-500 text-white shadow-md active:scale-95 flex items-center justify-center cursor-pointer"
+            className="p-2.5 rounded-xl bg-[#25D366] text-white shadow-2xs flex items-center justify-center cursor-pointer"
           >
             <MessageCircle className="h-4 w-4" />
           </a>
@@ -856,7 +828,7 @@ Please confirm guide availability and pickup details.`;
       {/* ═══════════════════════════════════════════════════════ RESERVATION MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 animate-fade-in">
-          <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 shadow-card-hover max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 shadow-soft-card max-h-[90vh] overflow-y-auto">
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
@@ -871,7 +843,7 @@ Please confirm guide availability and pickup details.`;
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-4">
                   <CheckCircle2 className="h-8 w-8" />
                 </div>
-                <h3 className="font-display text-2xl font-bold text-slate-900 mb-2">Reservation Request Received!</h3>
+                <h3 className="font-sans text-2xl font-bold text-ink-heading mb-2">Reservation Request Received!</h3>
                 <p className="text-xs text-slate-600 max-w-sm mx-auto mb-6">
                   Thank you, <strong>{fullName || "Traveler"}</strong>! We have saved your reservation for <strong>{tour.title}</strong> on <strong>{formattedDateString}</strong>. Our Baku team will message you on WhatsApp shortly.
                 </p>
@@ -906,7 +878,7 @@ Please confirm guide availability and pickup details.`;
               </div>
             ) : (
               <div>
-                <h3 className="font-display text-xl font-bold text-slate-900 mb-1 flex items-center justify-between">
+                <h3 className="font-sans text-xl font-bold text-ink-heading mb-1 flex items-center justify-between">
                   <span>Reserve Your Tour</span>
                   {selectedSlotId && (
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
@@ -1037,7 +1009,7 @@ Please confirm guide availability and pickup details.`;
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full rounded-xl py-3.5 text-xs font-bold text-white bg-[#0f3460] hover:opacity-95 cursor-pointer shadow-lg disabled:opacity-50"
+                    className="w-full rounded-xl py-3.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt cursor-pointer transition-colors disabled:opacity-50"
                   >
                     {submitting
                       ? "Processing..."

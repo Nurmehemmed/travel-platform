@@ -13,9 +13,8 @@ import { TourDetailData } from "@/lib/tours-data";
 import { useLanguage } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { useSiteSettings } from "@/lib/settings-context";
-import { LanguageSelector } from "@/components/LanguageSelector";
-import { CurrencySelector } from "@/components/CurrencySelector";
-import { BrandLogo } from "@/components/BrandLogo";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { CURRENT_BRAND } from "@/lib/brand";
 import { GUARANTEED_TOURS_I18N } from "@/lib/tours-i18n";
 
@@ -29,154 +28,135 @@ export default function DestinationDetailClient({
   tours,
 }: DestinationDetailClientProps) {
   const { t, isRtl, language } = useLanguage();
-  const { formatPrice, formatPriceWithSubtext } = useCurrency();
+  const { formatPrice } = useCurrency();
   const { settings } = useSiteSettings();
-  const [isScrolled, setIsScrolled] = useState(false);
   const gtI18n = GUARANTEED_TOURS_I18N[language] || GUARANTEED_TOURS_I18N.EN;
 
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-surface-sky text-slate-900 pb-20">
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* ═══════════════════════════════════════════════════════ NAVBAR */}
-      <header
-        dir={isRtl ? "rtl" : "ltr"}
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-brand-800 border-b border-transparent shadow-none"
-        }`}
-      >
-        <div className="container-section flex h-16 items-center justify-between gap-3">
-          <Link href="/" className="flex shrink-0 items-center gap-2 group">
-            <BrandLogo variant="light" />
-          </Link>
+      <SubpageNavbar
+        backHref="/#destinations"
+        backLabel="Destinations"
+        centerNav={
+          <>
+            <Link href="/" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Home</Link>
+            <Link href="/#destinations" className="text-sm font-medium text-cobalt transition-colors">Destinations</Link>
+            <Link href="/custom-itinerary" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Custom Tour</Link>
+            <Link href="/visa" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">e-Visa</Link>
+            <Link href="/transfer" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Transfer</Link>
+          </>
+        }
+        rightSlot={
+          <a
+            href={`https://wa.me/${settings?.contact?.whatsappClean || "994551003146"}?text=${encodeURIComponent(
+              `Hello ${CURRENT_BRAND.name}! I'd like information on visiting ${destination.name}.`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-sun hover:bg-sun-hover text-brand-950 transition-colors"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            <span>Ask a Local</span>
+          </a>
+        }
+      />
 
-          <nav className="hidden lg:flex items-center gap-4 text-sm font-medium text-white/80">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <Link href="/#destinations" className="text-white font-bold">Destinations</Link>
-            <Link href="/custom-itinerary" className="text-amber-300 hover:text-white font-bold flex items-center gap-1">
-              <span>Custom Tour</span>
-            </Link>
-            <Link href="/visa" className="hover:text-white transition-colors">e-Visa</Link>
-            <Link href="/transfer" className="hover:text-white transition-colors">Transfer</Link>
-          </nav>
+      {/* ── Airy Sunlit Destination Hero ── */}
+      <section className="relative bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot py-12 sm:py-16 pb-20 sm:pb-24">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
+            <div className="lg:col-span-6 text-start">
+              <div className="flex items-center gap-2 text-xs text-ink-muted mb-3">
+                <Link href="/" className="hover:text-cobalt transition-colors">Home</Link>
+                <ChevronRight className="h-3 w-3 rtl:rotate-180" />
+                <Link href="/#destinations" className="hover:text-cobalt transition-colors">Destinations</Link>
+                <ChevronRight className="h-3 w-3 rtl:rotate-180" />
+                <span className="text-cobalt font-semibold">{destination.name}</span>
+              </div>
 
-          <div className="flex items-center gap-2">
-            <LanguageSelector variant="dark" />
-            <CurrencySelector variant="dark" />
-            <a
-              href={`https://wa.me/${settings?.contact?.whatsappClean || "994551003146"}?text=${encodeURIComponent(
-                `Hello ${CURRENT_BRAND.name}! I'd like information on visiting ${destination.name}.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold bg-amber-500 text-[#061225] hover:opacity-90"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>Ask a Local</span>
-            </a>
+              <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink-heading">
+                {destination.name}
+              </h1>
+              <p className="text-sm sm:text-base text-ink-primary/80 mt-3 max-w-xl leading-relaxed">
+                {destination.subtitle}
+              </p>
+            </div>
 
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-search-bar ring-8 ring-white/60 bg-white">
+                <Image
+                  src={destination.heroImage}
+                  alt={destination.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </div>
-        </div>
-      </header>
-
-      {/* ── Hero Banner with Destination Image ── */}
-      <section className="relative h-[380px] sm:h-[460px] bg-slate-950 overflow-hidden flex items-end">
-        <Image
-          src={destination.heroImage}
-          alt={destination.name}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-60"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-800 via-brand-800/50 to-transparent" />
-
-        <div className="container-section relative z-10 pb-8 text-white">
-          <div className="flex items-center gap-2 text-xs text-white/70 mb-2">
-            <Link href="/" className="hover:text-amber-400">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link href="/#destinations" className="hover:text-amber-400">Destinations</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-amber-300 font-bold">{destination.name}</span>
-          </div>
-
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-            {destination.name}
-          </h1>
-          <p className="text-sm sm:text-lg text-white/80 font-medium mt-1 max-w-2xl">
-            {destination.subtitle}
-          </p>
         </div>
       </section>
 
-      {/* ── Quick Facts Strip ── */}
-      <div className="container-section py-6">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-white border border-sky-100 shadow-sm">
+      {/* ── Overlapping Quick Facts Strip ── */}
+      <div className="relative z-20 -mt-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mb-12">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-white border border-sky-100/80 shadow-search-bar">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Distance</span>
-            <span className="text-xs sm:text-sm font-bold text-slate-800">{destination.distanceFromBaku}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Distance</span>
+            <span className="text-xs sm:text-sm font-semibold text-ink-heading">{destination.distanceFromBaku}</span>
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Elevation</span>
-            <span className="text-xs sm:text-sm font-bold text-slate-800">{destination.elevation}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Elevation</span>
+            <span className="text-xs sm:text-sm font-semibold text-ink-heading">{destination.elevation}</span>
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Best Season</span>
-            <span className="text-xs sm:text-sm font-bold text-emerald-700">{destination.bestSeason}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Best Season</span>
+            <span className="text-xs sm:text-sm font-semibold text-emerald-700">{destination.bestSeason}</span>
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Ideal Duration</span>
-            <span className="text-xs sm:text-sm font-bold text-sky-700">{destination.idealStay}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Ideal Duration</span>
+            <span className="text-xs sm:text-sm font-semibold text-cobalt">{destination.idealStay}</span>
           </div>
         </div>
       </div>
 
       {/* ═══════════════════════════════════════════════════════ DESTINATION CONTENT */}
-      <main className="container-section max-w-6xl mx-auto space-y-12">
+      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pb-20 space-y-16">
         {/* Overview & Culture */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          <div className="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm space-y-6">
+          <div className="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-soft-card space-y-6">
             <div>
-              <h2 className="font-display text-2xl font-bold text-slate-900 mb-3">
+              <h2 className="font-sans text-2xl font-semibold text-ink-heading mb-3">
                 About {destination.name}
               </h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-ink-primary leading-relaxed text-sm sm:text-base">
                 {destination.overview}
               </p>
             </div>
 
             <div className="pt-4 border-t border-slate-100">
-              <h3 className="font-bold text-slate-800 text-sm sm:text-base mb-2">History & Cultural Significance</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <h3 className="font-semibold text-ink-heading text-sm sm:text-base mb-2">History & Cultural Significance</h3>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                 {destination.cultureAndHistory}
               </p>
             </div>
           </div>
 
-          {/* Right sidebar: Bespoke CTA card */}
-          <div className="rounded-3xl p-6 bg-brand-800 text-white shadow-card-hover space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-              <span>Tailor-Made Tour</span>
+          {/* Right sidebar: Soft Lavender Bespoke CTA card */}
+          <div className="rounded-3xl p-7 bg-wash-lavender text-ink-heading shadow-soft-card space-y-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold bg-white text-cobalt">
+              Tailor-Made Tour
             </span>
-            <h3 className="font-display text-xl font-bold">
-              Want a Private VIP Journey to {destination.name}?
+            <h3 className="font-sans text-xl font-semibold text-ink-heading">
+              Want a Private Journey to {destination.name}?
             </h3>
-            <p className="text-xs text-white/70 leading-relaxed">
+            <p className="text-xs text-ink-muted leading-relaxed">
               Build a custom itinerary with a private chauffeur, hotels matched to your budget, and licensed local guides.
             </p>
             <Link
               href="/custom-itinerary"
-              className="block w-full text-center rounded-2xl py-3 px-4 text-xs font-bold bg-amber-500 text-[#061225] hover:opacity-90 transition-opacity shadow-md"
+              className="block w-full text-center rounded-xl py-3 px-4 text-xs font-semibold bg-cobalt-bright hover:bg-cobalt text-white transition-colors"
             >
               Plan Your Custom Itinerary
             </Link>
@@ -185,16 +165,16 @@ export default function DestinationDetailClient({
 
         {/* Top Highlights Grid */}
         <section>
-          <h2 className="font-display text-2xl font-bold text-slate-900 mb-6">
+          <h2 className="font-sans text-2xl font-semibold text-ink-heading mb-7">
             Must-See Highlights in {destination.name}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {destination.topHighlights.map((hl, i) => (
               <div
                 key={i}
-                className="group rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col"
+                className="group rounded-2xl bg-white overflow-hidden shadow-soft-card hover:shadow-search-bar transition-shadow flex flex-col"
               >
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden bg-wash-input">
                   <Image
                     src={hl.image}
                     alt={hl.title}
@@ -202,13 +182,11 @@ export default function DestinationDetailClient({
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute top-3 left-3 rounded-full bg-black/60 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold text-white">
-                    Highlight #{i + 1}
-                  </div>
                 </div>
                 <div className="p-5 flex flex-col flex-1">
-                  <h3 className="font-bold text-slate-900 text-base mb-1.5">{hl.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{hl.desc}</p>
+                  <span className="text-[11px] font-semibold text-cobalt mb-1">Highlight #{i + 1}</span>
+                  <h3 className="font-semibold text-ink-heading text-base mb-1.5">{hl.title}</h3>
+                  <p className="text-xs text-ink-muted leading-relaxed">{hl.desc}</p>
                 </div>
               </div>
             ))}
@@ -216,31 +194,31 @@ export default function DestinationDetailClient({
         </section>
 
         {/* Culinary & Local Tips */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm">
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-slate-900 mb-4">
-              <Utensils className="h-5 w-5 text-amber-500" />
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <div className="bg-wash-input/70 rounded-3xl p-6 sm:p-8">
+            <h2 className="flex items-center gap-2 font-sans text-xl font-semibold text-ink-heading mb-5">
+              <Utensils className="h-5 w-5 text-sun-warm" />
               <span>What to Taste in {destination.name}</span>
             </h2>
             <div className="space-y-3.5">
               {destination.culinarySpecialties.map((dish, idx) => (
-                <div key={idx} className="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-100">
-                  <h3 className="font-bold text-xs sm:text-sm text-slate-900">{dish.name}</h3>
-                  <p className="text-xs text-slate-600 mt-0.5">{dish.desc}</p>
+                <div key={idx} className="p-4 rounded-2xl bg-white shadow-2xs">
+                  <h3 className="font-semibold text-xs sm:text-sm text-ink-heading">{dish.name}</h3>
+                  <p className="text-xs text-ink-muted mt-1">{dish.desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm">
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-slate-900 mb-4">
-              <Compass className="h-5 w-5 text-sky-500" />
+          <div className="bg-wash-sky/60 rounded-3xl p-6 sm:p-8">
+            <h2 className="flex items-center gap-2 font-sans text-xl font-semibold text-ink-heading mb-5">
+              <Compass className="h-5 w-5 text-cobalt" />
               <span>Insider Travel Tips</span>
             </h2>
-            <ul className="space-y-3">
+            <ul className="space-y-3.5">
               {destination.localTips.map((tip, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
-                  <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
+                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-ink-primary leading-relaxed">
+                  <CheckCircle2 className="h-4 w-4 text-cobalt shrink-0 mt-0.5" />
                   <span>{tip}</span>
                 </li>
               ))}
@@ -249,33 +227,33 @@ export default function DestinationDetailClient({
         </section>
 
         {/* Available Tours visiting this destination */}
-        <section className="pt-6 border-t border-slate-200">
-          <div className="flex items-center justify-between mb-6">
+        <section className="pt-8 border-t border-slate-100">
+          <div className="flex items-center justify-between mb-7">
             <div>
-              <h2 className="font-display text-2xl font-bold text-slate-900">
+              <h2 className="font-sans text-2xl font-semibold text-ink-heading">
                 Tours & Day Trips Visiting {destination.name}
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs sm:text-sm text-ink-muted mt-1">
                 Small-group and private tours with guaranteed departures.
               </p>
             </div>
             <Link
               href="/#tours"
-              className="hidden sm:flex items-center gap-1 text-xs font-bold text-sky-600 hover:text-sky-700"
+              className="hidden sm:flex items-center gap-1 text-xs font-semibold text-cobalt hover:underline"
             >
               <span>View All Tours</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {tours.map((tour) => (
               <Link
                 key={tour.id}
                 href={`/tours/${tour.slug}`}
-                className="group rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col"
+                className="group rounded-2xl bg-white overflow-hidden shadow-soft-card hover:shadow-search-bar transition-shadow flex flex-col"
               >
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden bg-wash-input">
                   <Image
                     src={tour.heroImage}
                     alt={tour.title}
@@ -283,33 +261,22 @@ export default function DestinationDetailClient({
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute top-3 left-3 flex flex-col gap-1 items-start">
-                    {tour.badge && (
-                      <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-amber-500 text-slate-900 shadow-xs">
-                        {tour.badge}
-                      </span>
-                    )}
-                    <span className="rounded-full px-2 py-0.5 text-[9.5px] font-bold bg-emerald-600/90 text-white shadow-xs flex items-center gap-1 backdrop-blur-xs">
-                      <ShieldCheck className="h-2.5 w-2.5" />
-                      <span>{gtI18n.allGuaranteedTag}</span>
-                    </span>
-                  </div>
                 </div>
                 <div className="p-5 flex flex-col flex-1">
-                  <div className="flex items-center gap-1 text-xs font-bold text-slate-800 mb-1.5">
-                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    <span>{tour.rating}</span>
-                    <span className="text-slate-400 font-normal">({tour.reviewCount})</span>
+                  <div className="flex items-center gap-1 text-xs font-medium text-ink-muted mb-1.5">
+                    <Star className="h-3.5 w-3.5 fill-sun text-sun" />
+                    <span className="text-ink-heading font-semibold">{tour.rating}</span>
+                    <span>({tour.reviewCount})</span>
                   </div>
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-sky-600 transition-colors line-clamp-2">
+                  <h3 className="font-sans font-semibold text-ink-heading text-base group-hover:text-cobalt transition-colors line-clamp-2">
                     {tour.title}
                   </h3>
-                  <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                  <div className="mt-auto pt-4 flex items-center justify-between">
+                    <span className="text-xs text-emerald-600 font-medium flex items-center gap-1">
+                      <ShieldCheck className="h-3.5 w-3.5" />
                       <span>{gtI18n.instantConfirmation}</span>
                     </span>
-                    <span className="text-lg font-black text-slate-900">{formatPrice(tour.price)}</span>
+                    <span className="text-lg font-bold text-ink-heading">{formatPrice(tour.price)}</span>
                   </div>
                 </div>
               </Link>
@@ -317,6 +284,8 @@ export default function DestinationDetailClient({
           </div>
         </section>
       </main>
+
+      <HomeFooter />
     </div>
   );
 }

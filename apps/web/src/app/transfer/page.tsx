@@ -23,9 +23,8 @@ import {
   FileText,
   AlertTriangle
 } from "lucide-react";
-import LanguageSelector from "@/components/LanguageSelector";
-import CurrencySelector from "@/components/CurrencySelector";
-import BrandLogo from "@/components/BrandLogo";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { useLanguage } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { useSiteSettings } from "@/lib/settings-context";
@@ -215,85 +214,64 @@ export default function TransferLandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-sky">
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* ═══════════════════════════════════════════════════════ HEADER */}
-      <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-brand-800 border-b border-transparent shadow-none"
-        }`}
-      >
-        <div className="container-section flex h-16 items-center justify-between gap-2">
-          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <BrandLogo variant="header" />
-            <span className="hidden md:inline-block ml-2 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase bg-sky-400/20 text-sky-200 border border-sky-300/30 whitespace-nowrap">
-              {t.transferPage.headerBadge}
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
-            <LanguageSelector variant="dark" />
-            <CurrencySelector variant="dark" />
-            <Link
-              href="/visa"
-              className="hidden md:flex text-xs font-semibold text-amber-200 hover:text-white transition-colors items-center gap-1.5 px-3 py-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 hover:bg-amber-500/20 shrink-0 whitespace-nowrap"
-            >
-              <FileText className="h-3.5 w-3.5 text-amber-300 shrink-0" />
-              <span>{t.nav.evisa}</span>
-            </Link>
+      <SubpageNavbar
+        badge={t.transferPage.headerBadge}
+        rightSlot={
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <Link
               href="/transfer/track"
-              className="text-xs font-semibold text-sky-100 hover:text-white transition-colors flex items-center gap-1 sm:gap-1.5 p-1.5 sm:px-3 sm:py-1.5 rounded-full hover:bg-white/10 shrink-0"
+              className="text-xs font-medium text-ink-primary hover:text-cobalt transition-colors flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-wash-input shrink-0"
               title={t.nav.trackTransfer}
               aria-label={t.nav.trackTransfer}
             >
-              <Search className="h-3.5 w-3.5 text-sky-300 shrink-0" />
+              <Search className="h-3.5 w-3.5 text-cobalt shrink-0" />
               <span className="hidden sm:inline whitespace-nowrap">{t.nav.trackTransfer}</span>
             </Link>
             <Link
               href="/transfer/book"
               aria-label="Book Airport Transfer"
-              className="rounded-full px-2.5 sm:px-5 py-1.5 sm:py-2 text-xs font-bold transition-all duration-200 shadow-md flex items-center gap-1 sm:gap-1.5 text-white bg-sky-600 hover:bg-sky-700 shrink-0 whitespace-nowrap"
+              className="hidden sm:inline-flex rounded-xl px-4 py-1.5 text-xs font-semibold transition-colors items-center gap-1.5 text-white bg-cobalt-bright hover:bg-cobalt shrink-0 whitespace-nowrap"
             >
-              <span className="hidden sm:inline">{t.nav.bookTransfer}</span>
-              <span className="sm:hidden">{t.tours.bookNow || "Book"}</span>
-              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 rtl:rotate-180" />
+              <span>{t.nav.bookTransfer}</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 rtl:rotate-180" />
             </Link>
           </div>
-        </div>
-      </header>
+        }
+      />
 
       {/* ═══════════════════════════════════════════════════════ HERO */}
-      <section className="relative z-10 py-12 sm:py-16 md:py-24 bg-brand-800">
-
-        <div className="container-section relative z-10 max-w-5xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-            <p className="section-label text-sky-300 mb-4">{t.transferPage.heroBadge}</p>
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight break-words">
+      <section className="relative z-10 py-14 sm:py-20 pb-20 bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot">
+        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <span className="inline-block rounded-full bg-white/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-cobalt mb-4">
+              {t.transferPage.heroBadge}
+            </span>
+            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold text-ink-heading leading-tight tracking-tight break-words">
               {t.transferPage.heroTitle}
             </h1>
-            <p className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-sky-100/85 max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-ink-primary/80 max-w-2xl mx-auto leading-relaxed">
               {t.transferPage.heroDesc}
             </p>
           </div>
 
           {/* ══════════════ ROUTE & LIVE PRICE CALCULATOR WIDGET ══════════════ */}
-          <div className="rounded-2xl bg-white p-4 sm:p-8 shadow-card-hover border border-sky-100 max-w-4xl mx-auto">
+          <div className="rounded-2xl bg-white p-5 sm:p-8 shadow-search-bar border border-sky-100/80 max-w-4xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-6">
-              <h2 className="text-base font-bold text-slate-800 flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-sky-600 shrink-0" />
+              <h2 className="text-base font-semibold text-ink-heading flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-cobalt shrink-0" />
                 <span>{t.transferPage.calcTitle}</span>
               </h2>
               {/* Direction toggle */}
-              <div className="w-full sm:w-auto grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 text-xs font-semibold text-slate-600">
+              <div className="w-full sm:w-auto grid grid-cols-3 gap-1 rounded-xl bg-wash-input p-1 text-xs font-semibold text-ink-primary">
                 <button
                   type="button"
                   onClick={() => setDirection("arrival")}
                   className={`rounded-lg px-2 sm:px-3 py-2 sm:py-1.5 transition-all cursor-pointer text-center truncate ${
                     direction === "arrival"
-                      ? "bg-sky-600 text-white shadow-sm"
-                      : "hover:text-slate-900"
+                      ? "bg-cobalt text-white shadow-2xs"
+                      : "hover:text-ink-heading"
                   }`}
                 >
                   <span className="sm:hidden text-[11px] font-bold">{directionShortLabels.arrival}</span>
@@ -304,8 +282,8 @@ export default function TransferLandingPage() {
                   onClick={() => setDirection("departure")}
                   className={`rounded-lg px-2 sm:px-3 py-2 sm:py-1.5 transition-all cursor-pointer text-center truncate ${
                     direction === "departure"
-                      ? "bg-sky-600 text-white shadow-sm"
-                      : "hover:text-slate-900"
+                      ? "bg-cobalt text-white shadow-2xs"
+                      : "hover:text-ink-heading"
                   }`}
                 >
                   <span className="sm:hidden text-[11px] font-bold">{directionShortLabels.departure}</span>
@@ -316,8 +294,8 @@ export default function TransferLandingPage() {
                   onClick={() => setDirection("round_trip")}
                   className={`rounded-lg px-2 sm:px-3 py-2 sm:py-1.5 transition-all cursor-pointer text-center truncate ${
                     direction === "round_trip"
-                      ? "bg-sky-600 text-white shadow-sm"
-                      : "hover:text-slate-900"
+                      ? "bg-cobalt text-white shadow-2xs"
+                      : "hover:text-ink-heading"
                   }`}
                 >
                   <span className="sm:hidden text-[11px] font-bold">{directionShortLabels.roundTrip}</span>
@@ -404,7 +382,7 @@ export default function TransferLandingPage() {
                   </a>
                   <a
                     href={`tel:${settings.transferPolicy.dispatchPhone}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cobalt hover:bg-cobalt-bright text-white text-xs font-bold shadow-sm transition-all"
                   >
                     <PhoneCall className="h-3.5 w-3.5" />
                     <span>{settings.transferPolicy.dispatchPhone}</span>
@@ -466,7 +444,7 @@ export default function TransferLandingPage() {
                         <button
                           type="button"
                           onClick={() => handleBookNow(vc.id)}
-                          className="rounded-lg bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 text-xs font-bold transition-all shadow-sm group-hover:scale-105"
+                          className="rounded-lg bg-cobalt-bright hover:bg-cobalt text-white px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
                         >
                           {t.transferPage.selectVehicle}
                         </button>
@@ -499,7 +477,7 @@ export default function TransferLandingPage() {
                 <button
                   type="button"
                   onClick={() => handleBookNow()}
-                  className="w-full sm:w-auto rounded-xl bg-[#0f3460] hover:bg-[#1a4478] text-white px-5 py-2.5 text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm whitespace-nowrap cursor-pointer"
+                  className="w-full sm:w-auto rounded-xl bg-sun hover:bg-sun-hover text-brand-950 px-6 py-2.5 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                 >
                   <span>{t.transferPage.proceedBooking}</span>
                   <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -511,92 +489,52 @@ export default function TransferLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ TRUST FEATURES */}
-      <section className="py-16 bg-white border-b border-sky-100">
-        <div className="container-section max-w-5xl mx-auto">
+      <section className="py-20 bg-white">
+        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h2 className="font-sans text-2xl sm:text-3xl font-semibold text-ink-heading tracking-tight">
               {t.transferPage.whyTitle}
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2.5 text-sm text-ink-muted">
               {t.transferPage.whyDesc}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-2xl border border-sky-100 bg-sky-50/40 p-6 transition-all hover:shadow-md">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-600 text-white mb-4 shadow-sm">
-                <Plane className="h-6 w-6" />
-              </div>
-              <h3 className="font-bold text-slate-800 text-base mb-1.5">{t.transferPage.f1Title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {t.transferPage.f1Desc}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-sky-100 bg-sky-50/40 p-6 transition-all hover:shadow-md">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-600 text-white mb-4 shadow-sm">
-                <Clock className="h-6 w-6" />
-              </div>
-              <h3 className="font-bold text-slate-800 text-base mb-1.5">{t.transferPage.f5Title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {t.transferPage.f5Desc}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-sky-100 bg-sky-50/40 p-6 transition-all hover:shadow-md">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-600 text-white mb-4 shadow-sm">
-                <ShieldCheck className="h-6 w-6" />
-              </div>
-              <h3 className="font-bold text-slate-800 text-base mb-1.5">{t.transferPage.f3Title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {t.transferPage.f3Desc}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-sky-100 bg-sky-50/40 p-6 transition-all hover:shadow-md">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-600 text-white mb-4 shadow-sm">
-                <DollarSign className="h-6 w-6" />
-              </div>
-              <h3 className="font-bold text-slate-800 text-base mb-1.5">{t.transferPage.f2Title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {t.transferPage.f2Desc}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-sky-100 bg-sky-50/40 p-6 transition-all hover:shadow-md">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-600 text-white mb-4 shadow-sm">
-                <CheckCircle2 className="h-6 w-6" />
-              </div>
-              <h3 className="font-bold text-slate-800 text-base mb-1.5">{t.transferPage.f4Title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {t.transferPage.f4Desc}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-sky-100 bg-sky-50/40 p-6 transition-all hover:shadow-md">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-600 text-white mb-4 shadow-sm">
-                <PhoneCall className="h-6 w-6" />
-              </div>
-              <h3 className="font-bold text-slate-800 text-base mb-1.5">{t.transferPage.f6Title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                {t.transferPage.f6Desc}
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {[
+              { icon: Plane, title: t.transferPage.f1Title, desc: t.transferPage.f1Desc },
+              { icon: Clock, title: t.transferPage.f5Title, desc: t.transferPage.f5Desc },
+              { icon: ShieldCheck, title: t.transferPage.f3Title, desc: t.transferPage.f3Desc },
+              { icon: DollarSign, title: t.transferPage.f2Title, desc: t.transferPage.f2Desc },
+              { icon: CheckCircle2, title: t.transferPage.f4Title, desc: t.transferPage.f4Desc },
+              { icon: PhoneCall, title: t.transferPage.f6Title, desc: t.transferPage.f6Desc },
+            ].map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div key={feat.title} className="rounded-2xl bg-wash-input/70 p-6 transition-shadow hover:shadow-soft-card">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cobalt text-white mb-4">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-semibold text-ink-heading text-base mb-1.5">{feat.title}</h3>
+                  <p className="text-xs text-ink-muted leading-relaxed">{feat.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════ FLEET OVERVIEW */}
-      <section className="py-16 bg-surface-muted">
-        <div className="container-section max-w-5xl mx-auto">
+      <section className="py-20 bg-wash-sky">
+        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold text-sky-600 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-cobalt uppercase tracking-wider">
               {t.transferPage.fleetBadge}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
+            <h2 className="font-sans text-2xl sm:text-3xl font-semibold text-ink-heading tracking-tight mt-1">
               {t.transferPage.fleetTitle}
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-ink-muted">
               {t.transferPage.fleetSubtitle}
             </p>
           </div>
@@ -619,34 +557,34 @@ export default function TransferLandingPage() {
               return (
                 <div
                   key={vc.id}
-                  className="rounded-2xl bg-white p-6 shadow-sm border border-slate-200 flex flex-col justify-between"
+                  className="rounded-2xl bg-white p-6 shadow-soft-card flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
                         <div className="text-3xl">{vc.icon}</div>
                         <div>
-                          <h3 className="font-bold text-slate-900 text-lg">{getVehicleLabel(vc.id)}</h3>
-                          <p className="text-xs text-slate-500">{getVehicleDesc(vc.id)}</p>
+                          <h3 className="font-semibold text-ink-heading text-lg">{getVehicleLabel(vc.id)}</h3>
+                          <p className="text-xs text-ink-muted">{getVehicleDesc(vc.id)}</p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap gap-4 text-xs text-slate-600 border-y border-slate-100 py-3">
+                    <div className="mt-4 flex flex-wrap gap-4 text-xs text-ink-primary border-y border-slate-100 py-3">
                       <div className="flex items-center gap-1.5">
-                        <Users className="h-4 w-4 text-sky-600" />
+                        <Users className="h-4 w-4 text-cobalt" />
                         <span className="font-semibold">{getVehicleCapacity(vc.id)}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Briefcase className="h-4 w-4 text-sky-600" />
+                        <Briefcase className="h-4 w-4 text-cobalt" />
                         <span className="font-semibold">{getVehicleLuggage(vc.id)}</span>
                       </div>
                     </div>
 
                     <ul className="mt-4 space-y-2">
                       {(LOCALIZED_VEHICLE_FEATURES[language]?.[vc.id] || vc.features).map((feat, idx) => (
-                        <li key={idx} className="flex items-center gap-2 text-xs text-slate-600">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 flex-shrink-0" />
+                        <li key={idx} className="flex items-center gap-2 text-xs text-ink-muted">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 flex-shrink-0" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -655,16 +593,16 @@ export default function TransferLandingPage() {
 
                   <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-slate-400">{t.transferPage.startingFrom}</span>
-                      <div className="text-xl font-extrabold text-slate-900">
+                      <span className="text-[10px] uppercase font-semibold text-ink-muted">{t.transferPage.startingFrom}</span>
+                      <div className="text-xl font-bold text-ink-heading">
                         ${currentBaseRate}{" "}
-                        <span className="text-xs font-normal text-slate-500">{t.transferPage.baseFee} + ${currentPerKmRate.toFixed(2)}/{t.transferPage.perKm}</span>
+                        <span className="text-xs font-normal text-ink-muted">{t.transferPage.baseFee} + ${currentPerKmRate.toFixed(2)}/{t.transferPage.perKm}</span>
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleBookNow(vc.id)}
-                      className="rounded-xl bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
+                      className="rounded-xl bg-cobalt-bright hover:bg-cobalt text-white px-4 py-2 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
                       <span>{t.transferPage.bookVehicle} {getVehicleLabel(vc.id)}</span>
                       <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -678,16 +616,16 @@ export default function TransferLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ AIRPORTS COVERED */}
-      <section className="py-16 bg-white border-b border-sky-100">
-        <div className="container-section max-w-5xl mx-auto">
+      <section className="py-20 bg-white">
+        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold text-sky-600 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-cobalt uppercase tracking-wider">
               {t.transferPage.airportsBadge}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
+            <h2 className="font-sans text-2xl sm:text-3xl font-semibold text-ink-heading tracking-tight mt-1">
               {t.transferPage.airportsTitle}
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-ink-muted">
               {t.transferPage.airportsDesc}
             </p>
           </div>
@@ -696,33 +634,33 @@ export default function TransferLandingPage() {
             {AIRPORTS.map((airport) => (
               <div
                 key={airport.code}
-                className="rounded-2xl border border-sky-100 bg-gradient-to-b from-white to-sky-50/30 p-6 flex flex-col justify-between"
+                className="rounded-2xl bg-wash-lavender/70 p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="rounded-full bg-sky-600 text-white font-extrabold text-xs px-2.5 py-1">
+                    <span className="rounded-full bg-cobalt text-white font-bold text-xs px-3 py-1">
                       {airport.code}
                     </span>
-                    <span className="text-xs font-semibold text-slate-500">
+                    <span className="text-xs font-medium text-ink-muted">
                       {LOCALIZED_AIRPORT_CITIES[language]?.[airport.code] || airport.city}
                     </span>
                   </div>
-                  <h3 className="font-bold text-slate-900 text-base">
+                  <h3 className="font-semibold text-ink-heading text-base">
                     {LOCALIZED_AIRPORTS[language]?.[airport.code] || airport.name}
                   </h3>
-                  <p className="text-xs text-slate-600 mt-2">
+                  <p className="text-xs text-ink-muted mt-2">
                     {LOCALIZED_AIRPORT_DESCRIPTIONS[language]?.[airport.code] || ""}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-slate-100">
+                <div className="mt-6 pt-3 border-t border-white/80">
                   <button
                     type="button"
                     onClick={() => {
                       setSelectedAirport(airport.code);
                       handleBookNow();
                     }}
-                    className="w-full rounded-xl bg-slate-100 hover:bg-sky-100 text-sky-700 py-2 text-xs font-bold transition-all flex items-center justify-center gap-1.5"
+                    className="w-full rounded-xl bg-white hover:bg-cobalt hover:text-white text-cobalt py-2.5 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                   >
                     <span>{t.transferPage.bookFrom} {airport.code}</span>
                     <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -735,39 +673,36 @@ export default function TransferLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ FAQ ACCORDION */}
-      <section className="py-16 bg-surface-sky">
-        <div className="container-section max-w-3xl mx-auto">
+      <section className="py-20 bg-white border-t border-slate-100">
+        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
           <div className="text-center mb-10">
-            <span className="text-xs font-bold text-sky-600 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-cobalt uppercase tracking-wider">
               {t.transferPage.faqSubtitle}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
+            <h2 className="font-sans text-2xl sm:text-3xl font-semibold text-ink-heading tracking-tight mt-1">
               {t.transferPage.faqTitle}
             </h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="divide-y divide-slate-100 border-y border-slate-100">
             {faqs.map((faq, i) => {
               const isOpen = activeFaq === i;
               return (
-                <div
-                  key={i}
-                  className="rounded-2xl border border-sky-100 bg-white shadow-sm overflow-hidden transition-all"
-                >
+                <div key={i}>
                   <button
                     type="button"
                     onClick={() => setActiveFaq(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between p-5 text-left text-sm font-bold text-slate-800 hover:text-sky-600 transition-colors"
+                    className="w-full flex items-center justify-between py-5 text-start text-sm font-medium text-ink-heading hover:text-cobalt transition-colors cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`h-4 w-4 text-sky-500 transition-transform duration-200 flex-shrink-0 ml-4 ${
-                        isOpen ? "rotate-180" : ""
+                      className={`h-4 w-4 text-ink-muted transition-transform duration-200 flex-shrink-0 ms-4 ${
+                        isOpen ? "rotate-180 text-cobalt" : ""
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-0 text-xs text-slate-600 leading-relaxed border-t border-slate-50">
+                    <div className="pb-5 text-xs sm:text-sm text-ink-muted leading-relaxed">
                       {faq.a}
                     </div>
                   )}
@@ -779,12 +714,12 @@ export default function TransferLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ BOTTOM CTA */}
-      <section className="py-16 bg-brand-800">
-        <div className="container-section max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      <section className="py-16 bg-cobalt-bright">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 text-center">
+          <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-white tracking-tight">
             {t.transferPage.bottomTitle}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-sky-100/80 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
             {t.transferPage.bottomDesc}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -793,7 +728,7 @@ export default function TransferLandingPage() {
                 href={settings.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto rounded-full px-8 py-3 text-sm font-bold text-white transition-all hover:scale-105 shadow-lg flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700"
+                className="w-full sm:w-auto rounded-xl px-8 py-3.5 text-sm font-semibold text-brand-950 transition-colors flex items-center justify-center gap-2 bg-sun hover:bg-sun-hover"
               >
                 <span>{language === "AZ" ? "WhatsApp ilə Əlaqə" : "Contact on WhatsApp"}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -801,8 +736,7 @@ export default function TransferLandingPage() {
             ) : (
               <Link
                 href="/transfer/book"
-                className="w-full sm:w-auto rounded-full px-8 py-3 text-sm font-bold text-white transition-all hover:scale-105 shadow-lg flex items-center justify-center gap-2"
-                style={{ backgroundColor: "#0284c7" }}
+                className="w-full sm:w-auto rounded-xl px-8 py-3.5 text-sm font-semibold text-brand-950 bg-sun hover:bg-sun-hover transition-colors flex items-center justify-center gap-2"
               >
                 <span>{t.transferPage.bottomBookBtn}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -810,13 +744,15 @@ export default function TransferLandingPage() {
             )}
             <Link
               href="/transfer/track"
-              className="w-full sm:w-auto rounded-full border border-sky-300/40 px-6 py-3 text-sm font-semibold text-sky-200 hover:bg-white/10 transition-all text-center"
+              className="w-full sm:w-auto rounded-xl border border-white/40 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10 transition-colors text-center"
             >
               {t.transferPage.bottomTrackBtn}
             </Link>
           </div>
         </div>
       </section>
+
+      <HomeFooter />
 
       {/* Map Location Picker Modal */}
       <MapLocationPickerModal

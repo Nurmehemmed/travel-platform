@@ -18,9 +18,8 @@ import {
   MessageSquare,
   FileText,
 } from "lucide-react";
-import LanguageSelector from "@/components/LanguageSelector";
-import CurrencySelector from "@/components/CurrencySelector";
-import { BrandLogo } from "@/components/BrandLogo";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { useLanguage } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
 import { LOCALIZED_TRANSFER_POLICY } from "@/lib/pages-i18n";
@@ -57,55 +56,46 @@ export default function TransferPolicyPage() {
   ];
 
   return (
-    <div className="min-h-screen pb-20" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* ═══════════════════════════════════════════════════════ HEADER */}
-      <header className="sticky top-0 z-50 bg-[#0f3460] shadow-md border-b border-white/10">
-        <div className="container-section flex h-16 items-center justify-between gap-2">
-          <Link href="/transfer" className="flex items-center gap-2">
-            <BrandLogo variant="light" />
-            <span className="hidden sm:inline-block ml-2 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase bg-sky-400/20 text-sky-200 border border-sky-300/30 whitespace-nowrap">
-              {t.transferPage.headerBadge}
-            </span>
+      <SubpageNavbar
+        backHref="/transfer"
+        backLabel="Transfers"
+        badge={t.transferPage.headerBadge}
+        rightSlot={
+          <Link
+            href="/transfer/book"
+            className="rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors flex items-center gap-1.5 text-white bg-cobalt-bright hover:bg-cobalt"
+          >
+            <span>{t.nav.bookTransfer}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
-
-          <div className="flex items-center gap-2 sm:gap-3">
-            <LanguageSelector variant="dark" />
-            <CurrencySelector variant="dark" />
-            <Link
-              href="/transfer/book"
-              className="rounded-full px-3 sm:px-4 py-1.5 text-xs font-bold transition-all duration-200 hover:scale-105 shadow-md flex items-center gap-1.5 text-white"
-              style={{ backgroundColor: "#0284c7" }}
-            >
-              <span>{t.nav.bookTransfer}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
+        }
+      />
 
       {/* ═══════════════════════════════════════════════════════ HERO BANNER */}
-      <section className="py-10 sm:py-14 bg-[#0f3460] text-white">
-        <div className="container-section max-w-4xl mx-auto">
-          <div className="flex items-center gap-2 text-xs text-sky-200 mb-3">
-            <Link href="/" className="hover:underline">Home</Link>
+      <section className="py-12 sm:py-16 pb-18 bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
+          <div className="flex items-center gap-2 text-xs text-ink-muted mb-3">
+            <Link href="/" className="hover:text-cobalt">Home</Link>
             <span>/</span>
-            <Link href="/transfer" className="hover:underline">Transfers</Link>
+            <Link href="/transfer" className="hover:text-cobalt">Transfers</Link>
             <span>/</span>
-            <span className="text-white font-semibold">Policy</span>
+            <span className="text-cobalt font-semibold">Policy</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/15 px-3.5 py-1 text-xs font-semibold text-sky-300 mb-3">
-            <ShieldCheck className="h-3.5 w-3.5 text-sky-300" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/85 px-3.5 py-1 text-xs font-semibold text-cobalt mb-3">
+            <ShieldCheck className="h-3.5 w-3.5 text-cobalt" />
             <span>Service Level Agreement</span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="font-sans text-2xl sm:text-4xl font-semibold tracking-tight text-ink-heading">
             {pol.pageTitle}
           </h1>
-          <p className="mt-2 text-sm sm:text-base text-sky-100/85 max-w-2xl">
+          <p className="mt-2.5 text-sm sm:text-base text-ink-primary/80 max-w-2xl">
             {pol.pageSubtitle}
           </p>
-          <div className="mt-4 text-xs text-sky-300/75">
+          <div className="mt-4 text-xs text-ink-muted">
             {pol.lastUpdated}
           </div>
         </div>
@@ -169,10 +159,10 @@ export default function TransferPolicyPage() {
         ))}
 
         {/* 24/7 Dispatch Contact Card */}
-        <div className="rounded-2xl bg-gradient-to-r from-sky-600 to-[#0f3460] text-white p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-1.5 text-center sm:text-left">
-            <h3 className="text-lg font-bold">24/7 Bilingual Operations Dispatch</h3>
-            <p className="text-xs text-sky-100 max-w-lg">
+        <div className="rounded-3xl bg-wash-lavender text-ink-heading p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="space-y-1.5 text-center sm:text-start">
+            <h3 className="text-lg font-semibold text-ink-heading">24/7 Bilingual Operations Dispatch</h3>
+            <p className="text-xs text-ink-muted max-w-lg">
               Have a last-minute flight change, customs delay, or special baggage requirement? Contact our live operations team directly.
             </p>
           </div>
@@ -181,39 +171,41 @@ export default function TransferPolicyPage() {
               href={`https://wa.me/${dispatchWhatsappClean}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 text-xs font-bold transition-all shadow-md flex items-center gap-2"
+              className="rounded-xl bg-sun hover:bg-sun-hover text-brand-950 px-4 py-2.5 text-xs font-semibold transition-colors flex items-center gap-2"
             >
               <MessageSquare className="h-4 w-4" />
               <span>WhatsApp Dispatch</span>
             </a>
             <a
               href={`tel:${dispatchPhone.replace(/\s+/g, "")}`}
-              className="rounded-xl bg-white text-slate-800 hover:bg-slate-100 px-4 py-2.5 text-xs font-bold transition-all shadow-md flex items-center gap-2"
+              className="rounded-xl bg-white text-ink-heading hover:text-cobalt px-4 py-2.5 text-xs font-semibold transition-colors flex items-center gap-2 shadow-2xs"
             >
-              <PhoneCall className="h-4 w-4 text-sky-600" />
+              <PhoneCall className="h-4 w-4 text-cobalt" />
               <span>{dispatchPhone}</span>
             </a>
           </div>
         </div>
 
         {/* Footer Navigation */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 pb-12">
           <Link
             href="/transfer"
-            className="text-xs font-semibold text-sky-700 hover:text-sky-900 flex items-center gap-1.5"
+            className="text-xs font-semibold text-cobalt hover:underline flex items-center gap-1.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Airport Transfers</span>
           </Link>
           <Link
             href="/terms"
-            className="text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1.5"
+            className="text-xs font-semibold text-ink-muted hover:text-cobalt flex items-center gap-1.5"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>General Platform Terms of Service</span>
           </Link>
         </div>
       </div>
+
+      <HomeFooter />
     </div>
   );
 }

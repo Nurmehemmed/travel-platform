@@ -60,10 +60,10 @@ export async function GET() {
             : null,
         badgeColor:
           idx === 0
-            ? "bg-[#0f3460] text-white"
+            ? "bg-cobalt text-white"
             : pkg.reviewCount > 150
-            ? "bg-[#f59e0b] text-[#061225] font-bold"
-            : "bg-[#0284c7] text-white",
+            ? "bg-sun text-ink-heading font-bold"
+            : "bg-cobalt-bright text-white",
         image:
           pkg.coverImageUrl ||
           "/images/baku-old-city.jpg",

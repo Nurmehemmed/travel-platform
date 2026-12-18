@@ -6,7 +6,8 @@ import Image from "next/image";
 import { MessageCircle, ArrowLeft, Check, Droplets, Mountain, Waves, Stethoscope, Banknote, PlaneLanding, Languages, BedDouble } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
-import { BrandLogo } from "@/components/BrandLogo";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { CURRENT_BRAND } from "@/lib/brand";
 
 const PACKAGES = [
@@ -68,32 +69,22 @@ export default function MedicalTourismPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-surface-sky">
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* Navbar */}
-      <header className="sticky top-0 z-50 bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10">
-        <div className="container-section flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <BrandLogo variant="light" />
-          </Link>
-          <Link href="/" className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors">
-            <ArrowLeft className="h-4 w-4" />
-            <span>{backHome}</span>
-          </Link>
-        </div>
-      </header>
+      <SubpageNavbar backLabel={backHome} />
 
-      {/* Hero */}
-      <section className="relative py-24 overflow-hidden text-center bg-brand-800">
-        <div className="container-section relative z-10 max-w-3xl mx-auto">
-          <span className="inline-block rounded-full px-4 py-1.5 text-xs font-bold tracking-widest mb-6 bg-accent-500/20 text-accent-500">
+      {/* Airy Sunlit Hero */}
+      <section className="relative py-16 sm:py-24 text-center bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot">
+        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+          <span className="inline-block rounded-full px-4 py-1.5 text-xs font-semibold tracking-widest mb-6 bg-white/85 text-cobalt">
             {badge}
           </span>
-          <h1 className="font-display text-5xl md:text-6xl font-black text-white leading-tight mb-6">{title}</h1>
-          <p className="text-white/70 text-lg leading-relaxed mb-10">{subtitle}</p>
+          <h1 className="font-sans text-4xl sm:text-5xl font-semibold text-ink-heading leading-tight mb-5">{title}</h1>
+          <p className="text-ink-primary/80 text-base sm:text-lg leading-relaxed mb-9">{subtitle}</p>
           <a
             href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'm interested in a Medical / Wellness tourism package in Azerbaijan.`)}`}
             target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold text-sm bg-accent-500 text-brand-900 hover:bg-accent-400 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl px-8 py-3.5 font-semibold text-sm bg-sun hover:bg-sun-hover text-brand-950 transition-colors shadow-soft-card"
           >
             <MessageCircle className="h-4 w-4" />
             {bookBtn}
@@ -102,12 +93,12 @@ export default function MedicalTourismPage() {
       </section>
 
       {/* Why points strip */}
-      <section className="py-10 bg-brand-900">
-        <div className="container-section">
+      <section className="py-10 bg-wash-sky">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-3">
             {whyPoints.map((pt, i) => (
-              <div key={i} className="flex items-center gap-2.5 rounded-full bg-white/5 border border-white/10 px-5 py-3 text-sm text-white/70">
-                <pt.icon className="h-4 w-4 text-accent-400 shrink-0" /><span>{pt.text}</span>
+              <div key={i} className="flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-ink-heading shadow-2xs">
+                <pt.icon className="h-4 w-4 text-cobalt shrink-0" /><span>{pt.text}</span>
               </div>
             ))}
           </div>
@@ -115,40 +106,39 @@ export default function MedicalTourismPage() {
       </section>
 
       {/* Packages */}
-      <section className="py-20">
-        <div className="container-section">
+      <section className="py-20 bg-white">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="section-label mb-3">{language === "AZ" ? "PAKET SEÇİMLƏRİ" : language === "RU" ? "ВЫБОР ПАКЕТА" : language === "AR" ? "اختيار الباقة" : "PACKAGE OPTIONS"}</p>
-            <h2 className="font-display text-4xl font-bold text-slate-900">{title}</h2>
+            <p className="text-xs font-semibold uppercase tracking-widest text-cobalt mb-2">{language === "AZ" ? "PAKET SEÇİMLƏRİ" : language === "RU" ? "ВЫБОР ПАКЕТА" : language === "AR" ? "اختيار الباقة" : "PACKAGE OPTIONS"}</p>
+            <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-ink-heading">{title}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {PACKAGES.map((pkg, i) => (
-              <div key={pkg.id} className="rounded-2xl overflow-hidden bg-white shadow-card border border-slate-100 flex flex-col hover:shadow-card-hover transition-shadow duration-200">
-                <div className="relative aspect-[16/10] overflow-hidden">
+              <div key={pkg.id} className="rounded-2xl overflow-hidden bg-white shadow-soft-card hover:shadow-search-bar flex flex-col transition-shadow duration-200">
+                <div className="relative aspect-[16/10] overflow-hidden bg-wash-input">
                   <Image src={pkg.image} alt={pkgNames[i] ?? ""} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                                    <div className="absolute bottom-3 end-3 rounded-full bg-brand-900/80 px-3 py-1 text-xs font-semibold text-white">{pkg.days} {daysLabel}</div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="font-display text-xl font-bold text-slate-900 mb-2">{pkgNames[i]}</h3>
-                  <p className="text-sm text-slate-500 leading-relaxed mb-5">{pkgDescs[i]}</p>
+                  <span className="text-xs font-semibold text-cobalt mb-1.5">{pkg.days} {daysLabel}</span>
+                  <h3 className="font-sans text-xl font-semibold text-ink-heading mb-2">{pkgNames[i]}</h3>
+                  <p className="text-sm text-ink-muted leading-relaxed mb-5">{pkgDescs[i]}</p>
                   <ul className="space-y-2 mb-6">
                     {pkg.includes.map((item, j) => (
-                      <li key={j} className="flex items-start gap-2 text-xs text-slate-600">
-                        <Check className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" /><span>{item}</span>
+                      <li key={j} className="flex items-start gap-2 text-xs text-ink-primary">
+                        <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" /><span>{item}</span>
                       </li>
                     ))}
                   </ul>
                   <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] text-slate-400 block">{language === "AZ" ? "Başlanğıc qiymət" : language === "RU" ? "От" : language === "AR" ? "يبدأ من" : "From"}</span>
-                      <span className="text-2xl font-black text-slate-900">${pkg.priceFrom}</span>
-                      <span className="text-xs text-slate-400"> /person</span>
+                      <span className="text-[10px] text-ink-muted block">{language === "AZ" ? "Başlanğıc qiymət" : language === "RU" ? "От" : language === "AR" ? "يبدأ من" : "From"}</span>
+                      <span className="text-2xl font-bold text-ink-heading">${pkg.priceFrom}</span>
+                      <span className="text-xs text-ink-muted"> /person</span>
                     </div>
                     <a
                       href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'm interested in the "${pkgNames[i]}" wellness package (${pkg.days} days, from $${pkg.priceFrom}).`)}`}
                       target="_blank" rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold text-white bg-brand-800 hover:bg-brand-700 transition-colors"
+                      className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />{bookBtn}
                     </a>
@@ -161,18 +151,18 @@ export default function MedicalTourismPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 text-center bg-brand-800">
-        <div className="container-section max-w-2xl mx-auto">
-          <h2 className="font-display text-3xl font-bold text-white mb-4">
+      <section className="py-16 text-center bg-cobalt-bright">
+        <div className="mx-auto w-full max-w-2xl px-4 sm:px-6">
+          <h2 className="font-sans text-3xl font-semibold text-white mb-4">
             {language === "AZ" ? "Fərdi Proqram İstəyirsiniz?" : language === "RU" ? "Нужна индивидуальная программа?" : language === "AR" ? "هل تريد برنامجاً مخصصاً؟" : "Need a Custom Programme?"}
           </h2>
-          <p className="text-white/60 mb-8 text-sm">
+          <p className="text-white/85 mb-8 text-sm">
             {language === "AZ" ? "Komandamız sağlamlıq hədəflərinizə uyğun paket hazırlayacaq." : language === "RU" ? "Наша команда составит программу под ваши цели." : language === "AR" ? "سيقوم فريقنا بإعداد برنامج يناسب أهدافك." : "Our team will build a package around your health goals."}
           </p>
           <a
             href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent("Hello! I'd like a custom Medical Tourism programme in Azerbaijan.")}`}
             target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold text-sm bg-accent-500 text-brand-900 hover:bg-accent-400 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl px-8 py-3.5 font-semibold text-sm bg-sun hover:bg-sun-hover text-brand-950 transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
             {language === "AZ" ? "WhatsApp ilə Əlaqə" : language === "RU" ? "Написать в WhatsApp" : language === "AR" ? "تواصل عبر واتساب" : "Ask a Specialist on WhatsApp"}
@@ -180,9 +170,7 @@ export default function MedicalTourismPage() {
         </div>
       </section>
 
-      <footer className="py-8 text-center text-xs text-white/40 bg-brand-900">
-        <Link href="/" className="hover:text-white/80 transition-colors">© {CURRENT_BRAND.name} · {new Date().getFullYear()} · All rights reserved</Link>
-      </footer>
+      <HomeFooter />
     </div>
   );
 }

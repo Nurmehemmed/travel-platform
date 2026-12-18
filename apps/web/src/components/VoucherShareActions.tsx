@@ -376,7 +376,7 @@ export default function VoucherShareActions({
       data-screen-only="true"
       className={`print:hidden flex flex-wrap items-center justify-between gap-2.5 p-3 sm:p-4 rounded-2xl transition-all ${
         variant === "dark"
-          ? "bg-slate-900/90 text-white border border-white/10 shadow-lg"
+          ? "bg-white/95 text-ink-heading border border-sky-100 shadow-soft-card"
           : "bg-white border border-slate-200/80 shadow-sm"
       } ${className}`}
     >
@@ -385,7 +385,7 @@ export default function VoucherShareActions({
         <button
           type="button"
           onClick={handlePrint}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f3460] hover:bg-[#1a4a84] text-white px-4 py-2 text-xs font-bold transition-all shadow-sm hover:shadow active:scale-[0.98]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-cobalt hover:bg-cobalt-bright text-white px-4 py-2 text-xs font-bold transition-all shadow-sm hover:shadow active:scale-[0.98]"
         >
           <FileDown className="h-3.5 w-3.5 text-sky-300" />
           <span>{l.savePdf}</span>

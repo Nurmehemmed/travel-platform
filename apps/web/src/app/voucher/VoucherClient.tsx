@@ -89,7 +89,7 @@ export default function VoucherClient() {
   }, [bookingRef]);
 
   return (
-    <div className="min-h-screen bg-slate-900/5 py-8 px-4 sm:px-6 lg:px-8 font-sans print:p-0 print:bg-white">
+    <div className="min-h-screen bg-wash-input/70 py-8 px-4 sm:px-6 lg:px-8 font-sans print:p-0 print:bg-white">
       {/* Screen-only top action bar */}
       <div className="max-w-4xl mx-auto mb-4 flex items-center justify-between print:hidden">
         <Link 
@@ -132,35 +132,34 @@ export default function VoucherClient() {
       />
 
       {/* Main Luxury Voucher Card */}
-      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-card-hover overflow-hidden border border-slate-200/80 print:shadow-none print:border-none print:rounded-none print:max-w-full print-avoid-break">
+      <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-search-bar overflow-hidden border border-slate-100 print:shadow-none print:border-none print:rounded-none print:max-w-full print-avoid-break">
         {/* Voucher Header Banner */}
-        <div className="bg-[#0f3460] text-white p-8 sm:p-10 relative overflow-hidden border-b-4 border-amber-500 print:p-5 print:border-b-2">
-          
+        <div className="bg-gradient-to-r from-wash-heroTop via-wash-heroMid to-wash-sky text-ink-heading p-8 sm:p-10 relative overflow-hidden border-b-2 border-cobalt print:p-5 print:border-b-2">
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="bg-amber-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-3 mb-2.5">
+                <span className="bg-cobalt text-white font-semibold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
                   Official Confirmation Voucher
                 </span>
-                <span className="text-xs text-amber-300/90 font-medium flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> State Tourism Agency License #AZ-DMC-889
+                <span className="text-xs text-ink-primary font-medium flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> State Tourism Agency License #AZ-DMC-889
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-white">
+              <h1 className="text-2xl sm:text-3xl font-semibold font-sans tracking-tight text-ink-heading">
                 {CURRENT_BRAND.name} Incoming DMC
               </h1>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              <p className="text-xs sm:text-sm text-ink-muted mt-1">
                 Premier Caucasus & Azerbaijan Incoming Tour Operator
               </p>
             </div>
 
             {/* Reference Badge & QR Code */}
-            <div className="bg-white/10 rounded-2xl p-4 border border-white/20 text-end flex items-center sm:flex-col sm:items-end justify-between sm:justify-center gap-2 print:border-white/30">
+            <div className="bg-white/90 rounded-2xl p-4 border border-sky-200/80 text-end flex items-center sm:flex-col sm:items-end justify-between sm:justify-center gap-2 shadow-2xs print:border-slate-300">
               <div>
-                <span className="text-[11px] uppercase tracking-wider text-amber-300 font-semibold block">Booking Reference</span>
-                <span className="font-mono text-xl sm:text-2xl font-black text-white tracking-wider">{bookingRef}</span>
+                <span className="text-[11px] uppercase tracking-wider text-ink-muted font-semibold block">Booking Reference</span>
+                <span className="font-mono text-xl sm:text-2xl font-bold text-cobalt tracking-wider">{bookingRef}</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-500/30">
+              <div className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
                 <CheckCircle2 className="w-3.5 h-3.5" /> {isDbVerified ? "DB Verified & Active" : "Confirmed"}
               </div>
             </div>
@@ -221,7 +220,7 @@ export default function VoucherClient() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="border border-slate-200 rounded-2xl p-6">
               <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#0f3460]" /> Lead Traveler Details
+                <Users className="w-4 h-4 text-cobalt" /> Lead Traveler Details
               </h3>
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between border-b border-slate-100 pb-2">
@@ -244,26 +243,26 @@ export default function VoucherClient() {
             </div>
 
             {/* Financial Summary */}
-            <div className="border border-slate-200 rounded-2xl p-6 bg-slate-900/5">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-4 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-600" /> Payment & Guarantee Status
+            <div className="border border-slate-100 rounded-2xl p-6 bg-wash-input/70">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-ink-heading mb-4 flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-sun-warm" /> Payment & Guarantee Status
               </h3>
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between border-b border-slate-200/80 pb-2">
-                  <dt className="text-slate-500 font-medium">Payment Terms:</dt>
+                  <dt className="text-ink-muted font-medium">Payment Terms:</dt>
                   <dd className="font-bold text-emerald-700">Guaranteed on Arrival</dd>
                 </div>
                 <div className="flex justify-between border-b border-slate-200/80 pb-2">
-                  <dt className="text-slate-500 font-medium">Payment Options:</dt>
-                  <dd className="font-bold text-slate-900">Cash (USD, AZN, EUR) or Visa/MasterCard</dd>
+                  <dt className="text-ink-muted font-medium">Payment Options:</dt>
+                  <dd className="font-semibold text-ink-heading">Cash (USD, AZN, EUR) or Visa/MasterCard</dd>
                 </div>
                 <div className="flex justify-between border-b border-slate-200/80 pb-2">
-                  <dt className="text-slate-500 font-medium">Cancellation Policy:</dt>
-                  <dd className="font-bold text-slate-900">Free cancellation up to 24h prior</dd>
+                  <dt className="text-ink-muted font-medium">Cancellation Policy:</dt>
+                  <dd className="font-semibold text-ink-heading">Free cancellation up to 24h prior</dd>
                 </div>
                 <div className="flex justify-between pt-1">
-                  <dt className="text-base font-bold text-slate-900">Total Guaranteed:</dt>
-                  <dd className="text-xl font-extrabold text-[#0f3460]">
+                  <dt className="text-base font-bold text-ink-heading">Total Guaranteed:</dt>
+                  <dd className="text-xl font-bold text-cobalt">
                     {mounted ? formatPrice(totalAmount) : `$${totalAmount}`}
                   </dd>
                 </div>
@@ -313,29 +312,29 @@ export default function VoucherClient() {
               </ul>
             </div>
 
-            <div className="bg-[#0f3460]/5 rounded-xl p-4 border border-[#0f3460]/10 text-xs">
-              <h4 className="font-bold text-[#0f3460] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-amber-600" /> 24/7 Operations Hub
+            <div className="bg-wash-sky rounded-xl p-4 text-xs">
+              <h4 className="font-semibold text-cobalt uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-cobalt" /> 24/7 Operations Hub
               </h4>
-              <p className="text-slate-700 font-medium">Baku HQ Hotline: <span className="font-bold text-slate-900">+994 12 500 0000</span></p>
-              <p className="text-slate-700 font-medium">WhatsApp Dispatch: <span className="font-bold text-slate-900">+994 50 123 4567</span></p>
-              <p className="text-slate-500 mt-2 text-[11px]">Nizami Street 128, Baku, Azerbaijan</p>
+              <p className="text-ink-primary font-medium">Baku HQ Hotline: <span className="font-bold text-ink-heading">+994 12 500 0000</span></p>
+              <p className="text-ink-primary font-medium">WhatsApp Dispatch: <span className="font-bold text-ink-heading">+994 50 123 4567</span></p>
+              <p className="text-ink-muted mt-2 text-[11px]">Nizami Street 128, Baku, Azerbaijan</p>
             </div>
           </div>
 
           {/* QR Code Validation Strip */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 text-white">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-wash-lavender text-ink-heading">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-white rounded-lg text-slate-950 shrink-0">
+              <div className="p-2 bg-white rounded-lg text-cobalt shrink-0 shadow-2xs">
                 <QrCode className="w-8 h-8" />
               </div>
               <div>
-                <div className="text-xs font-bold text-amber-400">Digital Dispatch Code: {bookingRef}-VLD</div>
-                <div className="text-[11px] text-slate-300">Scan at pickup by chauffeur to initiate VIP service protocol.</div>
+                <div className="text-xs font-semibold text-cobalt">Digital Dispatch Code: {bookingRef}-VLD</div>
+                <div className="text-[11px] text-ink-muted">Scan at pickup by chauffeur to initiate VIP service protocol.</div>
               </div>
             </div>
-            <div className="text-[11px] text-slate-400 text-right">
-              Powered by <strong className="text-white">{CURRENT_BRAND.name} Incoming DMC</strong>
+            <div className="text-[11px] text-ink-muted text-end">
+              Powered by <strong className="text-ink-heading">{CURRENT_BRAND.name} Incoming DMC</strong>
             </div>
           </div>
 

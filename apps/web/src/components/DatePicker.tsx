@@ -408,7 +408,7 @@ export function DatePicker({
                       onClick={() => handleSelectDay(day)}
                       className={`h-8 w-8 mx-auto flex items-center justify-center rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer select-none ${
                         selected
-                          ? "bg-[#0f3460] text-white shadow-md shadow-[#0f3460]/20 scale-105"
+                          ? "bg-cobalt text-white shadow-md shadow-cobalt/20 scale-105"
                           : disabledDay
                           ? "text-slate-300 bg-transparent cursor-not-allowed"
                           : todayDay

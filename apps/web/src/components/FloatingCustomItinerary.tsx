@@ -79,25 +79,25 @@ export default function FloatingCustomItinerary() {
       <Link
         href="/custom-itinerary"
         aria-label="Build your custom private Azerbaijan and Caucasus itinerary"
-        className="group relative flex items-center rounded-full p-1.5 sm:ps-2.5 sm:pe-4 sm:py-2 shadow-lg transition-colors duration-200 border border-accent-400/40 hover:border-accent-300 bg-brand-800 hover:bg-brand-700 text-white"
+        className="group relative flex items-center rounded-full p-1.5 sm:ps-2.5 sm:pe-4 sm:py-2 shadow-search-bar transition-colors duration-200 border border-sky-100 hover:border-cobalt/40 bg-white/95 backdrop-blur-md text-ink-heading"
       >
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-500 text-brand-900">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sun text-brand-950">
           <Compass className="h-4 w-4" />
         </div>
 
         {/* Text Details - Visible on sm screens and up */}
         <div className="hidden sm:flex flex-col text-start leading-none sm:ms-2">
-          <span className="text-[9px] font-bold uppercase tracking-wider text-amber-300/90">
+          <span className="text-[9px] font-bold uppercase tracking-wider text-ink-muted">
             {t.subtitle}
           </span>
-          <span className="text-xs sm:text-sm font-black text-white sm:mt-0.5 flex items-center gap-1">
+          <span className="text-xs sm:text-sm font-semibold text-ink-heading sm:mt-0.5 flex items-center gap-1 group-hover:text-cobalt transition-colors">
             {t.title}
-            <ArrowRight className="h-3 w-3 text-accent-400 rtl:rotate-180 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+            <ArrowRight className="h-3 w-3 text-cobalt rtl:rotate-180 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
           </span>
         </div>
 
         {/* Builder Badge (hidden on smallest screens) */}
-        <span className="hidden sm:inline-block ms-1 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">
+        <span className="hidden sm:inline-block ms-2 rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider bg-wash-sky text-cobalt">
           {t.badge}
         </span>
       </Link>

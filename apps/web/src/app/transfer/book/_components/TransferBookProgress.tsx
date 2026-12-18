@@ -16,7 +16,7 @@ export const TransferBookProgress: React.FC<TransferBookProgressProps> = ({ step
         <div className="absolute top-[18px] left-[12.5%] right-[12.5%] h-0.5 bg-slate-200 -translate-y-1/2 z-0 hidden sm:block" />
         {/* Active completed progress fill */}
         <div
-          className="absolute top-[18px] left-[12.5%] h-0.5 bg-emerald-500 -translate-y-1/2 z-0 transition-all duration-500 hidden sm:block"
+          className="absolute top-[18px] left-[12.5%] h-0.5 bg-cobalt -translate-y-1/2 z-0 transition-all duration-500 hidden sm:block"
           style={{
             width: `${((Math.min(step, 4) - 1) / 3) * 75}%`,
           }}
@@ -32,19 +32,19 @@ export const TransferBookProgress: React.FC<TransferBookProgressProps> = ({ step
           return (
             <div key={s.num} className="relative z-10 flex flex-col items-center flex-1">
               <div
-                className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold transition-all shadow-sm ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold transition-all ${
                   isDone
-                    ? "bg-emerald-500 text-white shadow-emerald-200"
+                    ? "bg-cobalt text-white"
                     : isCurrent
-                    ? "bg-sky-600 text-white shadow-sky-200 ring-4 ring-sky-100"
-                    : "bg-slate-100 text-slate-400 border border-slate-200"
+                    ? "bg-sun text-brand-950 ring-4 ring-sun/25"
+                    : "bg-wash-input text-ink-muted border border-slate-200"
                 }`}
               >
                 {isDone ? <Check className="h-4 w-4 stroke-[3]" /> : s.num}
               </div>
               <span
                 className={`mt-2 text-center text-[11px] sm:text-xs font-medium transition-colors ${
-                  isCurrent ? "text-sky-700 font-bold" : isDone ? "text-slate-700" : "text-slate-400"
+                  isCurrent ? "text-cobalt font-semibold" : isDone ? "text-ink-heading" : "text-ink-muted"
                 }`}
               >
                 {s.title}

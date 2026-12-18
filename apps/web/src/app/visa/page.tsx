@@ -7,12 +7,11 @@ import {
   Search, FileText, HelpCircle, MapPin, ChevronRight, ChevronDown, Globe, AlertTriangle, Car
 } from "lucide-react";
 import { COUNTRIES, getCountryEligibility } from "@/lib/visa-countries";
-import { LanguageSelector } from "@/components/LanguageSelector";
-import { CurrencySelector } from "@/components/CurrencySelector";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { useLanguage } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { CustomSelect } from "@/components/CustomSelect";
-import { BrandLogo } from "@/components/BrandLogo";
 import { CURRENT_BRAND } from "@/lib/brand";
 
 export default function VisaLandingPage() {
@@ -21,17 +20,6 @@ export default function VisaLandingPage() {
   const [selectedCountry, setSelectedCountry] = useState("");
   const [eligibilityResult, setEligibilityResult] = useState<ReturnType<typeof getCountryEligibility> | null>(null);
   const [hasChecked, setHasChecked] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  // Scroll listener for sticky header glassmorphism
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const handleCheckEligibility = (countryName: string) => {
     setSelectedCountry(countryName);
@@ -46,76 +34,50 @@ export default function VisaLandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-sky">
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* ═══════════════════════════════════════════════════════ HEADER */}
-      <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-[#0f3460] border-b border-transparent shadow-none"
-        }`}
-      >
-        <div className="container-section flex h-16 items-center justify-between gap-2">
-          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <BrandLogo variant="light" />
-            <span className="hidden md:inline-block ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-white/10 text-white/90 whitespace-nowrap">
-              {t.visaPage.headerBadge}
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
-            <LanguageSelector variant="dark" />
-            <CurrencySelector variant="dark" />
-            <Link
-              href="/transfer"
-              className="hidden md:flex text-xs font-semibold text-sky-200 hover:text-white transition-colors items-center gap-1.5 px-3 py-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20 shrink-0 whitespace-nowrap"
-            >
-              <Car className="h-3.5 w-3.5 text-sky-300 shrink-0" />
-              <span>{t.nav.transfer}</span>
-            </Link>
+      <SubpageNavbar
+        badge={t.visaPage.headerBadge}
+        rightSlot={
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <Link
               href="/visa/track"
-              className="text-xs font-medium text-white/80 hover:text-white transition-colors flex items-center gap-1 sm:gap-1.5 p-1.5 sm:px-3 sm:py-1.5 rounded-full hover:bg-white/10 shrink-0"
+              className="text-xs font-medium text-ink-primary hover:text-cobalt transition-colors flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-wash-input shrink-0"
               title={t.nav.trackVisa}
               aria-label={t.nav.trackVisa}
             >
-              <FileText className="h-3.5 w-3.5 text-[#f59e0b] shrink-0" />
+              <FileText className="h-3.5 w-3.5 text-cobalt shrink-0" />
               <span className="hidden sm:inline whitespace-nowrap">{t.nav.trackVisa}</span>
             </Link>
             <Link
               href="/visa/apply"
               aria-label="Apply for Azerbaijan ASAN e-Visa"
-              className="rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold transition-all hover:opacity-95 shadow-md shrink-0 whitespace-nowrap"
-              style={{ backgroundColor: "#f59e0b", color: "#061225" }}
+              className="hidden sm:inline-flex rounded-xl px-4 py-1.5 text-xs font-semibold bg-sun hover:bg-sun-hover text-brand-950 transition-colors shrink-0 whitespace-nowrap"
             >
-              <span className="hidden sm:inline">{t.nav.applyVisa}</span>
-              <span className="sm:hidden">{t.visaPage.applyNow || "Apply"}</span>
+              {t.nav.applyVisa}
             </Link>
           </div>
-        </div>
-      </header>
+        }
+      />
 
       {/* ═══════════════════════════════════════════════════════ HERO */}
-      <section className="relative z-10 py-12 sm:py-16 md:py-24 bg-brand-800">
-        <div className="container-section relative z-10 text-center max-w-3xl mx-auto">
-          <span
-            className="inline-block rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-widest mb-4"
-            style={{ borderColor: "#f59e0b", color: "#f59e0b", backgroundColor: "rgba(245,158,11,0.15)" }}
-          >
+      <section className="relative z-10 py-14 sm:py-20 pb-24 bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 text-center">
+          <span className="inline-block rounded-full bg-white/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-cobalt mb-4">
             {t.visaPage.heroBadge}
           </span>
-          <h1 className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight break-words">
-            {t.visaPage.heroTitle} <br />
-            <span style={{ color: "#f59e0b" }}>{t.visaPage.heroSubtitle}</span>
+          <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold text-ink-heading leading-tight break-words">
+            {t.visaPage.heroTitle}{" "}
+            <span className="text-cobalt">{t.visaPage.heroSubtitle}</span>
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-ink-primary/80 max-w-2xl mx-auto leading-relaxed">
             {t.visaPage.heroDesc}
           </p>
 
           {/* Quick Eligibility Checker */}
-          <div className="mt-10 rounded-2xl bg-white p-4 sm:p-6 shadow-2xl text-left max-w-2xl mx-auto border border-white/20">
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-              <Globe className="h-4 w-4 text-[#0f3460]" />
+          <div className="mt-10 rounded-2xl bg-white p-5 sm:p-6 shadow-search-bar text-left max-w-2xl mx-auto border border-sky-100/80">
+            <label className="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <Globe className="h-4 w-4 text-cobalt" />
               {t.visaPage.checkEligibility}
             </label>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -139,12 +101,11 @@ export default function VisaLandingPage() {
                     ? `/visa/apply?country=${encodeURIComponent(selectedCountry)}`
                     : "/visa/apply"
                 }
-                className={`rounded-xl px-6 py-3 text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all shrink-0 ${
+                className={`rounded-xl px-6 py-3 text-sm font-semibold flex items-center justify-center gap-2 transition-colors shrink-0 ${
                   eligibilityResult?.category === "visa_free"
-                    ? "opacity-50 cursor-not-allowed bg-slate-500"
-                    : "hover:opacity-90 cursor-pointer shadow-md"
+                    ? "opacity-50 cursor-not-allowed bg-slate-300 text-slate-600"
+                    : "bg-sun hover:bg-sun-hover text-brand-950 cursor-pointer"
                 }`}
-                style={eligibilityResult?.category !== "visa_free" ? { backgroundColor: "#0f3460" } : {}}
               >
                 {t.visaPage.applyNow} <ArrowRight className="h-4 w-4" />
               </Link>
@@ -197,14 +158,14 @@ export default function VisaLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ PRICING & TIERS */}
-      <section className="py-20">
-        <div className="container-section">
+      <section className="py-20 bg-white">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="section-label mb-2" style={{ color: "#f59e0b" }}>{t.visaPage.pricingTitle}</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+            <p className="text-xs font-semibold uppercase tracking-widest text-cobalt mb-2">{t.visaPage.pricingTitle}</p>
+            <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-ink-heading">
               {t.visaPage.pricingSubtitle}
             </h2>
-            <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+            <p className="mt-3 text-sm text-ink-muted leading-relaxed">
               Every package includes official government fees, human pre-check of passport photo/scan,
               error prevention, and automatic delivery to your inbox.
             </p>
@@ -212,33 +173,33 @@ export default function VisaLandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Standard Tier */}
-            <div className="rounded-2xl bg-white p-7 border border-slate-200 shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between">
+            <div className="rounded-3xl bg-wash-input/70 p-7 sm:p-8 border border-slate-100 shadow-soft-card flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="rounded-full bg-slate-100 text-slate-700 font-semibold px-3 py-1 text-xs uppercase tracking-wider">
+                  <span className="rounded-full bg-white text-ink-heading font-semibold px-3.5 py-1 text-xs uppercase tracking-wider">
                     {t.visaPage.standardTitle}
                   </span>
-                  <div className="flex items-center gap-1 text-xs font-semibold text-slate-500">
-                    <Clock className="h-3.5 w-3.5 text-slate-400" /> {t.visaPage.standardDays}
+                  <div className="flex items-center gap-1 text-xs font-semibold text-ink-muted">
+                    <Clock className="h-3.5 w-3.5 text-cobalt" /> {t.visaPage.standardDays}
                   </div>
                 </div>
-                <h3 className="font-display text-2xl font-bold text-slate-900 mb-2">{t.visaPage.standardTitle}</h3>
-                <p className="text-xs text-slate-500 mb-6">
+                <h3 className="font-sans text-2xl font-semibold text-ink-heading mb-2">{t.visaPage.standardTitle}</h3>
+                <p className="text-xs text-ink-muted mb-6">
                   For travelers applying ahead of their trip. Valid for 90 days with a 30-day stay.
                 </p>
 
-                <div className="mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <div className="mb-6 p-4 rounded-2xl bg-white">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-bold text-slate-900">{formatPrice(59)}</span>
-                    <span className="text-xs text-slate-500 font-medium">{activeCurrency.code} / applicant</span>
+                    <span className="text-4xl font-bold text-ink-heading">{formatPrice(59)}</span>
+                    <span className="text-xs text-ink-muted font-medium">{activeCurrency.code} / applicant</span>
                   </div>
-                  <div className="mt-2 text-[11px] text-slate-500 flex justify-between border-t border-slate-200/60 pt-2">
+                  <div className="mt-2 text-[11px] text-ink-muted flex justify-between border-t border-slate-100 pt-2">
                     <span>Govt Fee: {formatPrice(26)}</span>
                     <span>Concierge: {formatPrice(33)}</span>
                   </div>
                 </div>
 
-                <ul className="space-y-3 text-xs text-slate-600 mb-8">
+                <ul className="space-y-3 text-xs text-ink-primary mb-8">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" /> Official Single-Entry e-Visa
                   </li>
@@ -256,66 +217,62 @@ export default function VisaLandingPage() {
 
               <Link
                 href="/visa/apply?type=standard"
-                className="w-full rounded-2xl py-3.5 text-center text-xs font-semibold text-slate-800 border border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer"
+                className="w-full rounded-xl py-3.5 text-center text-xs font-semibold text-ink-heading bg-white border border-slate-200 hover:border-cobalt hover:text-cobalt transition-colors cursor-pointer"
               >
                 {t.visaPage.applyStandard}
               </Link>
             </div>
 
-            {/* Urgent Tier */}
-            <div
-              className="rounded-2xl p-7 shadow-card-hover relative overflow-hidden flex flex-col justify-between text-white"
-              style={{ backgroundColor: "#0f3460", border: "2px solid #f59e0b" }}
-            >
-              <div className="absolute top-0 right-0 bg-[#f59e0b] text-[#061225] text-[10px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-bl-xl">
+            {/* Urgent Tier — Soft Lavender Highlight Card */}
+            <div className="rounded-3xl p-7 sm:p-8 bg-wash-lavender border-2 border-cobalt/30 shadow-search-bar relative overflow-hidden flex flex-col justify-between text-ink-heading">
+              <div className="absolute top-0 end-0 bg-sun text-brand-950 text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-bl-2xl">
                 Best for short-notice trips
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="rounded-full bg-white/10 text-[#f59e0b] font-semibold px-3 py-1 text-xs uppercase tracking-wider">
+                  <span className="rounded-full bg-white text-cobalt font-semibold px-3.5 py-1 text-xs uppercase tracking-wider">
                     {t.visaPage.expressTitle}
                   </span>
-                  <div className="flex items-center gap-1 text-xs font-semibold text-[#f59e0b]">
+                  <div className="flex items-center gap-1 text-xs font-semibold text-cobalt">
                     <Clock className="h-3.5 w-3.5" /> {t.visaPage.expressHours}
                   </div>
                 </div>
-                <h3 className="font-display text-2xl font-bold text-white mb-2">{t.visaPage.expressTitle}</h3>
-                <p className="text-xs text-white/70 mb-6">
+                <h3 className="font-sans text-2xl font-semibold text-ink-heading mb-2">{t.visaPage.expressTitle}</h3>
+                <p className="text-xs text-ink-muted mb-6">
                   For last-minute departures and tight travel schedules. Processed with highest government priority.
                 </p>
 
-                <div className="mb-6 p-4 rounded-2xl bg-white/10 border border-white/10">
+                <div className="mb-6 p-4 rounded-2xl bg-white">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-bold text-[#f59e0b]">{formatPrice(110)}</span>
-                    <span className="text-xs text-white/70 font-medium">{activeCurrency.code} / applicant</span>
+                    <span className="text-4xl font-bold text-cobalt">{formatPrice(110)}</span>
+                    <span className="text-xs text-ink-muted font-medium">{activeCurrency.code} / applicant</span>
                   </div>
-                  <div className="mt-2 text-[11px] text-white/60 flex justify-between border-t border-white/10 pt-2">
+                  <div className="mt-2 text-[11px] text-ink-muted flex justify-between border-t border-slate-100 pt-2">
                     <span>Govt Fee: {formatPrice(61)}</span>
                     <span>Rush Concierge: {formatPrice(49)}</span>
                   </div>
                 </div>
 
-                <ul className="space-y-3 text-xs text-white/80 mb-8">
+                <ul className="space-y-3 text-xs text-ink-primary mb-8">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#f59e0b] shrink-0" /> Priority 3-Hour Government Dispatch
+                    <CheckCircle2 className="h-4 w-4 text-cobalt shrink-0" /> Priority 3-Hour Government Dispatch
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#f59e0b] shrink-0" /> Dedicated 24/7 Visa Officer
+                    <CheckCircle2 className="h-4 w-4 text-cobalt shrink-0" /> Dedicated 24/7 Visa Officer
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#f59e0b] shrink-0" /> Instant Telegram / WhatsApp Confirmation
+                    <CheckCircle2 className="h-4 w-4 text-cobalt shrink-0" /> Instant Telegram / WhatsApp Confirmation
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#f59e0b] shrink-0" /> Direct Airport Check-In Ready PDF
+                    <CheckCircle2 className="h-4 w-4 text-cobalt shrink-0" /> Direct Airport Check-In Ready PDF
                   </li>
                 </ul>
               </div>
 
               <Link
                 href="/visa/apply?type=urgent"
-                className="w-full rounded-2xl py-3.5 text-center text-xs font-semibold text-[#061225] transition-all hover:opacity-95 shadow-lg cursor-pointer"
-                style={{ backgroundColor: "#f59e0b" }}
+                className="w-full rounded-xl py-3.5 text-center text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer"
               >
                 {t.visaPage.applyExpress} &rarr;
               </Link>
@@ -325,11 +282,11 @@ export default function VisaLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ HOW IT WORKS */}
-      <section className="py-16 bg-white border-y border-slate-200">
-        <div className="container-section">
+      <section className="py-20 bg-wash-sky">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-12">
-            <h2 className="font-display text-3xl font-bold text-slate-900">4 Simple Steps to Your Visa</h2>
-            <p className="mt-2 text-xs text-slate-500">No embassy visits, no postal mail, 100% online.</p>
+            <h2 className="font-sans text-3xl font-semibold text-ink-heading">4 Simple Steps to Your Visa</h2>
+            <p className="mt-2 text-sm text-ink-muted">No embassy visits, no postal mail, 100% online.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
@@ -339,10 +296,10 @@ export default function VisaLandingPage() {
               { num: "03", title: "Quality Pre-Screen", desc: "We check every detail against evisa.gov.az rules to guarantee zero rejection." },
               { num: "04", title: "Receive e-Visa PDF", desc: "Download your official electronic visa sent directly to your email." },
             ].map((step) => (
-              <div key={step.num} className="p-6 rounded-2xl bg-slate-50 border border-slate-100 relative">
-                <span className="font-display text-3xl font-bold text-[#f59e0b]/40 block mb-2">{step.num}</span>
-                <h4 className="font-bold text-slate-900 text-sm mb-1">{step.title}</h4>
-                <p className="text-xs text-slate-500 leading-relaxed">{step.desc}</p>
+              <div key={step.num} className="p-6 rounded-2xl bg-white shadow-soft-card relative">
+                <span className="font-sans text-3xl font-bold text-cobalt/30 block mb-2">{step.num}</span>
+                <h4 className="font-semibold text-ink-heading text-sm mb-1.5">{step.title}</h4>
+                <p className="text-xs text-ink-muted leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -350,16 +307,16 @@ export default function VisaLandingPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════ ESSENTIAL VISA & BORDER FAQS */}
-      <section className="py-16 bg-slate-50 border-b border-slate-200">
-        <div className="container-section max-w-4xl">
-          <div className="text-center mb-10">
-            <span className="inline-block rounded-full bg-amber-100 text-amber-900 font-bold px-3.5 py-1 text-xs uppercase tracking-wider mb-2">
+      <section className="py-20 bg-white">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
+          <div className="text-center mb-12">
+            <span className="inline-block rounded-full bg-wash-sky text-cobalt font-semibold px-4 py-1 text-xs uppercase tracking-wider mb-3">
               Essential Immigration Guidance
             </span>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-slate-900">
+            <h2 className="font-sans text-2xl md:text-3xl font-semibold text-ink-heading">
               Crucial Azerbaijan Border & Visa Regulations
             </h2>
-            <p className="mt-1 text-xs md:text-sm text-slate-500">
+            <p className="mt-2 text-xs md:text-sm text-ink-muted">
               Key immigration rules every international traveler must know before flying to Baku.
             </p>
           </div>
@@ -389,12 +346,12 @@ export default function VisaLandingPage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-amber-400"
+                className="rounded-2xl bg-wash-input/60 p-6 transition-colors hover:bg-wash-sky/60"
               >
-                <h3 className="font-bold text-sm md:text-base text-slate-900 mb-2 flex items-start gap-2">
+                <h3 className="font-semibold text-sm md:text-base text-ink-heading mb-2 flex items-start gap-2">
                   {item.q}
                 </h3>
-                <p className="text-xs md:text-sm text-slate-600 leading-relaxed pl-1">
+                <p className="text-xs md:text-sm text-ink-muted leading-relaxed">
                   {item.a}
                 </p>
               </div>
@@ -403,11 +360,7 @@ export default function VisaLandingPage() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════ FOOTER */}
-      <footer className="py-10 text-center text-xs text-slate-500 bg-surface-sky">
-        <p>&copy; {new Date().getFullYear()} {CURRENT_BRAND.name} &middot; Official Partner for Azerbaijan Travel & e-Visa Assistance.</p>
-        <p className="mt-1">Compatible with the State Agency for Public Service and Social Innovations under the President of the Republic of Azerbaijan (ASAN Visa).</p>
-      </footer>
+      <HomeFooter />
     </div>
   );
 }

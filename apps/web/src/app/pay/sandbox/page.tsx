@@ -108,23 +108,23 @@ function PayriffSandboxContent() {
   return (
     <div
       dir={isRtl ? "rtl" : "ltr"}
-      className="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-between py-8 px-4 sm:px-6"
+      className="min-h-screen bg-gradient-to-b from-wash-heroBot via-white to-wash-input text-ink-primary flex flex-col justify-between py-8 px-4 sm:px-6"
     >
       {/* ── Top Bar ── */}
-      <div className="max-w-xl mx-auto w-full flex items-center justify-between border-b border-slate-800 pb-4 mb-8">
-        <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white text-sm shadow-md">
+      <div className="max-w-xl mx-auto w-full flex items-center justify-between border-b border-slate-200/70 pb-4 mb-8">
+        <div className="flex items-center gap-2.5">
+          <div className="h-8 w-8 rounded-xl bg-cobalt text-white flex items-center justify-center font-bold text-sm shadow-2xs">
             P
           </div>
           <div>
-            <span className="font-bold text-base tracking-tight text-white">payriff</span>
-            <span className="mx-2 rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+            <span className="font-bold text-base tracking-tight text-ink-heading">payriff</span>
+            <span className="mx-2 rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-wash-sky text-cobalt">
               {tPay.gatewayTitle}
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-slate-400">
-          <Lock className="h-3.5 w-3.5 text-emerald-400" />
+        <div className="flex items-center gap-1.5 text-xs text-ink-muted">
+          <Lock className="h-3.5 w-3.5 text-emerald-600" />
           <span>{tPay.tlsEncrypted}</span>
         </div>
       </div>
@@ -132,41 +132,41 @@ function PayriffSandboxContent() {
       {/* ── Main Card ── */}
       <div className="max-w-xl mx-auto w-full">
         {/* Environment Alert */}
-        <div className="mb-6 rounded-2xl bg-cyan-950/40 border border-cyan-800/60 p-4 text-xs text-cyan-200 flex items-start gap-3">
-          <Sparkles className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+        <div className="mb-6 rounded-2xl bg-wash-sky p-4 text-xs text-ink-heading flex items-start gap-3">
+          <Sparkles className="h-4 w-4 text-cobalt shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold">{tPay.sandboxNoticeTitle}</p>
-            <p className="text-cyan-300/80 mt-0.5 leading-relaxed">
+            <p className="text-ink-muted mt-0.5 leading-relaxed">
               {tPay.sandboxNoticeDesc}
             </p>
           </div>
         </div>
 
         {errorMsg && (
-          <div className="mb-6 rounded-2xl bg-rose-950/60 border border-rose-800 p-4 text-xs text-rose-200 flex items-start gap-3 animate-shake">
-            <AlertCircle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+          <div className="mb-6 rounded-2xl bg-coral-soft border border-coral/30 p-4 text-xs text-rose-800 flex items-start gap-3 animate-shake">
+            <AlertCircle className="h-4 w-4 text-coral shrink-0 mt-0.5" />
             <div>{errorMsg}</div>
           </div>
         )}
 
-        <div className="rounded-3xl bg-slate-800/80 border border-slate-700/80 p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
+        <div className="rounded-3xl bg-white border border-slate-100 p-6 sm:p-8 shadow-search-bar">
           {/* Order Header */}
-          <div className="flex items-start justify-between border-b border-slate-700 pb-5 mb-6">
+          <div className="flex items-start justify-between border-b border-slate-100 pb-5 mb-6">
             <div>
-              <p className="text-xs text-slate-400 uppercase font-semibold tracking-wider">{tPay.merchantLabel} • {serviceTitle}</p>
-              <p className="font-bold text-white text-base">{CURRENT_BRAND.name} Azerbaijan</p>
-              <p className="text-xs text-slate-400 mt-0.5">{tPay.orderRefLabel}: <span className="font-mono text-cyan-400">{ref || "TEST-DIRECT"}</span></p>
+              <p className="text-xs text-ink-muted uppercase font-semibold tracking-wider">{tPay.merchantLabel} • {serviceTitle}</p>
+              <p className="font-semibold text-ink-heading text-base mt-0.5">{CURRENT_BRAND.name} Azerbaijan</p>
+              <p className="text-xs text-ink-muted mt-0.5">{tPay.orderRefLabel}: <span className="font-mono text-cobalt font-semibold">{ref || "TEST-DIRECT"}</span></p>
             </div>
-            <div className="text-right">
-              <p className="text-xs text-slate-400 uppercase font-semibold tracking-wider">{tPay.totalAmountLabel}</p>
-              <p className="text-2xl font-extrabold text-white">${amount} <span className="text-xs text-cyan-400 font-normal">{currency}</span></p>
+            <div className="text-end">
+              <p className="text-xs text-ink-muted uppercase font-semibold tracking-wider">{tPay.totalAmountLabel}</p>
+              <p className="text-2xl font-bold text-ink-heading">${amount} <span className="text-xs text-cobalt font-medium">{currency}</span></p>
             </div>
           </div>
 
           {/* Payment Form */}
           <form onSubmit={handleStartPayment} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2">
                 {tPay.cardNumberLabel}
               </label>
               <div className="relative">
@@ -174,10 +174,10 @@ function PayriffSandboxContent() {
                   type="text"
                   value={cardNumber}
                   onChange={(e) => setCardNumber(e.target.value)}
-                  className="w-full rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-3 text-sm font-mono text-white outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all pl-11"
+                  className="w-full rounded-xl border border-slate-200 bg-wash-input px-4 py-3 text-sm font-mono text-ink-heading outline-none focus:border-cobalt focus:bg-white transition-colors pl-11"
                 />
-                <CreditCard className="h-5 w-5 text-slate-400 absolute left-3.5 top-3.5" />
-                <span className="absolute right-3.5 top-3 text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                <CreditCard className="h-5 w-5 text-ink-muted absolute left-3.5 top-3.5" />
+                <span className="absolute right-3.5 top-3 text-[10px] font-bold px-2 py-0.5 rounded bg-wash-sky text-cobalt">
                   VISA TEST
                 </span>
               </div>
@@ -185,18 +185,18 @@ function PayriffSandboxContent() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2">
                   {tPay.expiresLabel}
                 </label>
                 <input
                   type="text"
                   value={cardExpiry}
                   onChange={(e) => setCardExpiry(e.target.value)}
-                  className="w-full rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-3 text-sm font-mono text-white outline-none focus:border-cyan-500"
+                  className="w-full rounded-xl border border-slate-200 bg-wash-input px-4 py-3 text-sm font-mono text-ink-heading outline-none focus:border-cobalt focus:bg-white transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2">
                   {tPay.cvvLabel}
                 </label>
                 <input
@@ -204,27 +204,27 @@ function PayriffSandboxContent() {
                   maxLength={4}
                   value={cardCvv}
                   onChange={(e) => setCardCvv(e.target.value)}
-                  className="w-full rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-3 text-sm font-mono text-white outline-none focus:border-cyan-500"
+                  className="w-full rounded-xl border border-slate-200 bg-wash-input px-4 py-3 text-sm font-mono text-ink-heading outline-none focus:border-cobalt focus:bg-white transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-2">
                 {tPay.cardholderNameLabel}
               </label>
               <input
                 type="text"
                 value={cardHolder}
                 onChange={(e) => setCardHolder(e.target.value)}
-                className="w-full rounded-xl border border-slate-600 bg-slate-900/90 px-4 py-3 text-sm text-white outline-none focus:border-cyan-500"
+                className="w-full rounded-xl border border-slate-200 bg-wash-input px-4 py-3 text-sm text-ink-heading outline-none focus:border-cobalt focus:bg-white transition-colors"
               />
             </div>
 
             <button
               type="submit"
               disabled={processing}
-              className="w-full rounded-xl py-3.5 mt-4 text-sm font-bold text-white bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 transition-all shadow-lg shadow-cyan-900/30 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full rounded-xl py-3.5 mt-4 text-sm font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {processing ? (
                 <>
@@ -240,15 +240,15 @@ function PayriffSandboxContent() {
           </form>
 
           {/* Supported Schemes */}
-          <div className="mt-6 pt-5 border-t border-slate-700/60 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] text-ink-muted">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
+              <ShieldCheck className="h-4 w-4 text-emerald-600" />
               {tPay.verifiedBy}
             </span>
             <div className="flex gap-2">
-              <span className="px-2 py-0.5 rounded bg-slate-700/50 text-slate-300 font-mono text-[10px]">VISA</span>
-              <span className="px-2 py-0.5 rounded bg-slate-700/50 text-slate-300 font-mono text-[10px]">Mastercard</span>
-              <span className="px-2 py-0.5 rounded bg-slate-700/50 text-slate-300 font-mono text-[10px]">Apple Pay</span>
+              <span className="px-2 py-0.5 rounded bg-wash-input text-ink-heading font-mono text-[10px]">VISA</span>
+              <span className="px-2 py-0.5 rounded bg-wash-input text-ink-heading font-mono text-[10px]">Mastercard</span>
+              <span className="px-2 py-0.5 rounded bg-wash-input text-ink-heading font-mono text-[10px]">Apple Pay</span>
             </div>
           </div>
         </div>
@@ -256,35 +256,35 @@ function PayriffSandboxContent() {
 
       {/* ── 3D-Secure OTP Simulation Modal ── */}
       {showOtpModal && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="max-w-md w-full rounded-3xl bg-slate-900 border border-slate-700 p-6 sm:p-8 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+          <div className="max-w-md w-full rounded-3xl bg-white border border-slate-100 p-6 sm:p-8 shadow-search-bar">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
               <div className="flex items-center gap-2">
-                <Smartphone className="h-5 w-5 text-cyan-400" />
-                <span className="font-bold text-white text-sm">{tPay.otpTitle}</span>
+                <Smartphone className="h-5 w-5 text-cobalt" />
+                <span className="font-semibold text-ink-heading text-sm">{tPay.otpTitle}</span>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-900/50 text-cyan-300">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-wash-sky text-cobalt font-semibold">
                 {tPay.otpSimulatorBadge}
               </span>
             </div>
 
-            <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+            <p className="text-xs text-ink-muted mb-4 leading-relaxed">
               {tPay.otpPrompt}
             </p>
 
-            <div className="rounded-2xl p-4 bg-slate-800/80 border border-slate-700 mb-5">
-              <div className="flex justify-between text-xs text-slate-400 mb-1">
+            <div className="rounded-2xl p-4 bg-wash-input mb-5">
+              <div className="flex justify-between text-xs text-ink-muted mb-1">
                 <span>{tPay.otpTransactionLabel}</span>
-                <span className="font-bold text-white">{serviceTitle} ({ref})</span>
+                <span className="font-semibold text-ink-heading">{serviceTitle} ({ref})</span>
               </div>
-              <div className="flex justify-between text-xs text-slate-400">
+              <div className="flex justify-between text-xs text-ink-muted">
                 <span>{tPay.otpAmountLabel}</span>
-                <span className="font-bold text-cyan-400">${amount} {currency}</span>
+                <span className="font-bold text-cobalt">${amount} {currency}</span>
               </div>
             </div>
 
             <div className="space-y-3">
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider">
                 {tPay.otpSmsLabel}
               </label>
               <input
@@ -292,10 +292,10 @@ function PayriffSandboxContent() {
                 maxLength={6}
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value)}
-                className="w-full text-center text-2xl font-mono tracking-widest rounded-xl border border-cyan-500 bg-slate-950 px-4 py-3 text-white outline-none focus:ring-2 focus:ring-cyan-500"
+                className="w-full text-center text-2xl font-mono tracking-widest rounded-xl border border-cobalt bg-wash-input px-4 py-3 text-ink-heading outline-none focus:ring-2 focus:ring-cobalt/30 focus:bg-white"
               />
-              <p className="text-[11px] text-slate-500 text-center">
-                {tPay.otpTestHint} <span className="font-mono text-cyan-400 font-bold">123456</span>
+              <p className="text-[11px] text-ink-muted text-center">
+                {tPay.otpTestHint} <span className="font-mono text-cobalt font-bold">123456</span>
               </p>
             </div>
 
@@ -304,7 +304,7 @@ function PayriffSandboxContent() {
                 type="button"
                 onClick={() => setShowOtpModal(false)}
                 disabled={processing}
-                className="rounded-xl px-4 py-3 text-xs font-semibold text-slate-400 hover:bg-slate-800 transition-colors cursor-pointer"
+                className="rounded-xl px-4 py-3 text-xs font-semibold text-ink-muted hover:bg-wash-input transition-colors cursor-pointer"
               >
                 {tPay.btnCancel}
               </button>
@@ -312,7 +312,7 @@ function PayriffSandboxContent() {
                 type="button"
                 onClick={handleConfirmOtp}
                 disabled={processing || success}
-                className="flex-1 rounded-xl py-3 text-xs font-bold text-white bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 shadow-lg cursor-pointer flex items-center justify-center gap-2"
+                className="flex-1 rounded-xl py-3 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer flex items-center justify-center gap-2"
               >
                 {processing ? (
                   <>
@@ -321,7 +321,7 @@ function PayriffSandboxContent() {
                   </>
                 ) : success ? (
                   <>
-                    <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-200" />
                     {tPay.btnPaidRedirecting}
                   </>
                 ) : (
@@ -334,7 +334,7 @@ function PayriffSandboxContent() {
       )}
 
       {/* ── Footer ── */}
-      <div className="max-w-xl mx-auto w-full text-center text-[11px] text-slate-500 pt-6">
+      <div className="max-w-xl mx-auto w-full text-center text-[11px] text-ink-muted pt-6">
         <p>{tPay.footerLicense}</p>
       </div>
     </div>
@@ -343,7 +343,7 @@ function PayriffSandboxContent() {
 
 export default function PayriffSandboxPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-900 flex items-center justify-center text-white text-sm">Loading checkout...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-white flex items-center justify-center text-ink-heading text-sm">Loading checkout...</div>}>
       <PayriffSandboxContent />
     </Suspense>
   );

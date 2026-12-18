@@ -113,45 +113,47 @@ export function CookieConsent() {
       dir={isRtl ? "rtl" : "ltr"}
       className="fixed bottom-4 start-4 end-4 sm:start-auto sm:end-6 sm:max-w-md z-50 animate-fade-in"
     >
-      <div className="relative overflow-hidden rounded-2xl bg-brand-900 border border-white/15 p-5 shadow-card-hover text-white">
-
+      <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-100 p-5 shadow-search-bar text-ink-primary">
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center shrink-0 text-amber-400">
+          <div className="w-9 h-9 rounded-xl bg-wash-sky flex items-center justify-center shrink-0 text-cobalt">
             <Cookie className="w-5 h-5" />
           </div>
 
           <div className="flex-1 pe-4">
             <div className="flex items-center gap-2 mb-1">
-              <h4 className="text-sm font-semibold tracking-wide text-white">{t.title}</h4>
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <h4 className="text-sm font-semibold text-ink-heading">{t.title}</h4>
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">{t.description}</p>
+            <p className="text-xs text-ink-muted leading-relaxed">{t.description}</p>
           </div>
 
           <button
+            type="button"
             onClick={() => handleConsent("essential")}
-            className="text-slate-400 hover:text-white transition-colors p-1"
+            className="text-ink-muted hover:text-ink-heading transition-colors p-1 cursor-pointer"
             aria-label="Dismiss cookie notice"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] text-slate-400 hover:text-slate-200 underline cursor-pointer">
+        <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] text-ink-muted hover:text-cobalt underline cursor-pointer">
             {t.learnMore}
           </span>
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => handleConsent("essential")}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium text-ink-primary bg-wash-input hover:bg-wash-sky transition-colors cursor-pointer"
             >
               {t.essentialOnly}
             </button>
             <button
+              type="button"
               onClick={() => handleConsent("all")}
-              className="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-950 bg-accent-400 hover:bg-accent-300 transition-colors"
+              className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer"
             >
               {t.acceptAll}
             </button>

@@ -110,7 +110,7 @@ export function TourDeparturesPicker({
       {/* Header bar with Guarantee explainer badge */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <Calendar className="h-4 w-4 text-[#0f3460]" />
+          <Calendar className="h-4 w-4 text-cobalt" />
           <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
             {text.selectDeparture}
           </span>
@@ -159,10 +159,10 @@ export function TourDeparturesPicker({
                   onClick={() => handleSelectSlot(slot)}
                   className={`relative p-2.5 sm:p-3 rounded-xl border text-start transition-all duration-150 cursor-pointer select-none ${
                     isSelected
-                      ? "border-[#0f3460] bg-blue-50/60 shadow-sm ring-1 ring-[#0f3460]"
+                      ? "border-cobalt bg-wash-sky/70 shadow-sm ring-1 ring-cobalt"
                       : isSoldOut
                       ? "border-slate-200 bg-slate-50/80 opacity-75 hover:border-slate-300"
-                      : "border-slate-200 bg-white hover:border-[#0f3460]/40 hover:bg-slate-50/50"
+                      : "border-slate-200 bg-white hover:border-cobalt/40 hover:bg-slate-50/50"
                   }`}
                 >
                   {/* Top row: Date & Guaranteed badge */}
@@ -213,7 +213,7 @@ export function TourDeparturesPicker({
               <button
                 type="button"
                 onClick={() => setShowAllSlots(!showAllSlots)}
-                className="text-[11px] font-semibold text-[#0f3460] hover:underline cursor-pointer"
+                className="text-[11px] font-semibold text-cobalt hover:underline cursor-pointer"
               >
                 {showAllSlots ? "Show fewer dates" : `+ View ${departures.length - 4} more upcoming dates`}
               </button>
@@ -232,7 +232,7 @@ export function TourDeparturesPicker({
               setSelectedSlotId(null);
             }
           }}
-          className="text-xs text-[#0f3460] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
+          className="text-xs text-cobalt font-semibold hover:underline flex items-center gap-1 cursor-pointer"
         >
           <span>{text.customDateRequest}</span>
           <ChevronRight className={`h-3 w-3 transition-transform ${showCustomDate ? "rotate-90" : "rtl:rotate-180"}`} />

@@ -6,13 +6,13 @@ import {
   Search, FileText, CheckCircle2, Clock, AlertCircle,
   Download, ArrowLeft, Shield, ExternalLink, HelpCircle
 } from "lucide-react";
-import { LanguageSelector } from "@/components/LanguageSelector";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { useLanguage } from "@/lib/i18n";
 import { VISA_TRACK_TRANSLATIONS } from "@/lib/pages-i18n";
 import { VisaTrackingSkeleton } from "@/components/Skeletons";
 import VoucherShareActions from "@/components/VoucherShareActions";
 import { CURRENT_BRAND } from "@/lib/brand";
-import { BrandLogo } from "@/components/BrandLogo";
 
 interface TrackedApplication {
   id: string;
@@ -41,17 +41,6 @@ export default function VisaTrackPage() {
   const [error, setError] = useState<string | null>(null);
   const [application, setApplication] = useState<TrackedApplication | null>(null);
   const [justPaid, setJustPaid] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  // Scroll listener for sticky header glassmorphism
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -107,41 +96,27 @@ export default function VisaTrackPage() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen bg-white text-ink-primary flex flex-col">
       {/* ═══════════════════════════════════════════════════════ HEADER */}
-      <header
-        className={`sticky top-0 z-50 py-4 transition-all duration-300 print:hidden ${
-          isScrolled
-            ? "bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-[#0f3460] border-b border-transparent shadow-none"
-        }`}
-      >
-        <div className="container-section flex items-center justify-between">
-          <Link href="/visa" className="flex items-center gap-1.5 text-white text-xs font-semibold hover:opacity-90 shrink-0">
-            <ArrowLeft className="h-4 w-4 text-[#f59e0b]" />
-            <span className="hidden sm:inline">{t.visaPage.headerBadge}</span>
-            <span className="sm:hidden">{t.transferPage.back}</span>
+      <SubpageNavbar
+        backHref="/visa"
+        backLabel={t.visaPage.headerBadge}
+        badge={t.visaPage.headerBadge}
+        showCurrency={false}
+        rightSlot={
+          <Link href="/visa/apply" className="rounded-xl bg-sun hover:bg-sun-hover text-brand-950 px-3 py-1.5 text-xs font-semibold shrink-0 whitespace-nowrap transition-colors">
+            {t.nav.applyVisa}
           </Link>
-          <Link href="/" className="flex items-center gap-1.5 shrink-0">
-            <BrandLogo variant="header" showTagline={false} />
-          </Link>
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            <LanguageSelector variant="dark" />
-            <Link href="/visa/apply" className="text-xs text-[#f59e0b] hover:underline font-semibold shrink-0 whitespace-nowrap">
-              <span className="hidden sm:inline">{t.nav.applyVisa}</span>
-              <span className="sm:hidden">{t.nav.applyVisa}</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+        }
+      />
 
-      <main className="container-section py-12 max-w-2xl mx-auto print:py-0 print:max-w-full print:p-0">
+      <main className="mx-auto w-full max-w-2xl px-4 py-12 flex-1 print:py-0 print:max-w-full print:p-0">
         {/* Lookup Box */}
-        <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-card border border-slate-200 mb-8 print:hidden">
-          <h1 className="font-display text-2xl font-bold text-slate-900 mb-1">
+        <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-search-bar border border-slate-100 mb-8 print:hidden">
+          <h1 className="font-sans text-2xl font-semibold text-ink-heading mb-1">
             {vt.lookupTitle}
           </h1>
-          <p className="text-xs text-slate-500 mb-6">
+          <p className="text-xs text-ink-muted mb-6">
             {vt.lookupDesc}
           </p>
 
@@ -182,8 +157,7 @@ export default function VisaTrackPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl py-3.5 text-xs font-semibold text-white transition-opacity hover:opacity-95 shadow-md cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
-              style={{ backgroundColor: "#0f3460" }}
+              className="w-full rounded-xl py-3.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <Search className="h-4 w-4" />
               {loading ? vt.btnSearching : vt.btnSearch}
@@ -211,7 +185,7 @@ export default function VisaTrackPage() {
 
         {/* Application Status Card */}
         {!loading && application && (
-          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-card border border-slate-200 animate-fade-in space-y-6 print:p-0 print:border-none print:shadow-none print:space-y-4 print-avoid-break">
+          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft-card border border-sky-100/80 animate-fade-in space-y-6 print:p-0 print:border-none print:shadow-none print:space-y-4 print-avoid-break">
             {/* Official Print Header for e-Visa */}
             <div className="hidden print:flex items-center justify-between border-b-2 border-slate-900 pb-3 mb-3">
               <div>
@@ -228,7 +202,7 @@ export default function VisaTrackPage() {
               <div>
                 <p className="text-[11px] text-slate-400 font-semibold uppercase">{vt.refHeader}</p>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <p className="font-mono text-xl font-bold text-[#0f3460]">{application.applicationNumber}</p>
+                  <p className="font-mono text-xl font-bold text-cobalt">{application.applicationNumber}</p>
                   {application.paymentStatus === "paid" ? (
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
                       {vt.statusPaid} (${application.totalAmount} USD)
@@ -282,8 +256,7 @@ export default function VisaTrackPage() {
                     href={application.evisaPdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-xl px-5 py-2.5 text-xs font-bold text-white transition-all shadow-md shrink-0 flex items-center gap-2 hover:opacity-95"
-                    style={{ backgroundColor: "#0f3460" }}
+                    className="rounded-xl px-5 py-2.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors shrink-0 flex items-center gap-2"
                   >
                     <Download className="h-4 w-4" />
                     {vt.btnDownloadPdf}
@@ -387,6 +360,10 @@ export default function VisaTrackPage() {
           </div>
         )}
       </main>
+
+      <div className="print:hidden">
+        <HomeFooter />
+      </div>
     </div>
   );
 }

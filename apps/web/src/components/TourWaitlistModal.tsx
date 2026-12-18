@@ -87,36 +87,36 @@ export function TourWaitlistModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl overflow-hidden border border-slate-100">
+      <div className="relative w-full max-w-lg rounded-2xl bg-white shadow-search-bar overflow-hidden border border-slate-100">
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#061225] to-[#0f3460] p-6 text-white relative">
+        <div className="bg-wash-sky p-6 text-ink-heading relative border-b border-sky-100">
           <button
             onClick={handleClose}
-            className="absolute top-4 end-4 p-1.5 rounded-full bg-white/10 text-white/80 hover:bg-white/20 transition-colors"
+            className="absolute top-4 end-4 p-1.5 rounded-full bg-white text-ink-muted hover:text-ink-heading transition-colors shadow-2xs"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
           </button>
 
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            <div className="p-2.5 rounded-xl bg-cobalt text-white">
               <BellRing className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-lg text-white">
+              <h3 className="font-sans font-semibold text-lg text-ink-heading">
                 {text.waitlistModalTitle}
               </h3>
-              <p className="text-xs text-blue-100/80 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 {text.waitlistModalSubtitle}
               </p>
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-blue-200">
-            <span className="font-semibold text-white truncate max-w-[260px]">
+          <div className="mt-4 pt-3 border-t border-sky-200/70 flex items-center justify-between text-xs text-ink-primary">
+            <span className="font-semibold text-ink-heading truncate max-w-[260px]">
               {tour.title}
             </span>
-            <span className="px-2 py-0.5 rounded-md bg-white/15 text-white font-mono">
+            <span className="px-2.5 py-0.5 rounded-md bg-white text-cobalt font-mono font-semibold">
               {departureDate}
             </span>
           </div>
@@ -126,19 +126,19 @@ export function TourWaitlistModal({
         <div className="p-6">
           {isSuccess ? (
             <div className="py-8 text-center space-y-4">
-              <div className="mx-auto w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <div className="mx-auto w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <CheckCircle2 className="h-9 w-9" />
               </div>
-              <h4 className="font-display font-bold text-lg text-slate-900">
-                You're on the Priority List!
+              <h4 className="font-sans font-semibold text-lg text-ink-heading">
+                You&apos;re on the Priority List!
               </h4>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-                We've registered your request for <strong>{guests} {guests === 1 ? "seat" : "seats"}</strong> on{" "}
+              <p className="text-xs text-ink-muted max-w-sm mx-auto leading-relaxed">
+                We&apos;ve registered your request for <strong>{guests} {guests === 1 ? "seat" : "seats"}</strong> on{" "}
                 <strong>{departureDate}</strong>. If a spot opens up, our reservation team will notify you via WhatsApp and email.
               </p>
               <button
                 onClick={handleClose}
-                className="mt-4 px-6 py-2.5 rounded-xl bg-[#0f3460] text-white text-xs font-semibold hover:bg-[#1a4a80] transition-colors"
+                className="mt-4 px-6 py-2.5 rounded-xl bg-cobalt-bright hover:bg-cobalt text-white text-xs font-semibold transition-colors"
               >
                 Close Window
               </button>
@@ -156,7 +156,7 @@ export function TourWaitlistModal({
                     value={travelerName}
                     onChange={(e) => setTravelerName(e.target.value)}
                     placeholder="e.g. Sarah Mitchell"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#0f3460]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-cobalt-bright"
                   />
                 </div>
 
@@ -186,7 +186,7 @@ export function TourWaitlistModal({
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     placeholder="+994 50 123 45 67"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#0f3460]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-cobalt-bright"
                   />
                 </div>
 
@@ -200,7 +200,7 @@ export function TourWaitlistModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#0f3460]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-cobalt-bright"
                   />
                 </div>
               </div>
@@ -214,7 +214,7 @@ export function TourWaitlistModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g. Also available the next day if seats open"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#0f3460]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-cobalt-bright"
                 />
               </div>
 
@@ -222,7 +222,7 @@ export function TourWaitlistModal({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 rounded-xl bg-[#0f3460] hover:bg-[#1a4a80] text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
+                  className="w-full py-3 rounded-xl bg-cobalt-bright hover:bg-cobalt text-white text-xs font-semibold uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-2xs disabled:opacity-50"
                 >
                   <BellRing className="h-4 w-4" />
                   {submitting ? "Joining Waitlist..." : text.joinWaitlist}

@@ -419,17 +419,17 @@ function TransferBookForm() {
   };
 
   return (
-    <div className="min-h-screen pb-20" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen pb-20 bg-white">
       {/* Header */}
       <TransferBookHeader isScrolled={isScrolled} />
 
       {/* Main Form Container */}
-      <div className="container-section max-w-4xl mx-auto pt-8">
+      <div className="mx-auto w-full max-w-4xl px-4 pt-8">
         {/* Progress Stepper */}
         <TransferBookProgress step={step} tb={tb} />
 
         {/* Form Body */}
-        <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-md border border-sky-100">
+        <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-search-bar border border-slate-100">
           {step === 1 && (
             <RouteAndVehicleStep
               direction={direction}
@@ -581,9 +581,9 @@ export default function TransferBookPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#f0f9ff]">
-          <div className="flex items-center gap-3 text-sky-700 font-semibold text-sm">
-            <Loader2 className="h-6 w-6 animate-spin text-sky-600" />
+        <div className="min-h-screen flex items-center justify-center bg-white">
+          <div className="flex items-center gap-3 text-cobalt font-semibold text-sm">
+            <Loader2 className="h-6 w-6 animate-spin text-cobalt" />
             <span>Loading transfer booking system...</span>
           </div>
         </div>

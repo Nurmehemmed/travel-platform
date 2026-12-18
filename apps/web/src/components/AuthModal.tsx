@@ -110,12 +110,12 @@ export function AuthModal({
       aria-modal="true"
     >
       <div
-        className="relative w-full max-w-[440px] rounded-2xl p-7 shadow-card-hover bg-surface-sky border border-sky-100"
+        className="relative w-full max-w-[440px] rounded-2xl p-7 shadow-search-bar bg-white border border-slate-100"
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 end-6 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-black/5 transition-colors cursor-pointer"
+          className="absolute top-6 end-6 flex h-8 w-8 items-center justify-center rounded-full text-ink-muted hover:text-ink-heading hover:bg-wash-input transition-colors cursor-pointer"
           aria-label="Close"
         >
           <X className="h-4 w-4" />
@@ -123,11 +123,11 @@ export function AuthModal({
 
         {/* Logo */}
         <div className="flex items-center gap-2 mb-6">
-          <BrandLogo variant="dark" />
+          <BrandLogo variant="dark" showTagline={false} />
         </div>
 
         {/* Tab Pill Switcher */}
-        <div className="flex rounded-full border border-[#e5dcd0] p-1 bg-white mb-6">
+        <div className="flex rounded-xl p-1 bg-wash-input mb-6">
           <button
             type="button"
             onClick={() => {
@@ -135,12 +135,11 @@ export function AuthModal({
               setAuthError(null);
               setSocialNotice(null);
             }}
-            className={`flex-1 rounded-full py-2 text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all cursor-pointer ${
               authMode === "login"
-                ? "text-white shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-cobalt text-white shadow-2xs"
+                : "text-ink-muted hover:text-ink-heading"
             }`}
-            style={authMode === "login" ? { backgroundColor: "#0f3460" } : {}}
           >
             {t.auth.loginTab}
           </button>
@@ -151,12 +150,11 @@ export function AuthModal({
               setAuthError(null);
               setSocialNotice(null);
             }}
-            className={`flex-1 rounded-full py-2 text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-all cursor-pointer ${
               authMode === "signup"
-                ? "text-white shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-cobalt text-white shadow-2xs"
+                : "text-ink-muted hover:text-ink-heading"
             }`}
-            style={authMode === "signup" ? { backgroundColor: "#0f3460" } : {}}
           >
             {t.auth.signupTab}
           </button>
@@ -164,10 +162,10 @@ export function AuthModal({
 
         {/* Title & Subtitle */}
         <div className="mb-6">
-          <h3 className="font-display text-2xl font-bold text-slate-900 mb-1">
+          <h3 className="font-sans text-2xl font-semibold text-ink-heading mb-1">
             {authMode === "login" ? t.auth.welcomeBack : t.auth.createAccount}
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-muted">
             {authMode === "login" ? t.auth.loginSubtitle : t.auth.signupSubtitle}
           </p>
         </div>
@@ -235,9 +233,9 @@ export function AuthModal({
         {/* Divider */}
         <div className="relative my-5 flex items-center justify-center">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-[#e2d8cc]" />
+            <div className="w-full border-t border-slate-100" />
           </div>
-          <span className="relative bg-[#f0f9ff] px-3 text-[11px] text-slate-400">
+          <span className="relative bg-white px-3 text-[11px] text-ink-muted">
             {t.auth.orEmail}
           </span>
         </div>
@@ -252,7 +250,7 @@ export function AuthModal({
                 placeholder={t.auth.fullNamePlaceholder}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-xl border border-[#e2d8cc] bg-white px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-[#0f3460] transition-colors"
+                className="w-full rounded-xl border border-slate-200 bg-wash-input px-4 py-2.5 text-xs text-ink-heading placeholder:text-ink-muted outline-none focus:border-cobalt focus:bg-white transition-colors"
               />
             </div>
           )}
@@ -264,7 +262,7 @@ export function AuthModal({
               placeholder={t.auth.emailPlaceholder}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-[#e2d8cc] bg-white px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-[#0f3460] transition-colors"
+              className="w-full rounded-xl border border-slate-200 bg-wash-input px-4 py-2.5 text-xs text-ink-heading placeholder:text-ink-muted outline-none focus:border-cobalt focus:bg-white transition-colors"
             />
           </div>
 
@@ -276,12 +274,12 @@ export function AuthModal({
                 placeholder={t.auth.passwordPlaceholder}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-[#e2d8cc] bg-white ps-4 pe-10 py-2.5 text-xs text-slate-800 placeholder-slate-400 outline-none focus:border-[#0f3460] transition-colors"
+                className="w-full rounded-xl border border-slate-200 bg-wash-input ps-4 pe-10 py-2.5 text-xs text-ink-heading placeholder:text-ink-muted outline-none focus:border-cobalt focus:bg-white transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute end-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-heading cursor-pointer"
                 aria-label="Toggle password visibility"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -291,8 +289,7 @@ export function AuthModal({
               <div className="flex justify-end mt-1.5">
                 <button
                   type="button"
-                  className="text-[11px] font-semibold hover:underline cursor-pointer"
-                  style={{ color: "#f59e0b" }}
+                  className="text-[11px] font-semibold text-cobalt hover:underline cursor-pointer"
                 >
                   {t.auth.forgotPassword}
                 </button>
@@ -303,8 +300,7 @@ export function AuthModal({
           <button
             type="submit"
             disabled={authLoading}
-            className="w-full flex items-center justify-center gap-2 rounded-xl py-3 px-4 text-xs font-semibold text-white transition-all duration-200 hover:opacity-95 shadow-md cursor-pointer mt-3 disabled:opacity-70"
-            style={{ backgroundColor: "#0f3460" }}
+            className="w-full flex items-center justify-center gap-2 rounded-xl py-3 px-4 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors duration-200 cursor-pointer mt-3 disabled:opacity-70"
           >
             {authLoading && <Loader2 className="h-4 w-4 animate-spin text-white" />}
             {authMode === "login"
@@ -318,7 +314,7 @@ export function AuthModal({
         </form>
 
         {/* Bottom Toggle */}
-        <p className="mt-5 text-center text-xs text-slate-500">
+        <p className="mt-5 text-center text-xs text-ink-muted">
           {authMode === "login" ? (
             <>
               {t.auth.noAccount}{" "}
@@ -329,8 +325,7 @@ export function AuthModal({
                   setAuthError(null);
                   setSocialNotice(null);
                 }}
-                className="font-semibold hover:underline cursor-pointer"
-                style={{ color: "#f59e0b" }}
+                className="font-semibold text-cobalt hover:underline cursor-pointer"
               >
                 {t.auth.signUpFree}
               </button>
@@ -345,8 +340,7 @@ export function AuthModal({
                   setAuthError(null);
                   setSocialNotice(null);
                 }}
-                className="font-semibold hover:underline cursor-pointer"
-                style={{ color: "#f59e0b" }}
+                className="font-semibold text-cobalt hover:underline cursor-pointer"
               >
                 {t.auth.logInLink}
               </button>

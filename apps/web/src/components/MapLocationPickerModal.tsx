@@ -580,18 +580,18 @@ export function MapLocationPickerModal({
         crossOrigin=""
       />
 
-      <div className="relative flex flex-col w-full max-w-4xl h-[92vh] max-h-[760px] rounded-2xl bg-white shadow-2xl border border-sky-100 overflow-hidden">
+      <div className="relative flex flex-col w-full max-w-4xl h-[92vh] max-h-[760px] rounded-2xl bg-white shadow-search-bar border border-sky-100 overflow-hidden">
         {/* ═══════════════════════════════════════════════════════ MODAL HEADER */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-[#0f3460] to-[#1a4478] text-white shrink-0">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-wash-sky text-ink-heading border-b border-sky-100 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/25 border border-sky-300/30 text-sky-200">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cobalt text-white">
               <MapIcon className="h-4 w-4" />
             </div>
             <div>
-              <h3 className="text-sm sm:text-base font-bold tracking-tight">
+              <h3 className="text-sm sm:text-base font-semibold tracking-tight text-ink-heading">
                 {mp.modalTitle}
               </h3>
-              <p className="text-[11px] text-sky-100/80 line-clamp-1">
+              <p className="text-[11px] text-ink-muted line-clamp-1">
                 {mp.modalSubtitle}
               </p>
             </div>
@@ -601,7 +601,7 @@ export function MapLocationPickerModal({
             type="button"
             onClick={onClose}
             aria-label="Close Map Picker"
-            className="rounded-full p-1.5 text-sky-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="rounded-full p-1.5 bg-white text-ink-muted hover:text-ink-heading transition-colors cursor-pointer shadow-2xs"
           >
             <X className="h-5 w-5" />
           </button>
@@ -812,9 +812,9 @@ export function MapLocationPickerModal({
                 type="button"
                 disabled={!serviceability.isServiceable || isGeocoding}
                 onClick={handleConfirm}
-                className={`rounded-xl px-5 py-2.5 text-xs font-bold transition-all shadow-md flex items-center gap-1.5 ${
+                className={`rounded-xl px-5 py-2.5 text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                   serviceability.isServiceable && !isGeocoding
-                    ? "bg-sky-600 hover:bg-sky-700 text-white hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                    ? "bg-cobalt-bright hover:bg-cobalt text-white cursor-pointer"
                     : "bg-slate-200 text-slate-400 cursor-not-allowed shadow-none"
                 }`}
               >

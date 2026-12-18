@@ -327,7 +327,7 @@ export function TimePicker({
                       onClick={() => handleSelectHour(h)}
                       className={`w-full py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer text-center ${
                         isSelected
-                          ? "bg-[#0f3460] text-white shadow-sm"
+                          ? "bg-cobalt text-white shadow-sm"
                           : "text-slate-700 hover:bg-white hover:text-slate-900"
                       }`}
                     >

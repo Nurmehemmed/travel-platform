@@ -10,25 +10,25 @@
 /* ─── CSS Custom Properties ─────────────────────────────────────────────────── */
 @layer base {
   :root {
-    /* Brand palette — navy / sky-blue */
-    --color-brand-800:  #0f3460;
-    --color-brand-500:  #1e6fa5;
-    --color-sky-500:    #0ea5e9;
-    --color-accent-500: #f59e0b;
+    /* Airy sunlit palette — cobalt / sky / golden sun */
+    --color-brand-800:  #3d61ae;
+    --color-brand-500:  #5591e6;
+    --color-sky-500:    #5591e6;
+    --color-accent-500: #f9c835;
 
-    /* Typography */
-    --font-display: 'Fraunces', Georgia, serif;
+    /* Typography — unified geometric sans-serif */
+    --font-display: 'Outfit', system-ui, sans-serif;
     --font-body: 'Outfit', system-ui, sans-serif;
 
     /* Elevation */
-    --shadow-card:       0 4px 24px -4px rgba(15,23,42,0.10), 0 1px 4px -1px rgba(15,23,42,0.05);
-    --shadow-card-hover: 0 16px 48px -8px rgba(15,23,42,0.18), 0 2px 8px -2px rgba(15,23,42,0.08);
-    --shadow-glass:      0 8px 32px 0 rgba(15,52,96,0.12);
-    --shadow-sky:        0 4px 20px -2px rgba(14,165,233,0.40);
-    --shadow-gold:       0 4px 20px -2px rgba(245,158,11,0.45);
+    --shadow-card:       0 12px 36px -8px rgba(45, 76, 130, 0.10), 0 2px 8px -2px rgba(45, 76, 130, 0.04);
+    --shadow-card-hover: 0 20px 50px -12px rgba(45, 86, 148, 0.16), 0 4px 16px -4px rgba(45, 86, 148, 0.06);
+    --shadow-glass:      0 8px 32px 0 rgba(61, 97, 174, 0.10);
+    --shadow-sky:        0 8px 24px -4px rgba(85, 145, 230, 0.35);
+    --shadow-gold:       0 8px 24px -4px rgba(249, 200, 53, 0.40);
 
     /* Radii */
-    --radius-card: 0.75rem;
+    --radius-card: 1rem;
   }
 
   html {
@@ -37,7 +37,7 @@
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
     scrollbar-width: thin;
-    scrollbar-color: #7dd3fc #f0f9ff;
+    scrollbar-color: #93c5fd #ffffff;
   }
 
   /* ── Custom Smooth System Scrollbar ── */
@@ -64,7 +64,7 @@
   }
 
   ::-webkit-scrollbar-thumb:active {
-    background: #0f3460;
+    background: #3d61ae;
     background-clip: content-box;
   }
 
@@ -96,15 +96,15 @@
 
   body {
     font-family: var(--font-body), 'Outfit', system-ui, sans-serif;
-    background-color: #f0f9ff;
-    color: #0c1a2e;
+    background-color: #ffffff;
+    color: #3f454c;
     width: 100%;
     position: relative;
     overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display), 'Fraunces', Georgia, serif;
+    font-family: var(--font-body), 'Outfit', system-ui, sans-serif;
     @apply leading-tight;
     color: inherit;
   }
@@ -169,24 +169,24 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 box-border;
   }
 
-  /* Primary sky-blue CTA button */
+  /* Primary cobalt CTA button */
   .btn-sky {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-sky-500 px-6 py-3 font-semibold text-white transition-all duration-200 hover:bg-sky-600 hover:shadow-sky focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cobalt-bright px-6 py-3 font-medium text-white transition-colors duration-200 hover:bg-cobalt focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt;
   }
 
-  /* Gold/amber CTA button — for prices, premium highlights */
+  /* Golden sun CTA button */
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-6 py-3 font-semibold text-brand-900 transition-all duration-200 hover:bg-accent-400 hover:shadow-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sun px-6 py-3 font-semibold text-brand-950 transition-colors duration-200 hover:bg-sun-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-sun;
   }
 
-  /* Dark outlined button */
+  /* Subtle outlined button */
   .btn-outline-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-white px-6 py-3 font-semibold text-white transition-all duration-200 hover:bg-white hover:text-brand-900 focus:outline-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-medium text-ink-heading transition-colors duration-200 hover:border-cobalt hover:text-cobalt focus:outline-none;
   }
 
   /* Section label (small uppercase overline) with accessible contrast */
   .section-label {
-    @apply text-xs font-bold uppercase tracking-widest text-sky-500;
+    @apply text-xs font-semibold uppercase tracking-widest text-cobalt;
   }
 }
 

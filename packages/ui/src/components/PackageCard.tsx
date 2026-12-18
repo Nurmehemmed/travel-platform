@@ -1,50 +1,33 @@
 /**
  * PackageCard
  *
- * Displays a single tour package in a card layout.
- * Used on listing pages, search results, and the homepage featured grid.
- *
- * Design tokens consumed from @travel/tailwind-config:
- *   - brand.500 — primary badge background
- *   - accent.500 — price highlight
- *   - shadow-card / shadow-card-hover — elevation system
+ * Clean, uncluttered tour package card with unobstructed photography
+ * and restrained metadata (title, duration, price, and single save control).
  */
 
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, MapPin, Star, Heart } from "lucide-react";
+import { Clock, MapPin, Heart } from "lucide-react";
 import { cn } from "../lib/cn";
 
-// ─── Types ───────────────────────────────────────────────────────────────────
-
 export interface PackageCardProps {
-  /** Unique identifier for the package (used in the booking flow) */
   id: string;
-  /** URL-safe slug for routing: /packages/[slug] */
   slug: string;
   title: string;
-  /** Short destination label shown under the title */
   destinationName: string;
   destinationCountry: string;
   coverImageUrl: string;
   durationDays: number;
   durationNights: number;
-  /** 0.00–5.00 */
   ratingAvg: number;
   reviewCount: number;
-  /** Rack rate — always present */
   basePrice: number;
-  /** Promotional price — shown when defined, basePrice crossed out */
   promoPrice?: number | null;
-  /** Inclusion tag labels e.g. ["Flight", "Accommodation"] */
   inclusions?: string[];
-  /** Controlled wishlist state — parent manages toggle */
   isSaved?: boolean;
   onToggleSave?: (id: string) => void;
   className?: string;
 }
-
-// ─── Component ───────────────────────────────────────────────────────────────
 
 export function PackageCard({
   id,
@@ -54,28 +37,23 @@ export function PackageCard({
   destinationCountry,
   coverImageUrl,
   durationDays,
-  durationNights,
-  ratingAvg,
-  reviewCount,
   basePrice,
   promoPrice,
-  inclusions = [],
   isSaved = false,
   onToggleSave,
   className,
 }: PackageCardProps) {
   const displayPrice = promoPrice ?? basePrice;
-  const hasDiscount  = promoPrice !== null && promoPrice !== undefined;
+  const hasDiscount = promoPrice !== null && promoPrice !== undefined;
 
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl bg-white",
-        "shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover",
+        "group flex flex-col overflow-hidden rounded-2xl bg-white shadow-soft-card transition-shadow duration-300 hover:shadow-search-bar",
         className
       )}
     >
-      <Link href={`/packages/${slug}`} className="relative block h-52 shrink-0 overflow-hidden">
+      <Link href={`/packages/${slug}`} className="relative block aspect-[16/10] shrink-0 overflow-hidden bg-wash-input">
         <Image
           src={coverImageUrl}
           alt={`${title} cover`}
@@ -84,82 +62,57 @@ export function PackageCard({
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
-        <span className="absolute start-3 top-3 rounded-full bg-brand-500/90 px-3 py-1 text-xs font-semibold text-white">
-          {durationDays}D / {durationNights}N
-        </span>
-
-        {hasDiscount && (
-          <span className="absolute end-12 top-3 rounded-full bg-accent-500 px-3 py-1 text-xs font-bold text-white">
-            SALE
-          </span>
-        )}
-
         <button
+          type="button"
           aria-label={isSaved ? "Remove from wishlist" : "Save to wishlist"}
           onClick={(e) => {
             e.preventDefault();
             onToggleSave?.(id);
           }}
           className={cn(
-            "absolute end-3 top-3 flex h-8 w-8 items-center justify-center rounded-full transition-colors",
+            "absolute end-3 top-3 flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-colors cursor-pointer",
             isSaved
-              ? "bg-red-500 text-white"
-              : "bg-white/90 text-slate-500 hover:bg-red-50 hover:text-red-500"
+              ? "bg-white text-coral shadow-sm"
+              : "bg-white/80 text-ink-heading hover:bg-white"
           )}
         >
           <Heart className="h-4 w-4" fill={isSaved ? "currentColor" : "none"} />
         </button>
       </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="flex items-center gap-1 text-xs text-slate-500">
-          <MapPin className="h-3 w-3 shrink-0" />
-          <span>{destinationName}, {destinationCountry}</span>
+      <div className="flex flex-1 flex-col gap-2 p-5">
+        <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
+          <span className="inline-flex items-center gap-1 truncate">
+            <MapPin className="h-3 w-3 text-cobalt shrink-0" />
+            {destinationName}, {destinationCountry}
+          </span>
+          <span className="inline-flex items-center gap-1 shrink-0">
+            <Clock className="h-3 w-3" />
+            {durationDays}d
+          </span>
         </div>
 
         <Link href={`/packages/${slug}`}>
-          <h3 className="line-clamp-2 font-display text-base font-semibold text-slate-800 transition-colors hover:text-brand-600">
+          <h3 className="line-clamp-1 font-sans text-base font-semibold text-ink-heading transition-colors group-hover:text-cobalt">
             {title}
           </h3>
         </Link>
 
-        {inclusions.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {inclusions.slice(0, 4).map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-700"
-              >
-                {tag}
-              </span>
-            ))}
-            {inclusions.length > 4 && (
-              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-500">
-                +{inclusions.length - 4}
-              </span>
-            )}
-          </div>
-        )}
+        <div className="mt-auto flex items-end justify-between pt-3">
+          <Link
+            href={`/packages/${slug}`}
+            className="rounded-lg bg-cobalt-bright hover:bg-cobalt px-4 py-2 text-xs font-medium text-white transition-colors"
+          >
+            Reserve
+          </Link>
 
-        <div className="mt-auto flex items-end justify-between pt-2">
-          <div className="flex items-center gap-1">
-            <Star className="h-3.5 w-3.5 fill-accent-400 text-accent-400" />
-            <span className="text-sm font-semibold text-slate-700">{ratingAvg.toFixed(1)}</span>
-            <span className="text-xs text-slate-400">({reviewCount})</span>
-          </div>
-
-          <div className="flex items-center gap-1 text-xs text-slate-500">
-            <Clock className="h-3 w-3" />
-            <span>{durationDays} days</span>
-          </div>
-
-          <div className="text-end">
+          <div className="text-end leading-tight">
             {hasDiscount && (
-              <p className="text-xs text-slate-400 line-through">${basePrice.toLocaleString()}</p>
+              <p className="text-xs text-ink-muted line-through">${basePrice.toLocaleString()}</p>
             )}
-            <p className="font-display text-lg font-bold text-accent-600">
+            <p className="font-sans text-lg font-bold text-ink-heading">
               ${displayPrice.toLocaleString()}
-              <span className="text-xs font-normal text-slate-400"> /person</span>
+              <span className="text-[11px] font-normal text-ink-muted"> / person</span>
             </p>
           </div>
         </div>

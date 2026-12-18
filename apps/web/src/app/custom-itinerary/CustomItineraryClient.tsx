@@ -11,10 +11,9 @@ import {
 import { useLanguage, LanguageCode } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { useSiteSettings } from "@/lib/settings-context";
-import { LanguageSelector } from "@/components/LanguageSelector";
-import { CurrencySelector } from "@/components/CurrencySelector";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { DatePicker } from "@/components/DatePicker";
-import { BrandLogo } from "@/components/BrandLogo";
 import { CURRENT_BRAND } from "@/lib/brand";
 import { ITINERARY_PAGE_TRANSLATIONS } from "@/lib/i18n/pages/itinerary-i18n";
 
@@ -213,7 +212,6 @@ export default function CustomItineraryClient() {
   const getDestDesc = (id: string) => tItinerary.destinations[id]?.desc || DESTINATION_OPTIONS.find((d) => d.id === id)?.desc || "";
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
-  const [isScrolled, setIsScrolled] = useState(false);
 
 
   // Form selections
@@ -242,15 +240,6 @@ export default function CustomItineraryClient() {
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submittedCode, setSubmittedCode] = useState<string | null>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -349,51 +338,33 @@ export default function CustomItineraryClient() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-sky text-slate-900 pb-20">
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* ═══════════════════════════════════════════════════════ NAVBAR */}
-      <header
-        dir={isRtl ? "rtl" : "ltr"}
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-brand-800 border-b border-transparent shadow-none"
-        }`}
-      >
-        <div className="container-section flex h-16 items-center justify-between gap-3">
-          <Link href="/" className="flex shrink-0 items-center gap-2 group">
-            <BrandLogo variant="light" />
-          </Link>
+      <SubpageNavbar
+        rightSlot={
+          <a
+            href={settings?.contact?.whatsappUrl || "https://wa.me/994551003146"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-sun hover:bg-sun-hover text-brand-950 transition-colors"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            <span>VIP Concierge</span>
+          </a>
+        }
+      />
 
-          <div className="flex items-center gap-2">
-            <LanguageSelector variant="dark" />
-            <CurrencySelector variant="dark" />
-            <a
-              href={settings?.contact?.whatsappUrl || "https://wa.me/994551003146"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold bg-amber-500 text-[#061225] hover:opacity-90 transition-opacity"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>VIP Concierge</span>
-            </a>
-          </div>
-
-        </div>
-      </header>
-
-      {/* ── Hero Title ── */}
-      <section className="bg-brand-800 text-white py-12 sm:py-16 border-b border-white/10">
-        <div className="container-section text-center max-w-3xl mx-auto">
-          <span className="inline-block section-label text-accent-400 mb-3.5">
+      {/* ── Airy Sunlit Hero Title ── */}
+      <section className="bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot py-12 sm:py-16">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 text-center">
+          <span className="inline-block rounded-full bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-cobalt mb-4">
             {tItinerary.badge}
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
+          <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink-heading leading-tight">
             {tItinerary.heroTitle}{" "}
-            <span className="text-accent-400">
-              {tItinerary.heroHighlight}
-            </span>
+            <span className="text-cobalt">{tItinerary.heroHighlight}</span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-200 mt-3.5 max-w-xl mx-auto font-normal leading-relaxed">
+          <p className="text-sm sm:text-base text-ink-primary/80 mt-4 max-w-xl mx-auto leading-relaxed">
             {tItinerary.heroSubtitle}
           </p>
         </div>
@@ -419,25 +390,25 @@ export default function CustomItineraryClient() {
                 }}
                 className={`p-2.5 sm:p-3 rounded-2xl border transition-all ${
                   isCurrent
-                    ? "bg-white border-amber-500 shadow-md ring-2 ring-amber-500/20"
+                    ? "bg-white border-cobalt shadow-soft-card ring-2 ring-cobalt/15"
                     : isDone
-                    ? "bg-emerald-50 border-emerald-300 cursor-pointer hover:bg-emerald-100/60"
-                    : "bg-white/60 border-slate-200 opacity-60"
+                    ? "bg-wash-sky border-sky-200 cursor-pointer hover:bg-wash-sky/80"
+                    : "bg-wash-input/60 border-slate-100 opacity-70"
                 }`}
               >
                 <div className="flex items-center justify-center gap-1.5 mb-1">
                   <span
                     className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
                       isDone
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-cobalt text-white"
                         : isCurrent
-                        ? "bg-amber-500 text-[#061225]"
-                        : "bg-slate-200 text-slate-600"
+                        ? "bg-sun text-brand-950"
+                        : "bg-slate-200 text-ink-muted"
                     }`}
                   >
                     {isDone ? "✓" : s.num}
                   </span>
-                  <Icon className={`h-4 w-4 hidden sm:inline ${isCurrent ? "text-amber-600" : isDone ? "text-emerald-600" : "text-slate-400"}`} />
+                  <Icon className={`h-4 w-4 hidden sm:inline ${isCurrent ? "text-cobalt" : isDone ? "text-cobalt" : "text-ink-muted"}`} />
                 </div>
                 <span className={`text-[11px] sm:text-xs font-bold block truncate ${isCurrent ? "text-slate-900" : "text-slate-600"}`}>
                   {s.label}
@@ -454,7 +425,7 @@ export default function CustomItineraryClient() {
         {step === 1 && (
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-md space-y-6">
             <div>
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-ink-heading">
                 {tItinerary.step1Title}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -560,10 +531,10 @@ export default function CustomItineraryClient() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="rounded-2xl px-8 py-3.5 text-xs font-bold text-[#061225] bg-amber-500 hover:opacity-90 transition-opacity flex items-center gap-2 cursor-pointer shadow-md"
+                className="rounded-xl px-8 py-3.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <span>{tItinerary.btnContinueDestinations}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </button>
             </div>
           </div>
@@ -574,7 +545,7 @@ export default function CustomItineraryClient() {
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-md space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                <h2 className="font-sans text-xl sm:text-2xl font-bold text-ink-heading">
                   {tItinerary.step2Title}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -647,10 +618,10 @@ export default function CustomItineraryClient() {
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="rounded-2xl px-8 py-3.5 text-xs font-bold text-[#061225] bg-amber-500 hover:opacity-90 transition-opacity flex items-center gap-2 cursor-pointer shadow-md"
+                className="rounded-xl px-8 py-3.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <span>{tItinerary.btnContinueHotels}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </button>
             </div>
           </div>
@@ -660,7 +631,7 @@ export default function CustomItineraryClient() {
         {step === 3 && (
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-md space-y-6">
             <div>
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-ink-heading">
                 {tItinerary.step3Title}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -739,19 +710,19 @@ export default function CustomItineraryClient() {
             </div>
 
             {/* Transparent Custom Quote on Request Banner */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#0f3460] to-[#163f73] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg border border-white/10">
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                  <Sparkles className="h-3 w-3 text-amber-400" />
+            <div className="p-6 sm:p-8 rounded-3xl bg-wash-lavender text-ink-heading flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider bg-white text-cobalt">
+                  <Sparkles className="h-3 w-3 text-sun-warm" />
                   <span>{tItinerary.bespokeBannerBadge}</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-white">
+                <h3 className="text-xl sm:text-2xl font-semibold text-ink-heading">
                   {tItinerary.bespokeBannerTitle}
                 </h3>
-                <p className="text-xs text-slate-200 max-w-xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink-muted max-w-xl leading-relaxed">
                   {tItinerary.bespokeBannerDesc}
                 </p>
-                <div className="pt-1 flex flex-wrap items-center gap-2.5 text-[11px] text-amber-200/90 font-medium">
+                <div className="pt-1 flex flex-wrap items-center gap-2.5 text-xs text-cobalt font-medium">
                   <span>✓ {durationDays} {tItinerary.summaryDuration} / {durationDays - 1} {language === "RU" ? "ночей" : language === "AZ" ? "gecə" : language === "FR" ? "nuits" : language === "AR" ? "ليالي" : language === "DE" ? "Nächte" : "Nights"}</span>
                   <span>•</span>
                   <span>✓ {getHotelName(selectedHotelTier)}</span>
@@ -765,7 +736,7 @@ export default function CustomItineraryClient() {
                   href={buildWhatsAppMessage()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto rounded-2xl px-6 py-3.5 text-xs font-bold text-[#061225] bg-amber-500 hover:bg-amber-400 flex items-center justify-center gap-2 shadow-md whitespace-nowrap cursor-pointer transition-all"
+                  className="w-full sm:w-auto rounded-xl px-6 py-3.5 text-xs font-semibold text-brand-950 bg-sun hover:bg-sun-hover flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>{tItinerary.btnWhatsAppProposal}</span>
@@ -831,9 +802,9 @@ export default function CustomItineraryClient() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="rounded-2xl px-8 py-3.5 text-xs font-bold text-white bg-[#0f3460] hover:opacity-95 shadow-lg flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="rounded-xl px-8 py-3.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt flex items-center gap-2 cursor-pointer transition-colors disabled:opacity-50"
                   >
-                    <CheckCircle2 className="h-4 w-4 text-amber-400" />
+                    <CheckCircle2 className="h-4 w-4" />
                     <span>{submitting ? tItinerary.submittingText : tItinerary.btnSubmitInquiry}</span>
                   </button>
                 </div>
@@ -853,7 +824,7 @@ export default function CustomItineraryClient() {
               {tItinerary.successRef}: #{submittedCode}
             </span>
 
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+            <h2 className="font-sans text-2xl sm:text-3xl font-bold text-ink-heading mb-2">
               {tItinerary.successTitle}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
@@ -885,9 +856,9 @@ export default function CustomItineraryClient() {
             <div className="space-y-3">
               <Link
                 href={`/voucher?ref=${encodeURIComponent(submittedCode || "ITN-2026-CUSTOM")}&title=${encodeURIComponent(`${durationDays}-Day Bespoke Azerbaijan & Caucasus Tour`)}&name=${encodeURIComponent(fullName || "Valued Traveler")}&email=${encodeURIComponent(email || "")}&phone=${encodeURIComponent(phone || "")}&date=${encodeURIComponent(arrivalDate)}&guests=${adults + children}&total=0&pickup=${encodeURIComponent(`Baku Hotel / ${getVehicleName(selectedVehicle)} Chauffeur`)}&addons=${encodeURIComponent(`${getHotelName(selectedHotelTier)}, ${getVehicleName(selectedVehicle)}, ${selectedDestIds.map(id => getDestName(id)).join(" + ")}`)}&type=${encodeURIComponent("Bespoke Custom Itinerary")}`}
-                className="w-full rounded-2xl py-3.5 px-4 text-xs font-bold text-white bg-[#0f3460] hover:bg-[#1a4a84] shadow-md flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full rounded-xl py-3.5 px-4 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <Sparkles className="h-4 w-4 text-amber-400" />
+                <Sparkles className="h-4 w-4" />
                 <span>{tItinerary.btnViewVoucher}</span>
               </Link>
 
@@ -895,7 +866,7 @@ export default function CustomItineraryClient() {
                 href={buildWhatsAppMessage()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full rounded-2xl py-3.5 px-4 text-xs font-bold text-[#061225] bg-amber-500 hover:opacity-90 shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full rounded-xl py-3.5 px-4 text-xs font-semibold text-brand-950 bg-sun hover:bg-sun-hover flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{tItinerary.btnChatWhatsApp}</span>
@@ -903,7 +874,7 @@ export default function CustomItineraryClient() {
 
               <Link
                 href="/"
-                className="block w-full rounded-2xl py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                className="block w-full rounded-xl py-2.5 text-xs font-medium text-ink-muted hover:bg-wash-input transition-colors"
               >
                 {tItinerary.btnReturnHome}
               </Link>
@@ -911,6 +882,10 @@ export default function CustomItineraryClient() {
           </div>
         )}
       </main>
+
+      <div className="mt-16">
+        <HomeFooter />
+      </div>
     </div>
   );
 }

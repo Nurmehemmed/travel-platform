@@ -5,7 +5,8 @@ import Image from "next/image";
 import { MessageCircle, ArrowLeft, Check, Building2, Trophy, Mic } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
-import { BrandLogo } from "@/components/BrandLogo";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { CURRENT_BRAND } from "@/lib/brand";
 
 const SERVICES = [
@@ -59,29 +60,20 @@ export default function MicePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-surface-sky">
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* Navbar */}
-      <header className="sticky top-0 z-50 bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10">
-        <div className="container-section flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <BrandLogo variant="light" />
-          </Link>
-          <Link href="/" className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors">
-            <ArrowLeft className="h-4 w-4" /><span>{backHome}</span>
-          </Link>
-        </div>
-      </header>
+      <SubpageNavbar backLabel={backHome} />
 
       {/* Hero */}
-      <section className="relative py-24 overflow-hidden text-center bg-brand-800">
-        <div className="container-section relative z-10 max-w-3xl mx-auto">
-          <span className="inline-block rounded-full px-4 py-1.5 text-xs font-bold tracking-widest mb-6 bg-accent-500/20 text-accent-500">{badge}</span>
-          <h1 className="font-display text-5xl md:text-6xl font-black text-white leading-tight mb-6">{title}</h1>
-          <p className="text-white/70 text-lg leading-relaxed mb-10">{subtitle}</p>
+      <section className="relative py-16 sm:py-24 text-center bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot">
+        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+          <span className="inline-block rounded-full px-4 py-1.5 text-xs font-semibold tracking-widest mb-6 bg-white/85 text-cobalt">{badge}</span>
+          <h1 className="font-sans text-4xl sm:text-5xl font-semibold text-ink-heading leading-tight mb-5">{title}</h1>
+          <p className="text-ink-primary/80 text-base sm:text-lg leading-relaxed mb-9">{subtitle}</p>
           <a
             href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'm interested in a MICE / Corporate event package in Azerbaijan.`)}`}
             target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-8 py-4 font-bold text-sm bg-accent-500 text-brand-900 hover:bg-accent-400 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl px-8 py-3.5 font-semibold text-sm bg-sun hover:bg-sun-hover text-brand-950 transition-colors shadow-soft-card"
           >
             <MessageCircle className="h-4 w-4" />{ctaBtn}
           </a>
@@ -89,13 +81,13 @@ export default function MicePage() {
       </section>
 
       {/* Stats strip */}
-      <div className="bg-brand-900">
-        <div className="container-section">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+      <div className="bg-wash-sky">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-sky-200/70">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col items-center py-6 px-4 text-center">
-                <span className="font-display text-2xl font-bold text-accent-500">{s.value}</span>
-                <span className="mt-1 text-xs text-white/60">{s.label}</span>
+                <span className="font-sans text-2xl sm:text-3xl font-bold text-cobalt">{s.value}</span>
+                <span className="mt-1 text-xs font-medium text-ink-muted">{s.label}</span>
               </div>
             ))}
           </div>
@@ -103,26 +95,25 @@ export default function MicePage() {
       </div>
 
       {/* Services */}
-      <section className="py-20">
-        <div className="container-section">
+      <section className="py-20 bg-white">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <p className="section-label mb-3">{language === "AZ" ? "XİDMƏTLƏRİMİZ" : language === "RU" ? "НАШИ УСЛУГИ" : language === "AR" ? "خدماتنا" : "OUR SERVICES"}</p>
-            <h2 className="font-display text-4xl font-bold text-slate-900">{title}</h2>
+            <p className="text-xs font-semibold uppercase tracking-widest text-cobalt mb-2">{language === "AZ" ? "XİDMƏTLƏRİMİZ" : language === "RU" ? "НАШИ УСЛУГИ" : language === "AR" ? "خدماتنا" : "OUR SERVICES"}</p>
+            <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-ink-heading">{title}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {SERVICES.map((svc, i) => (
-              <div key={svc.id} className="rounded-2xl overflow-hidden bg-white shadow-card border border-slate-100 flex flex-col hover:shadow-card-hover transition-shadow duration-200">
-                <div className="relative aspect-[16/10] overflow-hidden">
+              <div key={svc.id} className="rounded-2xl overflow-hidden bg-white shadow-soft-card hover:shadow-search-bar flex flex-col transition-shadow duration-200">
+                <div className="relative aspect-[16/10] overflow-hidden bg-wash-input">
                   <Image src={svc.image} alt={svcNames[i] ?? ""} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="font-display text-xl font-bold text-slate-900 mb-2">{svcNames[i]}</h3>
-                  <p className="text-sm text-slate-500 leading-relaxed mb-5">{svcDescs[i]}</p>
+                  <h3 className="font-sans text-xl font-semibold text-ink-heading mb-2">{svcNames[i]}</h3>
+                  <p className="text-sm text-ink-muted leading-relaxed mb-5">{svcDescs[i]}</p>
                   <ul className="space-y-2 mb-6">
                     {svc.includes.map((item, j) => (
-                      <li key={j} className="flex items-start gap-2 text-xs text-slate-600">
-                        <Check className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" /><span>{item}</span>
+                      <li key={j} className="flex items-start gap-2 text-xs text-ink-primary">
+                        <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" /><span>{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -130,7 +121,7 @@ export default function MicePage() {
                     <a
                       href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'm interested in the "${svcNames[i]}" MICE/Corporate service.`)}`}
                       target="_blank" rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold text-white bg-brand-800 hover:bg-brand-700 transition-colors"
+                      className="w-full flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       {language === "AZ" ? "Sorğu Göndər" : language === "RU" ? "Запросить предложение" : language === "AR" ? "طلب عرض سعر" : "Request Proposal"}
@@ -144,25 +135,25 @@ export default function MicePage() {
       </section>
 
       {/* Contact form CTA */}
-      <section className="py-20 bg-brand-800">
-        <div className="container-section max-w-2xl mx-auto text-center">
-          <h2 className="font-display text-3xl font-bold text-white mb-4">
+      <section className="py-16 bg-cobalt-bright">
+        <div className="mx-auto w-full max-w-2xl px-4 sm:px-6 text-center">
+          <h2 className="font-sans text-3xl font-semibold text-white mb-4">
             {language === "AZ" ? "Tədbirinizi Planlaşdıraq" : language === "RU" ? "Спланируем ваше мероприятие" : language === "AR" ? "دعنا نخطط لفعاليتك" : "Let's Plan Your Event"}
           </h2>
-          <p className="text-white/60 mb-8 text-sm">
+          <p className="text-white/85 mb-8 text-sm">
             {language === "AZ" ? "Komandamız sizin tədbiriniz üçün xüsusi təklif hazırlayacaq." : language === "RU" ? "Наша команда подготовит индивидуальное предложение для вашего мероприятия." : language === "AR" ? "سيقوم فريقنا بإعداد عرض مخصص لفعاليتك." : "Our dedicated team will prepare a customised proposal for your event."}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href={`https://wa.me/${siteConfig.contact.whatsappClean}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I'd like to discuss a MICE/Corporate event in Azerbaijan.`)}`}
               target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-bold text-sm bg-accent-500 text-brand-900 hover:bg-accent-400 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-8 py-3.5 font-semibold text-sm bg-sun hover:bg-sun-hover text-brand-950 transition-colors"
             >
               <MessageCircle className="h-4 w-4" />WhatsApp
             </a>
             <a
               href={`mailto:mice@${CURRENT_BRAND.domain}`}
-              className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-bold text-sm text-white border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all"
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-8 py-3.5 font-semibold text-sm text-white border border-white/40 hover:bg-white/10 transition-colors"
             >
               mice@{CURRENT_BRAND.domain}
             </a>
@@ -170,9 +161,7 @@ export default function MicePage() {
         </div>
       </section>
 
-      <footer className="py-8 text-center text-xs text-white/40 bg-brand-900">
-        <Link href="/" className="hover:text-white/80 transition-colors">© {CURRENT_BRAND.name} · {new Date().getFullYear()} · All rights reserved</Link>
-      </footer>
+      <HomeFooter />
     </div>
   );
 }

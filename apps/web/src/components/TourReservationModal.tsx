@@ -109,33 +109,33 @@ export function TourReservationModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-2xl shadow-card-hover bg-white border border-slate-200 overflow-hidden">
+      <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-2xl shadow-search-bar bg-white border border-slate-100 overflow-hidden">
         {bookingSuccess ? (
           <div className="text-center p-6 sm:p-8 relative">
             <button
               onClick={onClose}
-              className="absolute top-5 end-5 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="absolute top-5 end-5 flex h-8 w-8 items-center justify-center rounded-full text-ink-muted hover:text-ink-heading hover:bg-wash-input transition-colors cursor-pointer"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
             </button>
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-4">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 mb-4">
               <Check className="h-8 w-8" />
             </div>
-            <h3 className="font-display text-xl font-bold text-slate-900 mb-2">{t.bookingModal.confirmedTitle}</h3>
+            <h3 className="font-sans text-xl font-semibold text-ink-heading mb-2">{t.bookingModal.confirmedTitle}</h3>
             {confirmedResNumber && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono font-bold mb-3">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-wash-sky text-cobalt text-xs font-mono font-bold mb-3">
                 <span>{t.bookingModal.referenceLabel}</span>
                 <span>{confirmedResNumber}</span>
               </div>
             )}
-            <p className="text-xs text-slate-600 mb-6 leading-relaxed">
+            <p className="text-xs text-ink-muted mb-6 leading-relaxed">
               {t.bookingModal.thankYouPart1} <strong>{bookingName}</strong>. {t.bookingModal.thankYouPart2} <strong>{tour.title}</strong> ({bookingDate}). {t.bookingModal.thankYouPart3}
             </p>
             <button
               type="button"
               onClick={handleDone}
-              className="rounded-xl px-6 py-2.5 text-xs font-bold text-white bg-brand-800 hover:bg-brand-700 transition-colors cursor-pointer"
+              className="rounded-xl px-6 py-2.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer"
             >
               {t.bookingModal.doneBtn}
             </button>
@@ -153,19 +153,19 @@ export function TourReservationModal({
               </button>
 
               <div className="flex items-center gap-2 mb-2 flex-wrap pr-8">
-                <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
+                <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-wash-sky text-cobalt">
                   {t.bookingModal.badge}
                 </span>
                 {(isGuaranteed || isSlotGuaranteed || Boolean(selectedSlotId)) && (
-                  <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 flex items-center gap-1 border border-emerald-300/60">
+                  <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 flex items-center gap-1 border border-emerald-200">
                     <ShieldCheck className="h-3 w-3" /> 100% Guaranteed Departure
                   </span>
                 )}
               </div>
-              <h3 className="font-display text-xl font-bold text-slate-900 pr-8">
+              <h3 className="font-sans text-xl font-semibold text-ink-heading pr-8">
                 {getLocalizedTour(tour, language).title}
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-ink-muted mt-0.5">
                 {t.bookingModal.subtitle}
               </p>
             </div>
@@ -351,7 +351,7 @@ export function TourReservationModal({
               <button
                 type="submit"
                 disabled={bookingSubmitting}
-                className="w-full rounded-xl py-3 text-xs font-bold text-white bg-brand-800 hover:bg-brand-700 transition-colors duration-200 cursor-pointer mt-2 disabled:opacity-50"
+                className="w-full rounded-xl py-3 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors duration-200 cursor-pointer mt-2 disabled:opacity-50"
               >
                 {bookingSubmitting
                   ? t.bookingModal.submittingBtn

@@ -8,13 +8,12 @@ import {
   Clock, Shield, ShieldCheck, Upload, FileText, Sparkles, Loader2, Info
 } from "lucide-react";
 import { COUNTRIES, getCountryEligibility, validatePassportValidity } from "@/lib/visa-countries";
-import { LanguageSelector } from "@/components/LanguageSelector";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
 import { useLanguage } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
 import { VISA_APPLY_TRANSLATIONS } from "@/lib/pages-i18n";
 import { DatePicker } from "@/components/DatePicker";
 import { CustomSelect } from "@/components/CustomSelect";
-import { BrandLogo } from "@/components/BrandLogo";
 
 export default function VisaApplyPage() {
   const { t, showToast, language } = useLanguage();
@@ -25,17 +24,6 @@ export default function VisaApplyPage() {
 
   // Wizard Step: 1 = Nationality & Tier, 2 = Travel, 3 = Personal & Passport, 4 = Review & Pay, 5 = Success
   const [step, setStep] = useState(1);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  // Scroll listener for sticky header glassmorphism
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Form State
   const [nationality, setNationality] = useState("");
@@ -230,41 +218,28 @@ export default function VisaApplyPage() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f0f9ff" }}>
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* ═══════════════════════════════════════════════════════ HEADER */}
-      <header
-        className={`sticky top-0 z-50 py-4 transition-all duration-300 ${
-          isScrolled
-            ? "bg-[#0f3460]/95 backdrop-blur-xl shadow-lg border-b border-white/10"
-            : "bg-[#0f3460] border-b border-transparent shadow-none"
-        }`}
-      >
-        <div className="container-section flex items-center justify-between">
-          <Link href="/visa" className="flex items-center gap-1.5 text-white text-xs font-semibold hover:opacity-90 shrink-0">
-            <ArrowLeft className="h-4 w-4 text-[#f59e0b]" />
-            <span className="hidden sm:inline">{t.visaPage.headerBadge}</span>
-            <span className="sm:hidden">{t.transferPage.back}</span>
+      <SubpageNavbar
+        backHref="/visa"
+        backLabel={t.visaPage.headerBadge}
+        badge={t.visaPage.headerBadge}
+        showCurrency={false}
+        rightSlot={
+          <Link href="/visa/track" className="text-xs font-medium text-cobalt hover:underline hidden sm:inline whitespace-nowrap px-2">
+            {t.nav.trackVisa}
           </Link>
-          <Link href="/" className="flex items-center gap-1.5 shrink-0">
-            <BrandLogo variant="header" showTagline={false} />
-          </Link>
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            <LanguageSelector variant="dark" />
-            <Link href="/visa/track" className="text-xs text-white/80 hover:text-white hidden sm:inline whitespace-nowrap">
-              {t.nav.trackVisa}
-            </Link>
-          </div>
-        </div>
-      </header>
+        }
+      />
 
       {/* ═══════════════════════════════════════════════════════ WIZARD PROGRESS */}
       {step < 5 && (
-        <div className="bg-white border-b border-slate-200 py-3 sm:py-4">
-          <div className="container-section max-w-2xl mx-auto">
+        <div className="bg-wash-input/70 border-b border-slate-100 py-4">
+          <div className="mx-auto w-full max-w-2xl px-4">
             <div className="flex items-center justify-between relative">
               <div className="absolute top-[14px] sm:top-[16px] left-[12.5%] right-[12.5%] h-0.5 bg-slate-200 -translate-y-1/2 z-0" />
               <div
-                className="absolute top-[14px] sm:top-[16px] left-[12.5%] h-0.5 bg-[#0f3460] -translate-y-1/2 z-0 transition-all duration-300"
+                className="absolute top-[14px] sm:top-[16px] left-[12.5%] h-0.5 bg-cobalt -translate-y-1/2 z-0 transition-all duration-300"
                 style={{
                   width: `${((Math.min(step, 4) - 1) / 3) * 75}%`,
                 }}
@@ -277,16 +252,15 @@ export default function VisaApplyPage() {
               ].map((s) => (
                 <div key={s.num} className="relative z-10 flex flex-col items-center flex-1 bg-transparent px-1 sm:px-2">
                   <div
-                    className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full text-xs font-bold transition-colors shadow-sm"
-                    style={
+                    className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                       step >= s.num
-                        ? { backgroundColor: "#0f3460", color: "#ffffff" }
-                        : { backgroundColor: "#e2e8f0", color: "#64748b" }
-                    }
+                        ? "bg-cobalt text-white shadow-2xs"
+                        : "bg-white text-ink-muted border border-slate-200"
+                    }`}
                   >
                     {step > s.num ? "✓" : s.num}
                   </div>
-                  <span className="text-[9px] sm:text-[11px] font-medium text-slate-600 mt-1 whitespace-nowrap">{s.label}</span>
+                  <span className="text-[9px] sm:text-[11px] font-medium text-ink-muted mt-1.5 whitespace-nowrap">{s.label}</span>
                 </div>
               ))}
             </div>
@@ -295,18 +269,16 @@ export default function VisaApplyPage() {
       )}
 
       {/* ═══════════════════════════════════════════════════════ MAIN FORM CONTAINER */}
-      <main className="container-section py-10 max-w-2xl mx-auto">
-        {/* SEO: Single h1 per page for heading hierarchy */}
+      <main className="mx-auto w-full max-w-2xl px-4 py-10">
         <h1 className="sr-only">Apply for Azerbaijan e-Visa Online — Official ASAN Visa Application</h1>
-
 
         {/* ── STEP 1: Nationality & Tier ─────────────────────────── */}
         {step === 1 && (
-          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-card border border-slate-200">
-            <h2 className="font-display text-2xl font-bold text-slate-900 mb-1">
+          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-search-bar border border-slate-100">
+            <h2 className="font-sans text-2xl font-semibold text-ink-heading mb-1">
               {va.step1Title}
             </h2>
-            <p className="text-xs text-slate-500 mb-6">
+            <p className="text-xs text-ink-muted mb-6">
               {va.step1Desc}
             </p>
 
@@ -381,39 +353,39 @@ export default function VisaApplyPage() {
                     onClick={() => setVisaType("standard")}
                     className={`p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                       visaType === "standard"
-                        ? "border-[#0f3460] bg-slate-50 shadow-sm"
-                        : "border-slate-200 hover:border-slate-300"
+                        ? "border-cobalt bg-wash-sky/60 shadow-2xs"
+                        : "border-slate-100 hover:border-slate-200"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-bold text-sm text-slate-900">{va.standardTitle}</span>
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                      <span className="font-semibold text-sm text-ink-heading">{va.standardTitle}</span>
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-wash-input text-ink-primary">
                         {va.standardTime}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 mb-2">{va.standardDesc}</p>
-                    <p className="font-bold text-lg text-[#0f3460]">${standardPrice} <span className="text-xs font-normal text-slate-500">USD</span></p>
+                    <p className="text-xs text-ink-muted mb-2">{va.standardDesc}</p>
+                    <p className="font-bold text-lg text-cobalt">${standardPrice} <span className="text-xs font-normal text-ink-muted">USD</span></p>
                   </div>
 
                   <div
                     onClick={() => setVisaType("urgent")}
                     className={`p-4 rounded-2xl border-2 transition-all cursor-pointer relative overflow-hidden ${
                       visaType === "urgent"
-                        ? "border-[#f59e0b] bg-amber-50/40 shadow-md"
-                        : "border-slate-200 hover:border-slate-300"
+                        ? "border-sun bg-amber-50/40 shadow-soft-card"
+                        : "border-slate-100 hover:border-slate-200"
                     }`}
                   >
-                    <span className="absolute top-0 right-0 bg-[#f59e0b] text-[#061225] text-[9px] font-extrabold px-2 py-0.5 rounded-bl-lg">
+                    <span className="absolute top-0 end-0 bg-sun text-brand-950 text-[9px] font-bold px-2.5 py-0.5 rounded-bl-lg">
                       {va.fastestBadge}
                     </span>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-bold text-sm text-slate-900">{va.urgentTitle}</span>
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">
+                      <span className="font-semibold text-sm text-ink-heading">{va.urgentTitle}</span>
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
                         {va.urgentTime}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 mb-2">{va.urgentDesc}</p>
-                    <p className="font-bold text-lg text-[#0f3460]">${urgentPrice} <span className="text-xs font-normal text-slate-500">USD</span></p>
+                    <p className="text-xs text-ink-muted mb-2">{va.urgentDesc}</p>
+                    <p className="font-bold text-lg text-cobalt">${urgentPrice} <span className="text-xs font-normal text-ink-muted">USD</span></p>
                   </div>
 
                 </div>
@@ -423,8 +395,7 @@ export default function VisaApplyPage() {
                 type="button"
                 onClick={handleNext}
                 disabled={isVisaFree || isEmbassyRequired || !nationality}
-                className="w-full rounded-2xl py-4 text-sm font-semibold text-white transition-all hover:opacity-95 shadow-lg disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 mt-6"
-                style={{ backgroundColor: "#0f3460" }}
+                className="w-full rounded-xl py-4 text-sm font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 mt-6"
               >
                 {va.btnContinueTravel} <ArrowRight className="h-4 w-4" />
               </button>
@@ -434,8 +405,8 @@ export default function VisaApplyPage() {
 
         {/* ── STEP 2: Travel Details ─────────────────────────────── */}
         {step === 2 && (
-          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-card border border-slate-200">
-            <h2 className="font-display text-2xl font-bold text-slate-900 mb-1">
+          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft-card border border-sky-100/80">
+            <h2 className="font-sans text-2xl font-bold text-ink-heading mb-1">
               {va.step2Title}
             </h2>
             <p className="text-xs text-slate-500 mb-6">
@@ -485,7 +456,7 @@ export default function VisaApplyPage() {
                   value={stayAddress}
                   onChange={(e) => setStayAddress(e.target.value)}
                   placeholder={va.addressPlaceholder}
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none focus:border-[#0f3460]"
+                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none focus:border-cobalt-bright"
                 />
                 <p className="text-[11px] text-slate-400 mt-1">
                   {va.addressHint}
@@ -503,8 +474,7 @@ export default function VisaApplyPage() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="flex-1 rounded-xl py-3 text-xs font-semibold text-white transition-opacity hover:opacity-95 shadow-md cursor-pointer flex items-center justify-center gap-2"
-                  style={{ backgroundColor: "#0f3460" }}
+                  className="flex-1 rounded-xl py-3 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer flex items-center justify-center gap-2"
                 >
                   {va.btnContinuePersonal} <ArrowRight className="h-4 w-4" />
                 </button>
@@ -515,8 +485,8 @@ export default function VisaApplyPage() {
 
         {/* ── STEP 3: Personal & Passport Information ────────────── */}
         {step === 3 && (
-          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-card border border-slate-200">
-            <h2 className="font-display text-2xl font-bold text-slate-900 mb-1">
+          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft-card border border-sky-100/80">
+            <h2 className="font-sans text-2xl font-bold text-ink-heading mb-1">
               {va.step3Title}
             </h2>
             <p className="text-xs text-slate-500 mb-6">
@@ -736,8 +706,7 @@ export default function VisaApplyPage() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="flex-1 rounded-xl py-3 text-xs font-semibold text-white transition-opacity hover:opacity-95 shadow-md cursor-pointer flex items-center justify-center gap-2"
-                  style={{ backgroundColor: "#0f3460" }}
+                  className="flex-1 rounded-xl py-3 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer flex items-center justify-center gap-2"
                 >
                   {va.btnContinueReview} <ArrowRight className="h-4 w-4" />
                 </button>
@@ -748,8 +717,8 @@ export default function VisaApplyPage() {
 
         {/* ── STEP 4: Review & Payment ───────────────────────────── */}
         {step === 4 && (
-          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-card border border-slate-200">
-            <h2 className="font-display text-2xl font-bold text-slate-900 mb-1">
+          <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft-card border border-sky-100/80">
+            <h2 className="font-sans text-2xl font-bold text-ink-heading mb-1">
               {va.step4Title}
             </h2>
             <p className="text-xs text-slate-500 mb-6">
@@ -777,7 +746,7 @@ export default function VisaApplyPage() {
                 </div>
                 <div className="flex justify-between border-b border-slate-200/60 pb-2">
                   <span className="text-slate-500">{va.summarySpeed}</span>
-                  <span className="font-bold text-[#0f3460] uppercase">{visaType} ({visaType === "urgent" ? va.timeHours : va.timeDays})</span>
+                  <span className="font-semibold text-cobalt uppercase">{visaType} ({visaType === "urgent" ? va.timeHours : va.timeDays})</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500">{va.summaryEmail}</span>
@@ -798,7 +767,7 @@ export default function VisaApplyPage() {
                 <div className="flex justify-between text-base font-bold text-slate-900 border-t border-amber-200 pt-2">
                   <span>{va.totalAmountLabel}</span>
                   <div className="text-right">
-                    <span style={{ color: "#0f3460" }}>${totalAmount}.00 USD</span>
+                    <span className="text-cobalt">${totalAmount}.00 USD</span>
                     <span className="block text-[11px] font-normal text-slate-500">
                       (~{(totalAmount * 1.7).toFixed(2)} AZN)
                     </span>
@@ -822,8 +791,7 @@ export default function VisaApplyPage() {
                   type="button"
                   onClick={handleSubmitApplication}
                   disabled={submitting}
-                  className="flex-1 rounded-xl py-3.5 text-xs font-semibold text-white transition-opacity hover:opacity-95 shadow-lg cursor-pointer flex items-center justify-center gap-2"
-                  style={{ backgroundColor: "#0f3460" }}
+                  className="flex-1 rounded-xl py-3.5 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {submitting ? (
                     <>
@@ -855,7 +823,7 @@ export default function VisaApplyPage() {
               {va.step5ConfirmedBadge}
             </span>
 
-            <h2 className="font-display text-3xl font-bold text-slate-900 mt-2 mb-2">
+            <h2 className="font-sans text-3xl font-bold text-ink-heading mt-2 mb-2">
               {va.step5Title}
             </h2>
             <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed mb-6">
@@ -864,8 +832,8 @@ export default function VisaApplyPage() {
 
             <div className="rounded-2xl p-5 bg-slate-50 border border-slate-200 max-w-sm mx-auto mb-8 text-left">
               <p className="text-[11px] text-slate-400 uppercase font-semibold">{va.refLabel}</p>
-              <p className="font-mono text-2xl font-bold text-[#0f3460] my-1">{completedRef}</p>
-              <p className="text-xs text-slate-500">
+              <p className="font-mono text-2xl font-bold text-cobalt my-1">{completedRef}</p>
+              <p className="text-xs text-ink-muted">
                 {va.refNoticePre} <b>{email}</b>. {va.refNoticePost}
               </p>
             </div>
@@ -873,8 +841,7 @@ export default function VisaApplyPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 href={`/visa/track?ref=${encodeURIComponent(completedRef || "")}&email=${encodeURIComponent(email)}`}
-                className="w-full sm:w-auto rounded-xl px-6 py-3 text-xs font-semibold text-white shadow-md transition-opacity hover:opacity-95"
-                style={{ backgroundColor: "#0f3460" }}
+                className="w-full sm:w-auto rounded-xl px-6 py-3 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors"
               >
                 {va.btnTrackLive}
               </Link>

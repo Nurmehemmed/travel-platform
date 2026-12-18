@@ -139,8 +139,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
     // Header / compact lockup (fits crisp in h-16 sticky navbars and light modals)
     return (
-      <div dir="ltr" className={`inline-flex items-center gap-2.5 shrink-0 group select-none ${inkClass} ${className}`}>
-        <div className="relative h-11 w-[58px] shrink-0 flex items-center justify-center">
+      <div dir="ltr" className={`inline-flex items-center gap-1.5 sm:gap-2.5 shrink-0 group select-none ${inkClass} ${className}`}>
+        <div className="relative h-8 w-10 sm:h-11 sm:w-[58px] shrink-0 flex items-center justify-center">
           <Image
             src={emblemSrc}
             alt={CURRENT_BRAND.logo.alt}
@@ -153,13 +153,13 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
         <div className="inline-flex flex-col">
           <div className="flex items-stretch leading-none">
-            <span className="font-body text-xl sm:text-[22px] font-light tracking-[-0.03em] pe-2 pb-0.5">
+            <span className="font-body text-[15px] sm:text-[22px] font-light tracking-[-0.03em] pe-1.5 sm:pe-2 pb-0.5">
               Aze
             </span>
             <span className={`w-px ${ruleClass} shrink-0`} aria-hidden="true" />
-            <span className="font-body text-xl sm:text-[22px] font-extrabold tracking-[-0.04em] ps-2 pb-0.5 flex items-baseline group-hover:text-accent-300 transition-colors">
+            <span className={`font-body text-[15px] sm:text-[22px] font-extrabold tracking-[-0.04em] ps-1.5 sm:ps-2 pb-0.5 flex items-baseline transition-colors ${isDarkInk ? "group-hover:text-cobalt" : "group-hover:text-accent-300"}`}>
               <span>travel24</span>
-              <span className="text-[9.5px] font-bold tracking-normal ms-0.5 opacity-90">.com</span>
+              <span className="text-[8px] sm:text-[9.5px] font-bold tracking-normal ms-0.5 opacity-90">.com</span>
             </span>
           </div>
 
@@ -213,12 +213,12 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   if (isModern) {
     return (
-      <div className={`flex shrink-0 items-center gap-2.5 group ${className}`}>
-        <div className="relative h-9 w-9 rounded-xl overflow-hidden bg-white shadow-sm border border-white/20 p-0.5 flex items-center justify-center shrink-0">
+      <div className={`flex shrink-0 items-center gap-2 sm:gap-2.5 group ${className}`}>
+        <div className="relative h-8 w-8 sm:h-9 sm:w-9 rounded-xl overflow-hidden bg-white shadow-sm border border-white/20 p-0.5 flex items-center justify-center shrink-0">
           <Image src={CURRENT_BRAND.logo.emblem} alt={CURRENT_BRAND.logo.alt} width={72} height={72} className="h-full w-full object-contain" priority />
         </div>
         <div className="flex flex-col text-start">
-          {renderWordmark(`text-xl tracking-[0.07em] leading-none ${isDarkInk ? "text-brand-800" : "text-white"} group-hover:text-accent-300 transition-colors`)}
+          {renderWordmark(`text-[15px] sm:text-xl tracking-[0.02em] sm:tracking-[0.07em] leading-none ${isDarkInk ? "text-brand-800 group-hover:text-cobalt" : "text-white group-hover:text-accent-300"} transition-colors`)}
           {showTagline && (
             <span className="text-[8px] sm:text-[8.5px] font-bold tracking-[0.22em] uppercase text-accent-400 leading-tight mt-0.5 whitespace-nowrap">
               {CURRENT_BRAND.subMark}

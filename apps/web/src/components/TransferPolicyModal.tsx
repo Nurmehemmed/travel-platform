@@ -90,18 +90,18 @@ export function TransferPolicyModal({
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 md:p-6 bg-slate-950/70 backdrop-blur-sm">
-      <div className="relative flex flex-col w-full max-w-3xl h-[90vh] max-h-[720px] rounded-2xl bg-white shadow-2xl border border-sky-100 overflow-hidden">
+      <div className="relative flex flex-col w-full max-w-3xl h-[90vh] max-h-[720px] rounded-2xl bg-white shadow-search-bar border border-sky-100 overflow-hidden">
         {/* ═══════════════════════════════════════════════════════ MODAL HEADER */}
-        <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0f3460] to-[#1a4478] text-white shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 bg-wash-sky text-ink-heading border-b border-sky-100 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/25 border border-sky-300/30 text-sky-200">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cobalt text-white">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-sm sm:text-base font-bold tracking-tight">
+              <h3 className="text-sm sm:text-base font-semibold tracking-tight text-ink-heading">
                 {pol.modalTitle}
               </h3>
-              <p className="text-[11px] text-sky-100/80 line-clamp-1">
+              <p className="text-[11px] text-ink-muted line-clamp-1">
                 {pol.modalSubtitle}
               </p>
             </div>
@@ -111,7 +111,7 @@ export function TransferPolicyModal({
             type="button"
             onClick={onClose}
             aria-label="Close Policy Modal"
-            className="rounded-full p-1.5 text-sky-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="rounded-full p-1.5 bg-white text-ink-muted hover:text-ink-heading transition-colors cursor-pointer shadow-2xs"
           >
             <X className="h-5 w-5" />
           </button>
@@ -195,7 +195,7 @@ export function TransferPolicyModal({
             <button
               type="button"
               onClick={handleAccept}
-              className="w-full sm:w-auto rounded-xl bg-sky-600 hover:bg-sky-700 text-white px-5 py-2 text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="w-full sm:w-auto rounded-xl bg-cobalt-bright hover:bg-cobalt text-white px-5 py-2 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Check className="h-4 w-4 stroke-[2.5]" />
               <span>{pol.btnAcceptAndClose}</span>

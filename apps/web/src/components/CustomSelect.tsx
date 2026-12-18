@@ -362,7 +362,7 @@ export function CustomSelect({
                         onClick={() => handleSelect(opt.value)}
                         className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
                           isSelected
-                            ? "bg-[#0f3460] text-white font-semibold shadow-sm"
+                            ? "bg-cobalt text-white font-semibold shadow-sm"
                             : "text-slate-700 hover:bg-sky-50/70 hover:text-slate-900"
                         }`}
                       >

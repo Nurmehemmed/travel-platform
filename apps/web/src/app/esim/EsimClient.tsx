@@ -23,9 +23,8 @@ import {
 import { useLanguage, LanguageCode } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { useSiteSettings } from "@/lib/settings-context";
-import { LanguageSelector } from "@/components/LanguageSelector";
-import { CurrencySelector } from "@/components/CurrencySelector";
-import { BrandLogo } from "@/components/BrandLogo";
+import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { CURRENT_BRAND } from "@/lib/brand";
 import { ESIM_PLANS, EsimPlan, getLocalizedPlanName, getLocalizedPlanDesc } from "@/lib/esim-plans";
 import { ESIM_PAGE_TRANSLATIONS } from "@/lib/i18n/pages/esim-i18n";
@@ -151,61 +150,51 @@ Please send me the QR code activation details.`;
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(lpaCode)}`;
 
   return (
-    <div className="min-h-screen bg-surface-sky text-slate-900 pb-20">
+    <div className="min-h-screen bg-white text-ink-primary">
       {/* ── Navbar ── */}
-      <header className="sticky top-0 z-50 bg-brand-800/95 backdrop-blur-xl shadow-lg border-b border-white/10">
-        <div className="container-section flex h-16 items-center justify-between gap-3">
-          <Link href="/" className="flex shrink-0 items-center" aria-label={`${CURRENT_BRAND.name} — Home`}>
-            <BrandLogo variant="header" />
-          </Link>
+      <SubpageNavbar
+        rightSlot={
+          <a
+            href={`https://wa.me/${settings?.contact?.whatsappClean || "994551003146"}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I need assistance with an Azerbaijan Tourist eSIM.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-sun hover:bg-sun-hover text-brand-950 transition-colors"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            <span>{tEsim.navHelp}</span>
+          </a>
+        }
+      />
 
-          <div className="flex items-center gap-2">
-            <LanguageSelector variant="dark" />
-            <CurrencySelector variant="dark" />
-            <a
-              href={`https://wa.me/${settings?.contact?.whatsappClean || "994551003146"}?text=${encodeURIComponent(`Hello ${CURRENT_BRAND.name}! I need assistance with an Azerbaijan Tourist eSIM.`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold bg-amber-500 text-[#061225] hover:opacity-90 transition-opacity"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>{tEsim.navHelp}</span>
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* ── Hero Section ── */}
-      <section className="bg-brand-800 text-white py-14 sm:py-20 border-b border-white/10">
-        <div className="container-section text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold bg-purple-400/20 text-purple-200 border border-purple-400/30 mb-4">
-            <Wifi className="h-3.5 w-3.5 text-purple-300" />
+      {/* ── Airy Sunlit Hero Section ── */}
+      <section className="bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot py-14 sm:py-20 pb-20 sm:pb-24">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold bg-white/80 text-cobalt mb-4">
+            <Wifi className="h-3.5 w-3.5 text-cobalt" />
             <span>{tEsim.heroBadge}</span>
           </span>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+          <h1 className="font-sans text-3xl sm:text-5xl font-semibold tracking-tight text-ink-heading leading-tight">
             {tEsim.heroTitle1}{" "}
-            <span className="text-accent-400">
-              {tEsim.heroTitle2}
-            </span>
+            <span className="text-cobalt">{tEsim.heroTitle2}</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-200 mt-4 max-w-xl mx-auto leading-relaxed font-normal">
+          <p className="text-sm sm:text-base text-ink-primary/80 mt-4 max-w-xl mx-auto leading-relaxed">
             {tEsim.heroSubtitle}
           </p>
 
           {/* Value Badges */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-white/90 font-medium">
-            <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1.5 border border-white/15">
-              <Zap className="h-3.5 w-3.5 text-amber-400" />
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs text-ink-heading font-medium">
+            <div className="flex items-center gap-1.5 bg-white/85 rounded-full px-4 py-2 shadow-2xs">
+              <Zap className="h-3.5 w-3.5 text-sun-warm" />
               <span>{tEsim.feature1Title}</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1.5 border border-white/15">
-              <Globe2 className="h-3.5 w-3.5 text-sky-400" />
+            <div className="flex items-center gap-1.5 bg-white/85 rounded-full px-4 py-2 shadow-2xs">
+              <Globe2 className="h-3.5 w-3.5 text-cobalt" />
               <span>{tEsim.feature3Title}</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-3.5 py-1.5 border border-white/15">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+            <div className="flex items-center gap-1.5 bg-white/85 rounded-full px-4 py-2 shadow-2xs">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
               <span>{tEsim.feature2Title}</span>
             </div>
           </div>
@@ -223,7 +212,7 @@ Please send me the QR code activation details.`;
             </div>
 
             <div>
-              <h2 className="font-display text-2xl sm:text-4xl font-black text-slate-900">
+              <h2 className="font-sans text-2xl sm:text-4xl font-black text-slate-900">
                 {tEsim.paySuccessTitle}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-md mx-auto">
@@ -318,15 +307,15 @@ Please send me the QR code activation details.`;
         )}
 
         {/* ── Plan Selection Grid ── */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-sky-100">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-search-bar border border-sky-100">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-[11px] font-black uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full border border-purple-200">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-cobalt bg-wash-sky px-3.5 py-1 rounded-full">
               1. {tEsim.selectPlanHeading}
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+            <h2 className="font-sans text-2xl sm:text-3xl font-semibold text-ink-heading mt-3">
               {tEsim.selectPlanSubtitle}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm text-ink-muted mt-1.5">
               {tEsim.feature3Desc}
             </p>
           </div>
@@ -343,28 +332,28 @@ Please send me the QR code activation details.`;
                   onClick={() => setSelectedPlanId(plan.id)}
                   className={`relative rounded-2xl p-5 border transition-all cursor-pointer flex flex-col justify-between ${
                     isSelected
-                      ? "bg-purple-50/70 border-purple-500 shadow-md ring-2 ring-purple-400/30"
-                      : "bg-white border-slate-200 hover:border-slate-300"
+                      ? "bg-wash-sky border-cobalt shadow-soft-card ring-2 ring-cobalt/20"
+                      : "bg-white border-slate-100 hover:border-cobalt/40 shadow-2xs"
                   }`}
                 >
                   {plan.popular && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider bg-purple-600 text-white shadow-sm">
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-cobalt text-white shadow-2xs">
                       {tEsim.mostPopular}
                     </span>
                   )}
                   {plan.bestValue && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider bg-amber-500 text-[#061225] shadow-sm">
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-sun text-brand-950 shadow-2xs">
                       {tEsim.bestValue}
                     </span>
                   )}
 
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-bold text-purple-900 uppercase tracking-wider">
+                      <span className="text-xs font-semibold text-cobalt uppercase tracking-wider">
                         {plan.durationDays} {tEsim.planDuration}
                       </span>
                       {isSelected ? (
-                        <div className="h-5 w-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-xs font-bold">
+                        <div className="h-5 w-5 rounded-full bg-cobalt text-white flex items-center justify-center text-xs font-bold">
                           ✓
                         </div>
                       ) : (
@@ -373,26 +362,26 @@ Please send me the QR code activation details.`;
                     </div>
 
                     <div className="flex items-baseline gap-1 my-2">
-                      <span className="text-3xl font-black text-slate-900">{plan.dataGb} GB</span>
-                      <span className="text-xs text-slate-500 font-semibold">{tEsim.planSpeed}</span>
+                      <span className="text-3xl font-bold text-ink-heading">{plan.dataGb} GB</span>
+                      <span className="text-xs text-ink-muted font-medium">{tEsim.planSpeed}</span>
                     </div>
 
-                    <h4 className="font-bold text-slate-800 text-xs mb-1">{name}</h4>
-                    <p className="text-[11px] text-slate-600 leading-tight mb-4">
+                    <h4 className="font-semibold text-ink-heading text-xs mb-1">{name}</h4>
+                    <p className="text-[11px] text-ink-muted leading-tight mb-4">
                       {desc}
                     </p>
                   </div>
 
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                     <div>
-                      <span className="text-lg font-black text-purple-900">
+                      <span className="text-lg font-bold text-ink-heading">
                         ${plan.priceUsd}
                       </span>
-                      <span className="text-[10px] text-slate-400 block">
+                      <span className="text-[10px] text-ink-muted block">
                         ~{Math.round(plan.priceUsd * 1.7)} AZN
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold text-purple-700 bg-purple-100/80 px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-semibold text-cobalt bg-wash-input px-2 py-0.5 rounded-md">
                       {tEsim.planDelivery}
                     </span>
                   </div>
@@ -402,16 +391,16 @@ Please send me the QR code activation details.`;
           </div>
 
           {/* ── Order Form With Payriff Gateway Link ── */}
-          <div className="mt-10 pt-8 border-t border-slate-200">
+          <div className="mt-10 pt-8 border-t border-slate-100">
             <form onSubmit={handleProceedToPayriff} className="space-y-6 max-w-3xl mx-auto">
               <div className="text-center mb-4">
-                <span className="text-[11px] font-black uppercase tracking-wider text-purple-700 bg-purple-100 px-3 py-1 rounded-full border border-purple-200">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-cobalt bg-wash-sky px-3.5 py-1 rounded-full">
                   2. {tEsim.orderFormTitle}
                 </span>
-                <h3 className="font-display text-xl font-bold text-slate-900 mt-2">
-                  {planDisplayName} <span className="text-purple-700 font-extrabold">(${selectedPlan.priceUsd} USD)</span>
+                <h3 className="font-sans text-xl font-semibold text-ink-heading mt-3">
+                  {planDisplayName} <span className="text-cobalt font-bold">(${selectedPlan.priceUsd} USD)</span>
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   {tEsim.orderFormSubtitle}
                 </p>
               </div>
@@ -493,7 +482,7 @@ Please send me the QR code activation details.`;
                   <button
                     type="submit"
                     disabled={submittingOrder}
-                    className="w-full sm:w-auto rounded-xl px-6 py-3 text-xs font-bold text-white bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 whitespace-nowrap transition-all"
+                    className="w-full sm:w-auto rounded-xl px-6 py-3 text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 whitespace-nowrap transition-colors"
                   >
                     {submittingOrder ? (
                       <>
@@ -502,7 +491,7 @@ Please send me the QR code activation details.`;
                       </>
                     ) : (
                       <>
-                        <CreditCard className="h-4 w-4 text-cyan-200" />
+                        <CreditCard className="h-4 w-4" />
                         <span>{tEsim.btnPayriff} (${selectedPlan.priceUsd} USD) &rarr;</span>
                       </>
                     )}
@@ -519,7 +508,7 @@ Please send me the QR code activation details.`;
             <span className="text-[11px] font-black uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full border border-sky-200">
               {tEsim.qrInstructionsHeading}
             </span>
-            <h2 className="font-display text-2xl font-bold text-slate-900 mt-2">
+            <h2 className="font-sans text-2xl font-bold text-slate-900 mt-2">
               {tEsim.heroTitle1} {tEsim.heroTitle2}
             </h2>
           </div>
@@ -564,7 +553,7 @@ Please send me the QR code activation details.`;
               <span className="text-[11px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-200">
                 {tEsim.compatibleTitle}
               </span>
-              <h2 className="font-display text-2xl font-bold text-slate-900 mt-2">
+              <h2 className="font-sans text-2xl font-bold text-slate-900 mt-2">
                 {tEsim.compatibleSubtitle}
               </h2>
             </div>
@@ -603,7 +592,7 @@ Please send me the QR code activation details.`;
         {/* ── FAQ Section ── */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100">
           <div className="text-center max-w-xl mx-auto mb-6">
-            <h2 className="font-display text-2xl font-bold text-slate-900">
+            <h2 className="font-sans text-2xl font-bold text-slate-900">
               {tEsim.faqTitle}
             </h2>
             <p className="text-xs text-slate-500 mt-1">
@@ -642,6 +631,10 @@ Please send me the QR code activation details.`;
           </div>
         </div>
       </main>
+
+      <div className="mt-16">
+        <HomeFooter />
+      </div>
     </div>
   );
 }

@@ -74,7 +74,7 @@ export function LanguageSelector({
 
       {isOpen && (
         <div
-          className="absolute end-0 top-full mt-2 w-48 max-w-[calc(100vw-2rem)] rounded-2xl p-1.5 shadow-2xl z-50 border bg-[#f0f9ff] border-sky-100"
+          className="absolute end-0 top-full mt-2 w-48 max-w-[calc(100vw-2rem)] rounded-2xl p-1.5 shadow-2xl z-50 border bg-white border-sky-100"
           style={{
             backgroundColor: "#f0f9ff",
             border: "1px solid #e0f2fe",
