@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
-import { ShieldCheck, Cookie, X } from "lucide-react";
+import { Cookie, X } from "lucide-react";
 
 interface CookieDictionary {
   title: string;
@@ -111,53 +112,56 @@ export function CookieConsent() {
   return (
     <div
       dir={isRtl ? "rtl" : "ltr"}
-      className="fixed bottom-4 start-4 end-4 sm:start-auto sm:end-6 sm:max-w-md z-50 animate-fade-in"
+      className="fixed bottom-3 start-3 end-16 sm:bottom-3 sm:start-6 sm:end-auto sm:max-w-md z-50 animate-fade-in"
     >
-      <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-100 p-5 shadow-search-bar text-ink-primary">
-        <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-wash-sky flex items-center justify-center shrink-0 text-cobalt">
-            <Cookie className="w-5 h-5" />
-          </div>
+      <div className="flex items-center gap-2 sm:gap-3 rounded-full bg-white border border-slate-200 ps-3 pe-2 py-1.5 sm:py-2 shadow-search-bar text-ink-primary">
+        <div className="hidden sm:flex h-6 w-6 rounded-full bg-wash-sky items-center justify-center shrink-0 text-cobalt">
+          <Cookie className="w-3.5 h-3.5" />
+        </div>
 
-          <div className="flex-1 pe-4">
-            <div className="flex items-center gap-2 mb-1">
-              <h4 className="text-sm font-semibold text-ink-heading">{t.title}</h4>
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            </div>
-            <p className="text-xs text-ink-muted leading-relaxed">{t.description}</p>
-          </div>
+        <p className="flex-1 min-w-0 text-[11px] sm:text-xs text-ink-muted whitespace-nowrap">
+          <span>
+            {language === "AZ"
+              ? "Kukilərdən istifadə edirik"
+              : language === "RU"
+              ? "Мы используем cookie"
+              : language === "AR"
+              ? "نستخدم ملفات تعريف الارتباط"
+              : language === "FR"
+              ? "Cookies utilisés"
+              : language === "DE"
+              ? "Wir nutzen Cookies"
+              : "Cookies help improve your stay"}
+          </span>
+          <span className="mx-1.5 text-slate-300">·</span>
+          <Link href="/terms" className="text-cobalt hover:underline font-medium">
+            {language === "AZ"
+              ? "Qaydalar"
+              : language === "RU"
+              ? "Правила"
+              : language === "AR"
+              ? "الخصوصية"
+              : "Policy"}
+          </Link>
+        </p>
 
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => handleConsent("all")}
+            className="px-3 py-1 rounded-full text-[11px] font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer whitespace-nowrap"
+          >
+            {t.acceptAll}
+          </button>
           <button
             type="button"
             onClick={() => handleConsent("essential")}
-            className="text-ink-muted hover:text-ink-heading transition-colors p-1 cursor-pointer"
-            aria-label="Dismiss cookie notice"
+            className="text-ink-muted hover:text-ink-heading transition-colors p-1 rounded-full hover:bg-slate-100 cursor-pointer"
+            aria-label={t.essentialOnly}
+            title={t.essentialOnly}
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
-        </div>
-
-        <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] text-ink-muted hover:text-cobalt underline cursor-pointer">
-            {t.learnMore}
-          </span>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => handleConsent("essential")}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium text-ink-primary bg-wash-input hover:bg-wash-sky transition-colors cursor-pointer"
-            >
-              {t.essentialOnly}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleConsent("all")}
-              className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-cobalt-bright hover:bg-cobalt transition-colors cursor-pointer"
-            >
-              {t.acceptAll}
-            </button>
-          </div>
         </div>
       </div>
     </div>

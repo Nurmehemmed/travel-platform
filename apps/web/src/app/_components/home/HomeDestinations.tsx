@@ -50,7 +50,7 @@ export const HomeDestinations: React.FC = () => {
     {
       slug: "gobustan",
       name: t.destinations.gobustanName || "Gobustan",
-      image: "https://images.unsplash.com/photo-1519181245277-cffeb31da2e3?w=800&q=80",
+      image: "/images/maiden-tower.jpg",
     },
     {
       slug: "shahdag",
@@ -74,7 +74,7 @@ export const HomeDestinations: React.FC = () => {
           : language === "AR"
           ? "أبشيرون"
           : "Absheron",
-      image: "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
+      image: "/images/baku-skyline.jpg",
     },
     {
       slug: "naftalan",
@@ -86,12 +86,12 @@ export const HomeDestinations: React.FC = () => {
           : language === "AR"
           ? "نفطالان"
           : "Naftalan",
-      image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80",
+      image: "/images/baku-old-city.jpg",
     },
   ];
 
   return (
-    <section id="destinations" className="py-20 lg:py-28 bg-white overflow-x-clip">
+    <section id="destinations" className="py-16 lg:py-20 bg-white overflow-x-clip">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 text-center mb-12">
         <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-wide text-ink-heading uppercase">
           {heading}

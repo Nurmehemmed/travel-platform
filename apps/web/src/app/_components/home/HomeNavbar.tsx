@@ -15,6 +15,7 @@ import {
   Wifi,
   HeartPulse,
   Briefcase,
+  User,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { LanguageSelector } from "@/components/LanguageSelector";
@@ -421,30 +422,20 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
               )}
             </div>
           ) : authChecking ? (
-            <div className="hidden sm:block h-8 w-20 rounded-full bg-white/50 animate-pulse shrink-0" />
+            <div className="hidden sm:block h-9 w-9 rounded-full bg-white/50 animate-pulse shrink-0" />
           ) : (
-            <div className="hidden sm:flex items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode("login");
-                  setIsAuthOpen(true);
-                }}
-                className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {t.nav.signIn}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode("signup");
-                  setIsAuthOpen(true);
-                }}
-                className="rounded-lg border border-ink-primary/25 bg-white/70 hover:bg-white hover:border-cobalt text-ink-heading hover:text-cobalt px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {signUpLabel}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMode("login");
+                setIsAuthOpen(true);
+              }}
+              aria-label={t.nav.signIn}
+              title={t.nav.signIn}
+              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white/75 hover:bg-white hover:border-cobalt/40 text-ink-primary hover:text-cobalt transition-colors cursor-pointer shrink-0"
+            >
+              <User className="h-4 w-4" />
+            </button>
           )}
 
           <div className="flex items-center gap-1.5">

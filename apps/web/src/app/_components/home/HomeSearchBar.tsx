@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, MapPin, Compass, Car, Users, FileCheck2, Sparkles, X, ArrowRight } from "lucide-react";
+import { Search, MapPin, Car, Users, FileCheck2, Sparkles, X, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { SERVICE_FLAGS } from "@/lib/service-flags";
 
@@ -140,7 +140,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
           ? "التوصيل"
           : language === "DE"
           ? "Transfer"
-          : "Airport Transfer",
+          : "Transfer",
     },
     {
       id: "services",
@@ -206,10 +206,10 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
       : "CONTINUE";
 
   return (
-    <div className="relative z-20 -mt-14 sm:-mt-16 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-5xl rounded-2xl bg-white p-5 sm:p-6 shadow-search-bar border border-sky-100/80">
-        {/* Top Row: Compact Category Switcher */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-4">
+    <div className="relative z-20 -mt-9 sm:-mt-12 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-4xl rounded-2xl bg-white p-3.5 sm:p-5 shadow-search-bar border border-sky-100/80">
+        {/* Top Row: Compact Single-Row Category Switcher */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 mb-3 sm:mb-3.5 overflow-x-auto no-scrollbar">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -217,7 +217,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer border ${
+                className={`px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer border whitespace-nowrap shrink-0 ${
                   isActive
                     ? "bg-cobalt text-white border-cobalt shadow-sm"
                     : "bg-white text-ink-primary border-slate-200 hover:border-cobalt/40 hover:text-cobalt"
@@ -235,86 +235,52 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
           className="flex flex-col md:flex-row items-stretch rounded-xl bg-wash-input overflow-hidden border border-sky-100/70"
         >
           {activeTab === "tours" && (
-            <>
-              <div className="flex flex-1 items-center gap-3 px-4 py-3.5 min-w-0">
-                <MapPin className="h-4 w-4 text-cobalt shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <label
-                    htmlFor="home-tour-search"
-                    className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted"
-                  >
-                    {language === "AZ"
-                      ? "Gediləcək yer"
-                      : language === "RU"
-                      ? "Направление"
-                      : language === "AR"
-                      ? "الوجهة"
-                      : "Destination"}
-                  </label>
-                  <div className="flex items-center gap-2">
-                    <input
-                      id="home-tour-search"
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder={
-                        language === "AZ"
-                          ? "Bakı, Şəki, Qobustan, Qəbələ..."
-                          : language === "RU"
-                          ? "Баку, Шеки, Гобустан, Габала..."
-                          : language === "AR"
-                          ? "باكو، شيكي، غوبوستان، غابالا..."
-                          : "Baku, Sheki, Gobustan, Gabala..."
-                      }
-                      aria-label={t.search.placeholder}
-                      className="w-full bg-transparent text-sm font-medium text-ink-heading placeholder:text-ink-muted/70 focus:outline-none"
-                    />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setSearchQuery("")}
-                        aria-label="Clear search"
-                        className="text-ink-muted hover:text-ink-heading p-0.5 cursor-pointer"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    )}
-                  </div>
+            <div className="flex flex-1 items-center gap-3 px-4 py-3 sm:py-3.5 min-w-0">
+              <MapPin className="h-4 w-4 text-cobalt shrink-0" />
+              <div className="flex-1 min-w-0">
+                <label
+                  htmlFor="home-tour-search"
+                  className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted"
+                >
+                  {language === "AZ"
+                    ? "Gediləcək yer"
+                    : language === "RU"
+                    ? "Направление"
+                    : language === "AR"
+                    ? "الوجهة"
+                    : "Destination"}
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    id="home-tour-search"
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={
+                      language === "AZ"
+                        ? "Bakı, Şəki, Qobustan, Qəbələ..."
+                        : language === "RU"
+                        ? "Баку, Шеки, Гобустан, Габала..."
+                        : language === "AR"
+                        ? "باكو، شيكي، غوبوستان، غابالا..."
+                        : "Baku, Sheki, Gobustan, Gabala..."
+                    }
+                    aria-label={t.search.placeholder}
+                    className="w-full bg-transparent text-sm font-medium text-ink-heading placeholder:text-ink-muted/70 focus:outline-none"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      aria-label="Clear search"
+                      className="text-ink-muted hover:text-ink-heading p-0.5 cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
-
-              <div className="hidden md:block w-px bg-slate-200/80 my-3" aria-hidden="true" />
-
-              <div className="flex items-center gap-3 px-4 py-3.5 md:w-64 border-t md:border-t-0 border-slate-200/70">
-                <Compass className="h-4 w-4 text-cobalt shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <label
-                    htmlFor="home-tour-category"
-                    className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted"
-                  >
-                    {language === "AZ"
-                      ? "Tur növü"
-                      : language === "RU"
-                      ? "Формат"
-                      : language === "AR"
-                      ? "نوع الجولة"
-                      : "Tour Style"}
-                  </label>
-                  <select
-                    id="home-tour-category"
-                    value={activeFilter === "Saved" ? "All" : activeFilter}
-                    onChange={(e) => setActiveFilter?.(e.target.value)}
-                    className="w-full bg-transparent text-sm font-medium text-ink-heading focus:outline-none cursor-pointer"
-                  >
-                    <option value="All">{t.search.filterAll}</option>
-                    <option value="City">{t.search.filterCity}</option>
-                    <option value="Day Trip">{t.search.filterDayTrip}</option>
-                    <option value="Overnight">{t.search.filterOvernight}</option>
-                    <option value="Adventure">{t.search.filterAdventure}</option>
-                  </select>
-                </div>
-              </div>
-            </>
+            </div>
           )}
 
           {activeTab === "transfer" && (

@@ -1,10 +1,9 @@
 "use client";
 
 import React from "react";
-import { FileCheck2, Car, Compass, Headset, Award } from "lucide-react";
+import { Compass, Headset, Award } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { CURRENT_BRAND } from "@/lib/brand";
-import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 export const HomeWhyUs: React.FC = () => {
   const { language, t } = useLanguage();
@@ -23,55 +22,12 @@ export const HomeWhyUs: React.FC = () => {
       : "WHY";
 
   const pillars = [
-    ...(SERVICE_FLAGS.visa
-      ? [
-          {
-            icon: FileCheck2,
-            title:
-              language === "AZ"
-                ? "Rəsmi ASAN e-Viza"
-                : language === "RU"
-                ? "Официальная e-Visa"
-                : language === "AR"
-                ? "شريك ASAN الرسمي"
-                : "Official ASAN e-Visa",
-            desc:
-              language === "AZ"
-                ? "95+ ölkə üçün 3 saatlıq təcili və standart rəsmi viza dəstəyi."
-                : language === "RU"
-                ? "Официальная электронная виза за 3 часа или 3 рабочих дня онлайн."
-                : language === "AR"
-                ? "تأشيرة إلكترونية رسمية خلال 3 ساعات أو 3 أيام عمل بسهولة."
-                : "Fast 3-hour urgent or 3-day standard electronic visa support for 95+ countries.",
-          },
-        ]
-      : [
-          {
-            icon: Car,
-            title:
-              language === "AZ"
-                ? "24/7 Transfer & eSIM"
-                : language === "RU"
-                ? "Трансферы и eSIM 4G/5G"
-                : language === "AR"
-                ? "التوصيل وeSIM الفوري"
-                : "Airport Transfers & eSIM",
-            desc:
-              language === "AZ"
-                ? "GYD hava limanından qarşılama və ani QR kodlu 4G/5G mobil internet."
-                : language === "RU"
-                ? "Встреча в аэропорту Баку 24/7 и мгновенный 4G/5G интернет по QR."
-                : language === "AR"
-                ? "استقبال خاص في مطار باكو مع شريحة إنترنت eSIM جاهزة فور الوصول."
-                : "24/7 GYD private airport pickups paired with instant 4G/5G QR eSIM connectivity.",
-          },
-        ]),
     {
       icon: Compass,
       title: t.whyUs.feature1Title || "25+ Years Local DMC",
       desc:
         t.whyUs.feature1Desc ||
-        "Licensed Baku specialists curating private & small-group Silk Road itineraries.",
+        "Licensed Baku specialists curating private & small-group routes across Azerbaijan.",
     },
     {
       icon: Headset,
@@ -104,12 +60,12 @@ export const HomeWhyUs: React.FC = () => {
           : "4.9★ Verified Rating",
       desc:
         language === "AZ"
-          ? "2,400+ məmnun səyahətçi, şəffaf qiymətlər və 24 saat pulsuz ləğv."
+          ? "500+ beşulduzlu rəy, şəffaf qiymətlər və 24 saat pulsuz ləğv."
           : language === "RU"
-          ? "Более 2400 отзывов, честные цены и бесплатная отмена за 24 часа."
+          ? "Более 500 отзывов 5★, честные цены и бесплатная отмена за 24 часа."
           : language === "AR"
-          ? "أكثر من 2400 مسافر سعيد مع أسعار شفافة وإلغاء مجاني قبل 24 ساعة."
-          : "Trusted by 2,400+ travelers with transparent pricing and free 24h cancellation.",
+          ? "أكثر من 500 تقييم 5★ مع أسعار شفافة وإلغاء مجاني قبل 24 ساعة."
+          : "500+ verified 5-star reviews with transparent pricing and free 24h cancellation.",
     },
   ];
 
@@ -125,8 +81,8 @@ export const HomeWhyUs: React.FC = () => {
 
       {/* Full-bleed soft ice-blue band */}
       <div className="bg-wash-sky py-16 sm:py-20">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
             {pillars.map((item) => {
               const Icon = item.icon;
               return (

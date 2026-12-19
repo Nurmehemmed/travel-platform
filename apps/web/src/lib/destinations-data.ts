@@ -33,7 +33,7 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
     heroImage: "/images/baku-maiden-tower-wide.jpg",
     gallery: [
       "/images/baku-maiden-tower-wide.jpg",
-      "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80",
+      "/images/baku-skyline.jpg",
       "https://images.unsplash.com/photo-1601132359864-c974e79890ac?w=1200&q=80",
     ],
     distanceFromBaku: "Capital City (0 km)",
@@ -53,7 +53,7 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
       {
         title: "Heydar Aliyev Cultural Center",
         desc: "Pritzker-prize winning futuristic masterpiece designed by legendary architect Zaha Hadid.",
-        image: "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80",
+        image: "/images/baku-skyline.jpg",
       },
       {
         title: "Flame Towers & Highland Park",
@@ -63,7 +63,7 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
       {
         title: "Caspian Seafront Boulevard & Little Venice",
         desc: "Miles of coastal parks, palm trees, shopping malls, and Venetian-style water gondola canals.",
-        image: "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
+        image: "/images/maiden-tower.jpg",
       },
     ],
     culinarySpecialties: [
@@ -104,12 +104,12 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
       {
         title: "Upper Caravanserai (Yuxari Karvansaray)",
         desc: "Massive 18th-century stone inn with vaulted archways and an authentic stone courtyard.",
-        image: "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
+        image: "/images/maiden-tower.jpg",
       },
       {
         title: "Kish Caucasian Albanian Church",
         desc: "Ancient 1st-century stone church standing in an idyllic alpine village above Sheki.",
-        image: "https://images.unsplash.com/photo-1519181245277-cffeb31da2e3?w=800&q=80",
+        image: "/images/baku-maiden-tower-wide.jpg",
       },
     ],
     culinarySpecialties: [
@@ -153,7 +153,7 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
       {
         title: "Lahij Medieval Artisan Village",
         desc: "Canyon-perched village famous for centuries-old cobblestones, suspension bridge, and coppersmith masters.",
-        image: "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
+        image: "/images/maiden-tower.jpg",
       },
     ],
     culinarySpecialties: [
@@ -170,10 +170,10 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
     slug: "gobustan",
     name: "Gobustan",
     subtitle: "Active Mud Volcanoes & 40,000-Year Prehistoric Art",
-    heroImage: "https://images.unsplash.com/photo-1519181245277-cffeb31da2e3?w=1200&q=80",
+    heroImage: "/images/baku-maiden-tower-wide.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1519181245277-cffeb31da2e3?w=1200&q=80",
-      "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+      "/images/baku-maiden-tower-wide.jpg",
+      "/images/maiden-tower.jpg",
     ],
     distanceFromBaku: "65 km (approx. 1 hour drive)",
     elevation: "100m – 300m",
@@ -187,12 +187,12 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
       {
         title: "Bubbling Mud Volcano Plateau",
         desc: "Thrill ride in Soviet 4x4s to watch cold, mineral-rich mud erupt in lunar cones.",
-        image: "https://images.unsplash.com/photo-1519181245277-cffeb31da2e3?w=800&q=80",
+        image: "/images/baku-maiden-tower-wide.jpg",
       },
       {
         title: "Gobustan UNESCO Petroglyph Museum",
         desc: "State-of-the-art interactive 3D museum followed by open-air canyon rock art walks.",
-        image: "https://images.unsplash.com/photo-1519181245277-cffeb31da2e3?w=800&q=80",
+        image: "/images/baku-maiden-tower-wide.jpg",
       },
     ],
     culinarySpecialties: [
@@ -208,9 +208,9 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
     slug: "absheron",
     name: "Absheron Peninsula",
     subtitle: "Land of Eternal Fire, Zoroastrian Temples & Coastal Castles",
-    heroImage: "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+    heroImage: "/images/maiden-tower.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+      "/images/maiden-tower.jpg",
       "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=1200&q=80",
     ],
     distanceFromBaku: "25 km (approx. 35 mins drive)",
@@ -225,12 +225,12 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
       {
         title: "Yanar Dag (Burning Mountain)",
         desc: "Natural gas hillside that has burned continuously day and night without extinguishing.",
-        image: "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
+        image: "/images/maiden-tower.jpg",
       },
       {
         title: "Ateshgah Fire Temple",
         desc: "17th-century castle-like pilgrimage shrine built over natural gas vents in Surakhani.",
-        image: "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
+        image: "/images/maiden-tower.jpg",
       },
     ],
     culinarySpecialties: [
@@ -245,9 +245,9 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
     slug: "shahdag",
     name: "Shahdag Mountain Resort",
     subtitle: "Premier Alpine Skiing, Luxury Spa & Greater Caucasus Summits",
-    heroImage: "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+    heroImage: "/images/maiden-tower.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+      "/images/maiden-tower.jpg",
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80",
     ],
     distanceFromBaku: "215 km (approx. 3 hours drive via modern highway)",
@@ -262,7 +262,7 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
       {
         title: "Shahdag Ski & Snowboard Slopes",
         desc: "Modern Austrian-designed ski lifts, snowmaking systems, and runs ranging from beginner to FIS Black.",
-        image: "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
+        image: "/images/maiden-tower.jpg",
       },
       {
         title: "Shahdag Mountain Coaster",
@@ -282,9 +282,9 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
     slug: "naftalan",
     name: "Naftalan",
     subtitle: "World's Only Therapeutic Petroleum Thermal Spa",
-    heroImage: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&q=80",
+    heroImage: "/images/baku-old-city.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&q=80",
+      "/images/baku-old-city.jpg",
     ],
     distanceFromBaku: "330 km (approx. 4.5 hours drive or high-speed rail to Ganja)",
     elevation: "225m",
@@ -298,7 +298,7 @@ export const DESTINATIONS_CATALOG: DestinationDetailData[] = [
       {
         title: "Therapeutic Naftalan Oil Bath Experience",
         desc: "Warm crude petroleum immersion that stimulates circulation and relieves joint pain.",
-        image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80",
+        image: "/images/baku-old-city.jpg",
       },
     ],
     culinarySpecialties: [

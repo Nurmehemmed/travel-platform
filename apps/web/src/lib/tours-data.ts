@@ -66,9 +66,9 @@ export const TOURS_CATALOG: TourDetailData[] = [
     heroImage: "/images/baku-maiden-tower-wide.jpg",
     gallery: [
       "/images/baku-maiden-tower-wide.jpg",
-      "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+      "/images/maiden-tower.jpg",
       "https://images.unsplash.com/photo-1601132359864-c974e79890ac?w=1200&q=80",
-      "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80",
+      "/images/baku-skyline.jpg",
     ],
     highlights: [
       "Climb the 12th-century Maiden Tower for 360° views of Baku Bay",
@@ -162,9 +162,9 @@ export const TOURS_CATALOG: TourDetailData[] = [
     badgeColor: "bg-brand-800 text-white",
     difficulty: "Easy",
     category: "Day Trip",
-    heroImage: "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+    heroImage: "/images/maiden-tower.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+      "/images/maiden-tower.jpg",
       "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=1200&q=80",
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80",
     ],
@@ -258,7 +258,7 @@ export const TOURS_CATALOG: TourDetailData[] = [
     gallery: [
       "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80",
-      "https://images.unsplash.com/photo-1519181245277-cffeb31da2e3?w=1200&q=80",
+      "/images/baku-maiden-tower-wide.jpg",
     ],
     highlights: [
       "Sheki Khan's Summer Palace with world-famous Shebeke stained-glass windows",
@@ -347,10 +347,10 @@ export const TOURS_CATALOG: TourDetailData[] = [
     badgeColor: "bg-brand-800 text-white",
     difficulty: "Easy",
     category: "Day Trip",
-    heroImage: "https://images.unsplash.com/photo-1519181245277-cffeb31da2e3?w=1200&q=80",
+    heroImage: "/images/baku-maiden-tower-wide.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1519181245277-cffeb31da2e3?w=1200&q=80",
-      "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+      "/images/baku-maiden-tower-wide.jpg",
+      "/images/maiden-tower.jpg",
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80",
     ],
     highlights: [
@@ -444,7 +444,7 @@ export const TOURS_CATALOG: TourDetailData[] = [
     gallery: [
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80",
       "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
-      "https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80",
+      "/images/maiden-tower.jpg",
     ],
     highlights: [
       "Tufandag Mountain Resort panoramic cable car ride across 4 alpine stations",
@@ -529,9 +529,9 @@ export const TOURS_CATALOG: TourDetailData[] = [
     badgeColor: "bg-brand-800 text-white",
     difficulty: "Easy",
     category: "City",
-    heroImage: "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80",
+    heroImage: "/images/baku-skyline.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80",
+      "/images/baku-skyline.jpg",
       "https://images.unsplash.com/photo-1601132359864-c974e79890ac?w=1200&q=80",
       "/images/baku-maiden-tower-wide.jpg",
     ],

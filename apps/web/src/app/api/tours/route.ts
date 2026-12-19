@@ -50,6 +50,7 @@ export async function GET() {
 
       return {
         id: pkg.id,
+        slug: pkg.slug,
         badge:
           idx === 0
             ? "New Experience"
@@ -64,9 +65,18 @@ export async function GET() {
             : pkg.reviewCount > 150
             ? "bg-sun text-ink-heading font-bold"
             : "bg-cobalt-bright text-white",
-        image:
-          pkg.coverImageUrl ||
-          "/images/baku-old-city.jpg",
+        image: (() => {
+          const fallbackBySlug: Record<string, string> = {
+            "absheron-peninsula-day-trip": "/images/maiden-tower.jpg",
+            "modern-baku-architecture-tour": "/images/baku-skyline.jpg",
+            "gobustan-petroglyphs-mud-volcanoes": "/images/baku-maiden-tower-wide.jpg",
+          };
+          const raw = pkg.coverImageUrl || "/images/baku-old-city.jpg";
+          const isOffTopicSeed = ["1548013146", "1486325212027", "1519181245277"].some((id) =>
+            raw.includes(id)
+          );
+          return isOffTopicSeed ? fallbackBySlug[pkg.slug] || "/images/baku-old-city.jpg" : raw;
+        })(),
         tags: [pkg.destinationName || "Azerbaijan", category, "Guided"],
         rating: parseFloat(pkg.ratingAvg) || 5.0,
         reviews: pkg.reviewCount || 0,

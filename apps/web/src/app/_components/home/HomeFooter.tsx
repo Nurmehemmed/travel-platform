@@ -130,11 +130,6 @@ export const HomeFooter: React.FC = () => {
                   {language === "AZ" ? "Şərtlər" : language === "RU" ? "Условия" : "Terms & Policy"}
                 </Link>
               </li>
-              <li>
-                <Link href="/admin" className="hover:text-white transition-colors">
-                  {t.nav.adminPortal}
-                </Link>
-              </li>
             </ul>
           </div>
 

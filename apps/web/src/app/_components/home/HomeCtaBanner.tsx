@@ -90,14 +90,14 @@ export const HomeCtaBanner: React.FC = () => {
             </form>
           </div>
 
-          {/* Right: Clean Travel Accent Image Breaking Gently Upward */}
+          {/* Right: Clean Contained Travel Visual */}
           <div className="hidden lg:flex lg:col-span-5 justify-end">
-            <div className="relative -mt-24 -mb-6 w-full max-w-[360px] aspect-[4/3] rounded-3xl overflow-hidden shadow-search-bar ring-8 ring-white/25">
+            <div className="relative w-full max-w-[340px] aspect-[16/10] rounded-2xl overflow-hidden shadow-search-bar ring-4 ring-white/25">
               <Image
                 src="/images/baku-maiden-tower-wide.jpg"
                 alt="Scenic Azerbaijan travel experience"
                 fill
-                sizes="360px"
+                sizes="340px"
                 className="object-cover"
               />
             </div>

@@ -1,12 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   FileText,
   Car,
   Wifi,
@@ -17,52 +14,33 @@ import {
 import { useLanguage, LanguageCode } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { SERVICES_HUB_TRANSLATIONS } from "@/lib/i18n/pages/services-hub";
-import { TOURS } from "./data";
-import { getLocalizedTour } from "@/lib/tours-i18n";
 import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 export const HomeServicesHub: React.FC = () => {
   const { language } = useLanguage();
   const { formatPrice } = useCurrency();
-  const [viewMode, setViewMode] = useState<"services" | "weekend">("services");
 
   const tHub =
     SERVICES_HUB_TRANSLATIONS[language as LanguageCode] ||
     SERVICES_HUB_TRANSLATIONS.EN;
 
   const headingFirst =
-    viewMode === "services"
-      ? language === "AZ"
-        ? "SƏYAHƏT"
-        : language === "RU"
-        ? "СЕРВИСЫ"
-        : language === "AR"
-        ? "خدمات"
-        : "TRAVEL"
-      : language === "AZ"
-      ? "HƏFTƏSONU"
+    language === "AZ"
+      ? "SƏYAHƏT"
       : language === "RU"
-      ? "УИКЕНД"
+      ? "СЕРВИСЫ"
       : language === "AR"
-      ? "جولات"
-      : "WEEKEND";
+      ? "خدمات"
+      : "TRAVEL";
 
   const headingSecond =
-    viewMode === "services"
-      ? language === "AZ"
-        ? "XİDMƏTLƏRİ"
-        : language === "RU"
-        ? "ПУТЕШЕСТВИЙ"
-        : language === "AR"
-        ? "السفر"
-        : "ESSENTIALS"
-      : language === "AZ"
-      ? "TURLAR"
+    language === "AZ"
+      ? "XİDMƏTLƏRİ"
       : language === "RU"
-      ? "ТУРЫ"
+      ? "ПУТЕШЕСТВИЙ"
       : language === "AR"
-      ? "نهاية الأسبوع"
-      : "TOURS";
+      ? "السفر"
+      : "ESSENTIALS";
 
   const servicesRows = [
     ...(SERVICE_FLAGS.visa
@@ -187,42 +165,22 @@ export const HomeServicesHub: React.FC = () => {
       : []),
   ];
 
-  const weekendTours = TOURS.slice(0, 6).map((tour) => {
-    const localized = getLocalizedTour(tour, language);
-    return {
-      id: tour.id,
-      href: `/tours/${tour.slug}`,
-      title: localized.title,
-      subtitle: `${tour.category} · ${localized.duration}`,
-      actionLabel:
-        language === "AZ"
-          ? `${formatPrice(tour.price)}-dən başlayaraq`
-          : language === "RU"
-          ? `От ${formatPrice(tour.price)}`
-          : language === "AR"
-          ? `ابتداءً من ${formatPrice(tour.price)}`
-          : `Starting from ${formatPrice(tour.price)}`,
-      image: tour.image,
-    };
-  });
-
-  const activeItems = viewMode === "services" ? servicesRows : weekendTours;
-  const splitIdx = Math.ceil(activeItems.length / 2);
-  const leftItems = activeItems.slice(0, splitIdx);
-  const rightItems = activeItems.slice(splitIdx);
+  const splitIdx = Math.ceil(servicesRows.length / 2);
+  const leftItems = servicesRows.slice(0, splitIdx);
+  const rightItems = servicesRows.slice(splitIdx);
 
   return (
-    <section id="services" className="py-20 lg:py-24 bg-white border-t border-slate-100">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-16 lg:py-20 bg-white border-t border-slate-100">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Centered Two-Tone Uppercase Heading */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-12">
           <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-wide uppercase">
             <span className="text-cobalt">{headingFirst}</span>{" "}
             <span className="text-sun-warm">{headingSecond}</span>
           </h2>
         </div>
 
-        {/* 2-Column × 3-Row Borderless Hairline Directory */}
+        {/* 2-Column Borderless Hairline Directory */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-8 lg:gap-y-0 lg:gap-x-14 relative">
           {/* Center thin hairline divider on desktop */}
           <div
@@ -233,10 +191,7 @@ export const HomeServicesHub: React.FC = () => {
           {[leftItems, rightItems].map((column, colIdx) => (
             <div key={colIdx} className="space-y-8">
               {column.map((item) => {
-                const isService = viewMode === "services";
-                const serviceItem = item as (typeof servicesRows)[number];
-                const tourItem = item as (typeof weekendTours)[number];
-                const Icon = isService ? serviceItem.icon : null;
+                const Icon = item.icon;
 
                 return (
                   <Link
@@ -244,26 +199,12 @@ export const HomeServicesHub: React.FC = () => {
                     href={item.href}
                     className="group flex items-center gap-5 py-1 transition-colors"
                   >
-                    {/* Square Rounded Thumbnail or Icon Tile */}
-                    {isService && Icon ? (
-                      <div
-                        className={`flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-[1.03] ${serviceItem.tileBg}`}
-                      >
-                        <Icon className="h-8 w-8 stroke-[1.7]" />
-                      </div>
-                    ) : (
-                      <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl bg-wash-input shadow-soft-card">
-                        <Image
-                          src={tourItem.image}
-                          alt={tourItem.title}
-                          fill
-                          sizes="96px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                    )}
+                    <div
+                      className={`flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-[1.03] ${item.tileBg}`}
+                    >
+                      <Icon className="h-8 w-8 stroke-[1.7]" />
+                    </div>
 
-                    {/* Clean 3-Line Minimal Metadata */}
                     <div className="flex-1 min-w-0">
                       <h3 className="font-sans text-base sm:text-lg font-semibold text-ink-heading group-hover:text-cobalt transition-colors truncate">
                         {item.title}
@@ -281,47 +222,6 @@ export const HomeServicesHub: React.FC = () => {
               })}
             </div>
           ))}
-        </div>
-
-        {/* Centered Circular Pagination / Directory Switcher */}
-        <div className="mt-14 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => setViewMode("services")}
-            aria-label="Show Travel Services"
-            className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors shadow-soft-card cursor-pointer ${
-              viewMode === "weekend"
-                ? "bg-sun-warm text-white hover:bg-sun"
-                : "bg-white text-ink-muted border border-slate-100"
-            }`}
-          >
-            <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
-          </button>
-          <span className="text-xs font-medium text-ink-muted px-2">
-            {viewMode === "services"
-              ? language === "AZ"
-                ? "Xidmətlər (1 / 2)"
-                : language === "RU"
-                ? "Услуги (1 / 2)"
-                : "Services (1 / 2)"
-              : language === "AZ"
-              ? "Həftəsonu Turlar (2 / 2)"
-              : language === "RU"
-              ? "Туры выходного дня (2 / 2)"
-              : "Weekend Tours (2 / 2)"}
-          </span>
-          <button
-            type="button"
-            onClick={() => setViewMode("weekend")}
-            aria-label="Show Weekend Tours"
-            className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors shadow-soft-card cursor-pointer ${
-              viewMode === "services"
-                ? "bg-sun-warm text-white hover:bg-sun"
-                : "bg-white text-ink-muted border border-slate-100"
-            }`}
-          >
-            <ChevronRight className="h-4 w-4 rtl:rotate-180" />
-          </button>
         </div>
       </div>
     </section>

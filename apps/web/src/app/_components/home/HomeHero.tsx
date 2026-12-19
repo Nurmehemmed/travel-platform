@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
 import { SERVICE_FLAGS } from "@/lib/service-flags";
 
@@ -15,7 +14,7 @@ interface HomeHeroProps {
 }
 
 export const HomeHero: React.FC<HomeHeroProps> = () => {
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
 
   const headline =
     language === "AZ"
@@ -54,21 +53,8 @@ export const HomeHero: React.FC<HomeHeroProps> = () => {
       ? "Private Touren von Baku in den Kaukasus, komfortable Flughafentransfers und sofortige 4G/5G-eSIM."
       : "Curated private & small-group tours from Baku to the Great Caucasus, paired with 24/7 airport transfers and instant 4G/5G eSIM.";
 
-  const ctaLabel =
-    language === "AZ"
-      ? "İndi başla"
-      : language === "RU"
-      ? "Начать путешествие"
-      : language === "FR"
-      ? "Commencer"
-      : language === "AR"
-      ? "ابدأ الآن"
-      : language === "DE"
-      ? "Jetzt entdecken"
-      : t.hero.ctaBook || "Start Exploring";
-
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot pt-28 sm:pt-32 pb-28 sm:pb-36">
+    <section className="relative overflow-hidden bg-gradient-to-b from-wash-heroTop via-wash-heroMid to-wash-heroBot pt-24 sm:pt-28 pb-16 sm:pb-24">
       {/* Subtle atmospheric sunlit cloud glows */}
       <div
         aria-hidden="true"
@@ -84,30 +70,21 @@ export const HomeHero: React.FC<HomeHeroProps> = () => {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
-          {/* Left: Clean Editorial Copy */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-7 lg:gap-10">
+          {/* Left: Clean Editorial Copy (single clear focal pair, search capsule handles action below) */}
           <div className="lg:col-span-6 text-start">
-            <h1 className="font-sans text-4xl sm:text-5xl lg:text-[50px] font-semibold text-ink-heading leading-[1.16] tracking-tight">
+            <h1 className="font-sans text-3xl sm:text-5xl lg:text-[48px] font-semibold text-ink-heading leading-[1.15] tracking-tight">
               {headline}
             </h1>
 
-            <p className="mt-5 max-w-lg text-base sm:text-[17px] text-ink-primary/85 leading-relaxed font-normal">
+            <p className="mt-4 max-w-lg text-sm sm:text-[17px] text-ink-primary/85 leading-relaxed font-normal">
               {subtitle}
             </p>
-
-            <div className="mt-8">
-              <Link
-                href="#tours"
-                className="inline-flex items-center justify-center rounded-xl bg-cobalt-bright hover:bg-cobalt text-white px-8 py-3.5 text-sm sm:text-base font-medium transition-colors duration-200 shadow-soft-card"
-              >
-                {ctaLabel}
-              </Link>
-            </div>
           </div>
 
           {/* Right: Airy Floating Baku Landmarks Visual */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[540px] aspect-[16/11] rounded-[32px] overflow-hidden shadow-search-bar ring-8 ring-white/50">
+            <div className="relative w-full max-w-[490px] aspect-[16/10] sm:aspect-[16/11] rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-search-bar ring-8 ring-white/50">
               <Image
                 src="/images/hero-baku-island.jpg"
                 alt="Baku landmarks floating island featuring Maiden Tower, Flame Towers, Heydar Aliyev Center, and cable cars"
@@ -115,13 +92,13 @@ export const HomeHero: React.FC<HomeHeroProps> = () => {
                 priority
                 unoptimized
                 fetchPriority="high"
-                sizes="(max-width: 1024px) 100vw, 540px"
+                sizes="(max-width: 1024px) 100vw, 490px"
                 className="object-cover object-center"
               />
               {/* Soft bottom cloud mist tying image smoothly into the bright hero */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-wash-heroMid/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-wash-heroMid/60 to-transparent"
               />
             </div>
           </div>

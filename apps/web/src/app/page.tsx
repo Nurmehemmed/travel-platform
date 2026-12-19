@@ -4,7 +4,6 @@ import { useState, useEffect, useMemo } from "react";
 import dynamic from "next/dynamic";
 import { useLanguage } from "@/lib/i18n";
 import { TOURS } from "./_components/home/data";
-import { SERVICE_FLAGS } from "@/lib/service-flags";
 import {
   HomeNavbar,
   HomeHero,
@@ -12,9 +11,6 @@ import {
   HomePopularTours,
   HomeWhyUs,
   HomeDestinations,
-  HomeTransferPromo,
-  HomeFeaturedTrip,
-  HomeMedicalSpotlight,
   HomeServicesHub,
   HomeTestimonials,
   HomeFaq,
@@ -247,19 +243,10 @@ export default function HomePage() {
         {/* 4. Asymmetric Soft-Lavender Azerbaijan Regions Showcase */}
         <HomeDestinations />
 
-        {/* 5. Pale-Lavender Special & Multi-Country Offers Carousel */}
-        <HomeTransferPromo />
-
-        {/* 6. Featured 2x2 Masonry Bespoke / Group Route Spotlight */}
-        <HomeFeaturedTrip />
-
-        {/* 7. Medical & Naftalan Wellness Spotlight */}
-        {SERVICE_FLAGS.medical && <HomeMedicalSpotlight />}
-
-        {/* 8. Two-Column Hairline Directory: Travel Services & Weekend Tours */}
+        {/* 5. Two-Column Hairline Directory: Active Travel Services (Transfer & eSIM) */}
         <HomeServicesHub />
 
-        {/* 9. Streamlined Reviews, Compact FAQ & Cornflower Newsletter Strip */}
+        {/* 6. Streamlined Reviews, Compact FAQ & Cornflower Newsletter Strip */}
         <HomeTestimonials />
         <HomeFaq openFaq={openFaq} setOpenFaq={setOpenFaq} />
         <HomeCtaBanner />
