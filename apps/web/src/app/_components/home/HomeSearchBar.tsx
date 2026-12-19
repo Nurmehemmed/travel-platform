@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search, MapPin, Car, Users, FileCheck2, Sparkles, X, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { SERVICE_FLAGS } from "@/lib/service-flags";
+import { CustomSelect } from "@/components/CustomSelect";
 
 interface HomeSearchBarProps {
   searchQuery: string;
@@ -232,7 +233,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
         {/* Bottom Row: Unified Soft Ice-Blue Horizontal Search Bar */}
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col md:flex-row items-stretch rounded-xl bg-wash-input overflow-hidden border border-sky-100/70"
+          className="relative flex flex-col md:flex-row items-stretch rounded-xl bg-wash-input border border-sky-100/70"
         >
           {activeTab === "tours" && (
             <div className="flex flex-1 items-center gap-3 px-4 py-3 sm:py-3.5 min-w-0">
@@ -300,16 +301,19 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
                       ? "مطار الوصول"
                       : "Arrival Airport"}
                   </label>
-                  <select
+                  <CustomSelect
                     id="home-transfer-airport"
+                    variant="inline"
+                    ariaLabel="Arrival Airport"
                     value={transferAirport}
-                    onChange={(e) => setTransferAirport(e.target.value)}
-                    className="w-full bg-transparent text-sm font-medium text-ink-heading focus:outline-none cursor-pointer"
-                  >
-                    <option value="GYD">Baku — Heydar Aliyev Intl (GYD)</option>
-                    <option value="GJA">Ganja International Airport (GJA)</option>
-                    <option value="NAJ">Nakhchivan Airport (NAJ)</option>
-                  </select>
+                    onChange={(val) => setTransferAirport(String(val))}
+                    menuClassName="min-w-[260px] sm:min-w-[310px] mt-3 -ms-7"
+                    options={[
+                      { value: "GYD", label: "Baku — Heydar Aliyev Intl (GYD)", badge: "GYD" },
+                      { value: "GJA", label: "Ganja International Airport (GJA)", badge: "GJA" },
+                      { value: "NAJ", label: "Nakhchivan Airport (NAJ)", badge: "NAJ" },
+                    ]}
+                  />
                 </div>
               </div>
 
@@ -330,16 +334,20 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
                       ? "نوع السيارة"
                       : "Vehicle Class"}
                   </label>
-                  <select
+                  <CustomSelect
                     id="home-transfer-group"
+                    variant="inline"
+                    align="right"
+                    ariaLabel="Vehicle Class"
                     value={transferGroup}
-                    onChange={(e) => setTransferGroup(e.target.value)}
-                    className="w-full bg-transparent text-sm font-medium text-ink-heading focus:outline-none cursor-pointer"
-                  >
-                    <option value="sedan">1–3 Guests · Comfort Sedan</option>
-                    <option value="vclass">4–6 Guests · Mercedes V-Class</option>
-                    <option value="sprinter">7+ Guests · VIP Sprinter</option>
-                  </select>
+                    onChange={(val) => setTransferGroup(String(val))}
+                    menuClassName="min-w-[250px] mt-3"
+                    options={[
+                      { value: "sedan", label: "1–3 Guests · Comfort Sedan" },
+                      { value: "vclass", label: "4–6 Guests · Mercedes V-Class" },
+                      { value: "sprinter", label: "7+ Guests · VIP Sprinter" },
+                    ]}
+                  />
                 </div>
               </div>
             </>
@@ -362,18 +370,15 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
                       ? "اختر الخدمة"
                       : "Travel Essential"}
                   </label>
-                  <select
+                  <CustomSelect
                     id="home-service-select"
+                    variant="inline"
+                    ariaLabel="Travel Essential"
                     value={selectedService}
-                    onChange={(e) => setSelectedService(e.target.value)}
-                    className="w-full bg-transparent text-sm font-medium text-ink-heading focus:outline-none cursor-pointer"
-                  >
-                    {serviceOptions.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => setSelectedService(String(val))}
+                    menuClassName="min-w-[260px] sm:min-w-[320px] mt-3 -ms-7"
+                    options={serviceOptions}
+                  />
                 </div>
               </div>
 
@@ -408,7 +413,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
           {/* Primary Golden-Yellow CTA */}
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 bg-sun hover:bg-sun-hover text-brand-950 font-bold text-xs sm:text-sm tracking-wider px-8 py-4 md:py-0 md:min-w-[156px] transition-colors duration-150 cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-2 rounded-b-xl md:rounded-b-none md:rounded-e-xl bg-sun hover:bg-sun-hover text-brand-950 font-bold text-xs sm:text-sm tracking-wider px-8 py-4 md:py-0 md:min-w-[156px] transition-colors duration-150 cursor-pointer shrink-0"
           >
             {activeTab === "tours" ? (
               <Search className="h-4 w-4 stroke-[2.5]" />

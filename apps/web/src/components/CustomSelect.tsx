@@ -29,6 +29,7 @@ export interface CustomSelectProps {
   searchable?: boolean | undefined;
   searchPlaceholder?: string | undefined;
   align?: ("left" | "right") | undefined;
+  variant?: ("default" | "inline") | undefined;
   icon?: React.ReactNode | undefined;
   ariaLabel?: string | undefined;
   allowCustomValue?: boolean | undefined;
@@ -53,6 +54,7 @@ export function CustomSelect({
   searchable = false,
   searchPlaceholder = "Search...",
   align = "left",
+  variant = "default",
   icon,
   ariaLabel,
   allowCustomValue = false,
@@ -181,8 +183,10 @@ export function CustomSelect({
   // Group options if group property is present
   const hasGroups = normalizedOptions.some((opt) => Boolean(opt.group));
 
+  const isInline = variant === "inline";
+
   return (
-    <div ref={containerRef} className={`relative w-full ${isOpen ? "z-40" : "z-10"} ${className}`}>
+    <div ref={containerRef} className={`relative w-full ${isOpen ? "z-50" : "z-10"} ${className}`}>
       {/* ── Trigger Button ── */}
       <button
         type="button"
@@ -194,19 +198,23 @@ export function CustomSelect({
         onClick={() => {
           if (!disabled) setIsOpen(!isOpen);
         }}
-        className={`group flex w-full min-h-[44px] items-center justify-between rounded-xl border bg-white px-3.5 py-2.5 text-left text-sm font-medium transition-all duration-200 cursor-pointer select-none ${
-          disabled
-            ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
-            : hasError
-            ? "border-red-400 bg-red-50/30 text-slate-800 ring-2 ring-red-200 animate-shake"
-            : isOpen
-            ? "border-sky-500 ring-2 ring-sky-100 text-slate-800"
-            : "border-slate-200 text-slate-800 hover:border-slate-300 hover:bg-slate-50/50"
+        className={`group flex w-full items-center justify-between text-left text-sm font-medium transition-all duration-200 cursor-pointer select-none ${
+          isInline
+            ? "bg-transparent border-0 p-0 min-h-0 rounded-none focus:outline-none"
+            : `min-h-[44px] rounded-xl border bg-white px-3.5 py-2.5 ${
+                disabled
+                  ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                  : hasError
+                  ? "border-red-400 bg-red-50/30 text-ink-heading ring-2 ring-red-200 animate-shake"
+                  : isOpen
+                  ? "border-cobalt-bright ring-2 ring-wash-sky text-ink-heading"
+                  : "border-slate-200 text-ink-heading hover:border-cobalt/40 hover:bg-wash-input/40"
+              }`
         } ${triggerClassName}`}
       >
-        <div className="flex items-center gap-2.5 overflow-hidden">
+        <div className="flex items-center gap-2 overflow-hidden min-w-0">
           {icon && (
-            <span className={`shrink-0 transition-colors ${isOpen ? "text-sky-500" : "text-slate-400"}`}>
+            <span className={`shrink-0 transition-colors ${isOpen ? "text-cobalt" : "text-ink-muted"}`}>
               {icon}
             </span>
           )}
@@ -215,21 +223,25 @@ export function CustomSelect({
           )}
           <span
             className={`truncate ${
-              selectedOption ? "text-slate-900 font-semibold" : "text-slate-400 font-normal"
+              selectedOption
+                ? isInline
+                  ? "text-ink-heading font-medium"
+                  : "text-ink-heading font-semibold"
+                : "text-ink-muted font-normal"
             }`}
           >
             {selectedOption ? selectedOption.label : placeholder}
           </span>
-          {selectedOption?.badge && (
-            <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+          {selectedOption?.badge && !isInline && (
+            <span className="shrink-0 rounded-md bg-wash-input px-1.5 py-0.5 text-[10px] font-bold text-cobalt">
               {selectedOption.badge}
             </span>
           )}
         </div>
 
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ml-2 ${
-            isOpen ? "rotate-180 text-sky-600" : "group-hover:text-slate-600"
+          className={`h-4 w-4 shrink-0 transition-transform duration-200 ms-2 ${
+            isOpen ? "rotate-180 text-cobalt" : "text-ink-muted group-hover:text-ink-heading"
           }`}
         />
       </button>
@@ -246,13 +258,9 @@ export function CustomSelect({
       {isOpen && (
         <div
           role="listbox"
-          className={`absolute top-full z-50 mt-1.5 w-full min-w-[260px] max-w-full rounded-2xl bg-white p-1.5 shadow-2xl ring-1 ring-slate-900/10 transition-all duration-200 animate-in fade-in zoom-in-95 ${
-            align === "right" ? "right-0" : "left-0"
+          className={`absolute top-full z-50 mt-2 w-full min-w-[260px] rounded-2xl bg-white p-1.5 border border-sky-100 shadow-search-bar transition-all duration-150 ${
+            align === "right" ? "end-0" : "start-0"
           } ${menuClassName}`}
-          style={{
-            boxShadow:
-              "0 20px 35px -10px rgba(15, 52, 96, 0.18), 0 8px 16px -4px rgba(15, 23, 42, 0.08)",
-          }}
         >
           {/* Search Box */}
           {searchable && (
@@ -394,7 +402,7 @@ export function CustomSelect({
                               {opt.badge}
                             </span>
                           )}
-                          {isSelected && <Check className="h-4 w-4 text-amber-400 stroke-[2.5]" />}
+                          {isSelected && <Check className="h-4 w-4 text-sun stroke-[2.5]" />}
                         </div>
                       </button>
                     </React.Fragment>

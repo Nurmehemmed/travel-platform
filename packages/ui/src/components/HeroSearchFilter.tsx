@@ -7,8 +7,8 @@
 
 "use client";
 
-import { useState } from "react";
-import { MapPin, CalendarDays, Users, Search } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { MapPin, CalendarDays, Users, Search, ChevronDown, Check } from "lucide-react";
 import { cn } from "../lib/cn";
 
 export interface DestinationOption {
@@ -47,6 +47,29 @@ export function HeroSearchFilter({
     ...DEFAULT_FILTERS,
     ...value,
   });
+  const [destOpen, setDestOpen] = useState(false);
+  const destRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!destOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (destRef.current && !destRef.current.contains(e.target as Node)) {
+        setDestOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDestOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, [destOpen]);
+
+  const selectedDestinationLabel =
+    destinations.find((d) => d.value === internal.destinationSlug)?.label || "Any destination";
 
   const update = (patch: Partial<SearchFilters>) => {
     const next = { ...internal, ...patch };
@@ -67,30 +90,65 @@ export function HeroSearchFilter({
       role="search"
       aria-label="Search for tour packages"
       className={cn(
-        "flex flex-col md:flex-row items-stretch rounded-xl bg-wash-input border border-sky-100/80 overflow-hidden shadow-search-bar",
+        "relative flex flex-col md:flex-row items-stretch rounded-xl bg-wash-input border border-sky-100/80 shadow-search-bar",
         className
       )}
       onKeyDown={handleKeyDown}
     >
-      <div className="flex flex-1 items-center gap-3 px-4 py-3.5 md:border-e md:border-slate-200/80">
+      <div
+        ref={destRef}
+        className={cn("relative flex flex-1 items-center gap-3 px-4 py-3.5 md:border-e md:border-slate-200/80", destOpen && "z-40")}
+      >
         <MapPin className="h-4 w-4 shrink-0 text-cobalt" aria-hidden />
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
           <label htmlFor="search-destination" className="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
             Destination
           </label>
-          <select
+          <button
             id="search-destination"
-            value={internal.destinationSlug}
-            onChange={(e) => update({ destinationSlug: e.target.value })}
-            className="w-full bg-transparent text-sm font-medium text-ink-heading focus:outline-none"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded={destOpen}
+            onClick={() => setDestOpen((prev) => !prev)}
+            className="flex w-full items-center justify-between gap-2 bg-transparent text-left text-sm font-medium text-ink-heading focus:outline-none cursor-pointer"
           >
-            <option value="">Any destination</option>
-            {destinations.map((d) => (
-              <option key={d.value} value={d.value}>
-                {d.label}
-              </option>
-            ))}
-          </select>
+            <span className="truncate">{selectedDestinationLabel}</span>
+            <ChevronDown
+              className={cn("h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150", destOpen && "rotate-180 text-cobalt")}
+            />
+          </button>
+
+          {destOpen && (
+            <div
+              role="listbox"
+              className="absolute start-0 top-full z-50 mt-2 w-full min-w-[220px] rounded-2xl border border-sky-100 bg-white p-1.5 shadow-search-bar"
+            >
+              {[{ value: "", label: "Any destination" }, ...destinations].map((d) => {
+                const isSelected = internal.destinationSlug === d.value;
+                return (
+                  <button
+                    key={d.value || "__any"}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      update({ destinationSlug: d.value });
+                      setDestOpen(false);
+                    }}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs sm:text-sm font-medium transition-colors cursor-pointer",
+                      isSelected
+                        ? "bg-cobalt text-white font-semibold"
+                        : "text-ink-primary hover:bg-wash-sky/60 hover:text-ink-heading"
+                    )}
+                  >
+                    <span className="truncate">{d.label}</span>
+                    {isSelected && <Check className="h-3.5 w-3.5 text-sun shrink-0" />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
@@ -151,7 +209,7 @@ export function HeroSearchFilter({
         type="button"
         onClick={handleSearch}
         aria-label="Search packages"
-        className="flex shrink-0 items-center justify-center gap-2 bg-sun hover:bg-sun-hover px-8 py-4 md:py-0 font-bold text-sm text-brand-950 transition-colors cursor-pointer"
+        className="flex shrink-0 items-center justify-center gap-2 rounded-b-xl md:rounded-b-none md:rounded-e-xl bg-sun hover:bg-sun-hover px-8 py-4 md:py-0 font-bold text-sm text-brand-950 transition-colors cursor-pointer"
       >
         <Search className="h-4 w-4" />
         <span>Search</span>
