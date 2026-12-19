@@ -6,6 +6,8 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
+import { useSiteSettings } from "@/lib/settings-context";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 interface SpecialOffer {
   id: string;
@@ -21,7 +23,13 @@ interface SpecialOffer {
 export const HomeTransferPromo: React.FC = () => {
   const { language } = useLanguage();
   const { formatPrice } = useCurrency();
+  const { settings } = useSiteSettings();
   const [offset, setOffset] = useState(0);
+  const waClean = settings?.contact?.whatsappClean || "994551003146";
+  const offerHref = (combo: string, title: string) =>
+    SERVICE_FLAGS.customItinerary
+      ? `/custom-itinerary?combo=${combo}`
+      : `https://wa.me/${waClean}?text=${encodeURIComponent(`Hello! I would like to reserve: ${title}`)}`;
 
   const heading =
     language === "AZ"
@@ -90,7 +98,7 @@ export const HomeTransferPromo: React.FC = () => {
       price: 490,
       originalPrice: 590,
       image: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=900&q=80",
-      href: "/custom-itinerary?combo=georgia",
+      href: offerHref("georgia", "Azerbaijan & Georgia Caucasus"),
     },
     {
       id: "uzbekistan",
@@ -114,7 +122,7 @@ export const HomeTransferPromo: React.FC = () => {
       price: 690,
       originalPrice: 820,
       image: "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?w=900&q=80",
-      href: "/custom-itinerary?combo=uzbekistan",
+      href: offerHref("uzbekistan", "Azerbaijan & Uzbekistan Silk Road"),
     },
     {
       id: "turkey",
@@ -138,7 +146,7 @@ export const HomeTransferPromo: React.FC = () => {
       price: 790,
       originalPrice: 940,
       image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=900&q=80",
-      href: "/custom-itinerary?combo=turkey",
+      href: offerHref("turkey", "Baku, Istanbul & Cappadocia"),
     },
   ];
 

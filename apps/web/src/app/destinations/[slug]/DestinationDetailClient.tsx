@@ -14,6 +14,7 @@ import { useLanguage } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { useSiteSettings } from "@/lib/settings-context";
 import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { CURRENT_BRAND } from "@/lib/brand";
 import { GUARANTEED_TOURS_I18N } from "@/lib/tours-i18n";
@@ -42,9 +43,18 @@ export default function DestinationDetailClient({
           <>
             <Link href="/" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Home</Link>
             <Link href="/#destinations" className="text-sm font-medium text-cobalt transition-colors">Destinations</Link>
-            <Link href="/custom-itinerary" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Custom Tour</Link>
-            <Link href="/visa" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">e-Visa</Link>
-            <Link href="/transfer" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Transfer</Link>
+            {SERVICE_FLAGS.customItinerary && (
+              <Link href="/custom-itinerary" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Custom Tour</Link>
+            )}
+            {SERVICE_FLAGS.visa && (
+              <Link href="/visa" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">e-Visa</Link>
+            )}
+            {SERVICE_FLAGS.transfer && (
+              <Link href="/transfer" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Transfer</Link>
+            )}
+            {SERVICE_FLAGS.esim && (
+              <Link href="/esim" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">eSIM</Link>
+            )}
           </>
         }
         rightSlot={
@@ -154,12 +164,25 @@ export default function DestinationDetailClient({
             <p className="text-xs text-ink-muted leading-relaxed">
               Build a custom itinerary with a private chauffeur, hotels matched to your budget, and licensed local guides.
             </p>
-            <Link
-              href="/custom-itinerary"
-              className="block w-full text-center rounded-xl py-3 px-4 text-xs font-semibold bg-cobalt-bright hover:bg-cobalt text-white transition-colors"
-            >
-              Plan Your Custom Itinerary
-            </Link>
+            {SERVICE_FLAGS.customItinerary ? (
+              <Link
+                href="/custom-itinerary"
+                className="block w-full text-center rounded-xl py-3 px-4 text-xs font-semibold bg-cobalt-bright hover:bg-cobalt text-white transition-colors"
+              >
+                Plan Your Custom Itinerary
+              </Link>
+            ) : (
+              <a
+                href={`https://wa.me/${settings?.contact?.whatsappClean || "994551003146"}?text=${encodeURIComponent(
+                  `Hello ${CURRENT_BRAND.name}! I'd like to plan a private visit to ${destination.name}.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full text-center rounded-xl py-3 px-4 text-xs font-semibold bg-cobalt-bright hover:bg-cobalt text-white transition-colors"
+              >
+                Inquire via WhatsApp
+              </a>
+            )}
           </div>
         </section>
 

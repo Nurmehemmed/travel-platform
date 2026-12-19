@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import dynamic from "next/dynamic";
 import { useLanguage } from "@/lib/i18n";
 import { TOURS } from "./_components/home/data";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 import {
   HomeNavbar,
   HomeHero,
@@ -253,7 +254,7 @@ export default function HomePage() {
         <HomeFeaturedTrip />
 
         {/* 7. Medical & Naftalan Wellness Spotlight */}
-        <HomeMedicalSpotlight />
+        {SERVICE_FLAGS.medical && <HomeMedicalSpotlight />}
 
         {/* 8. Two-Column Hairline Directory: Travel Services & Weekend Tours */}
         <HomeServicesHub />

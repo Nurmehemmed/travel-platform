@@ -1,4 +1,5 @@
 import { CURRENT_BRAND } from "@/lib/brand";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 export interface TourItem {
   id: string;
@@ -37,7 +38,9 @@ export const HERO_SLIDES = [
     title: "Enchanting Baku & Caspian Shores",
     subtitle: "Cobblestone alleys of ancient Icherisheher, dazzling Flame Towers, and seaside boulevard sunsets.",
     primaryCta: { text: "Discover Baku Tours", href: "#tours" },
-    secondaryCta: { text: "Apply for e-Visa", href: "/visa" },
+    secondaryCta: SERVICE_FLAGS.visa
+      ? { text: "Apply for e-Visa", href: "/visa" }
+      : { text: "Tourist eSIM", href: "/esim" },
   },
   {
     image: "https://images.unsplash.com/photo-1548013146-72479768bada?w=1600&q=85&auto=format",
@@ -46,7 +49,9 @@ export const HERO_SLIDES = [
     title: "Gobustan & The Land of Sacred Fire",
     subtitle: "Active bubbling mud volcanoes, 40,000-year-old prehistoric rock art, and eternal burning flames.",
     primaryCta: { text: "Book Day Trips", href: "#tours" },
-    secondaryCta: { text: "Fast e-Visa 3h", href: "/visa" },
+    secondaryCta: SERVICE_FLAGS.visa
+      ? { text: "Fast e-Visa 3h", href: "/visa" }
+      : { text: "Airport Transfer", href: "/transfer" },
   },
 ];
 

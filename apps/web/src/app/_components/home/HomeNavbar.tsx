@@ -21,6 +21,7 @@ import { LanguageSelector } from "@/components/LanguageSelector";
 import { CurrencySelector } from "@/components/CurrencySelector";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CURRENT_BRAND } from "@/lib/brand";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 import type { AuthUser } from "@/components/AuthModal";
 
 interface HomeNavbarProps {
@@ -114,6 +115,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
 
   const serviceItems = [
     {
+      enabled: SERVICE_FLAGS.visa,
       href: "/visa",
       icon: FileText,
       iconTone: "bg-emerald-50 text-emerald-600",
@@ -129,6 +131,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
           : "Official ASAN 3-hour electronic visa",
     },
     {
+      enabled: SERVICE_FLAGS.transfer,
       href: "/transfer",
       icon: Car,
       iconTone: "bg-sky-50 text-sky-600",
@@ -144,6 +147,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
           : "Baku GYD Airport private pickup",
     },
     {
+      enabled: SERVICE_FLAGS.esim,
       href: "/esim",
       icon: Wifi,
       iconTone: "bg-purple-50 text-purple-600",
@@ -166,6 +170,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
           : "High-speed tourist data, instant QR",
     },
     {
+      enabled: SERVICE_FLAGS.customItinerary,
       href: "/custom-itinerary",
       icon: Compass,
       iconTone: "bg-amber-50 text-amber-600",
@@ -188,6 +193,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
           : "Tailor-made private Caucasus itineraries",
     },
     {
+      enabled: SERVICE_FLAGS.medical,
       href: "/medical",
       icon: HeartPulse,
       iconTone: "bg-rose-50 text-rose-600",
@@ -210,6 +216,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
           : "Naftalan thermal baths & wellness resorts",
     },
     {
+      enabled: SERVICE_FLAGS.mice,
       href: "/mice",
       icon: Briefcase,
       iconTone: "bg-blue-50 text-cobalt",
@@ -231,7 +238,7 @@ export const HomeNavbar: React.FC<HomeNavbarProps> = ({
           ? "تنظيم المؤتمرات وفعاليات الشركات"
           : "Conferences, retreats & group travel",
     },
-  ];
+  ].filter((srv) => srv.enabled);
 
   return (
     <header

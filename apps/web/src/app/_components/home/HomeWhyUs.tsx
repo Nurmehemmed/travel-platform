@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { FileCheck2, Compass, Headset, Award } from "lucide-react";
+import { FileCheck2, Car, Compass, Headset, Award } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { CURRENT_BRAND } from "@/lib/brand";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 export const HomeWhyUs: React.FC = () => {
   const { language, t } = useLanguage();
@@ -22,25 +23,49 @@ export const HomeWhyUs: React.FC = () => {
       : "WHY";
 
   const pillars = [
-    {
-      icon: FileCheck2,
-      title:
-        language === "AZ"
-          ? "Rəsmi ASAN e-Viza"
-          : language === "RU"
-          ? "Официальная e-Visa"
-          : language === "AR"
-          ? "شريك ASAN الرسمي"
-          : "Official ASAN e-Visa",
-      desc:
-        language === "AZ"
-          ? "95+ ölkə üçün 3 saatlıq təcili və standart rəsmi viza dəstəyi."
-          : language === "RU"
-          ? "Официальная электронная виза за 3 часа или 3 рабочих дня онлайн."
-          : language === "AR"
-          ? "تأشيرة إلكترونية رسمية خلال 3 ساعات أو 3 أيام عمل بسهولة."
-          : "Fast 3-hour urgent or 3-day standard electronic visa support for 95+ countries.",
-    },
+    ...(SERVICE_FLAGS.visa
+      ? [
+          {
+            icon: FileCheck2,
+            title:
+              language === "AZ"
+                ? "Rəsmi ASAN e-Viza"
+                : language === "RU"
+                ? "Официальная e-Visa"
+                : language === "AR"
+                ? "شريك ASAN الرسمي"
+                : "Official ASAN e-Visa",
+            desc:
+              language === "AZ"
+                ? "95+ ölkə üçün 3 saatlıq təcili və standart rəsmi viza dəstəyi."
+                : language === "RU"
+                ? "Официальная электронная виза за 3 часа или 3 рабочих дня онлайн."
+                : language === "AR"
+                ? "تأشيرة إلكترونية رسمية خلال 3 ساعات أو 3 أيام عمل بسهولة."
+                : "Fast 3-hour urgent or 3-day standard electronic visa support for 95+ countries.",
+          },
+        ]
+      : [
+          {
+            icon: Car,
+            title:
+              language === "AZ"
+                ? "24/7 Transfer & eSIM"
+                : language === "RU"
+                ? "Трансферы и eSIM 4G/5G"
+                : language === "AR"
+                ? "التوصيل وeSIM الفوري"
+                : "Airport Transfers & eSIM",
+            desc:
+              language === "AZ"
+                ? "GYD hava limanından qarşılama və ani QR kodlu 4G/5G mobil internet."
+                : language === "RU"
+                ? "Встреча в аэропорту Баку 24/7 и мгновенный 4G/5G интернет по QR."
+                : language === "AR"
+                ? "استقبال خاص في مطار باكو مع شريحة إنترنت eSIM جاهزة فور الوصول."
+                : "24/7 GYD private airport pickups paired with instant 4G/5G QR eSIM connectivity.",
+          },
+        ]),
     {
       icon: Compass,
       title: t.whyUs.feature1Title || "25+ Years Local DMC",

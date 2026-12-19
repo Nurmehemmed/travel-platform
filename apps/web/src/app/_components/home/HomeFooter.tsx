@@ -7,6 +7,7 @@ import { useLanguage } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CURRENT_BRAND } from "@/lib/brand";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 export const HomeFooter: React.FC = () => {
   const { language, t } = useLanguage();
@@ -55,44 +56,75 @@ export const HomeFooter: React.FC = () => {
               {language === "AZ" ? "Bronlaşdırma" : language === "RU" ? "Бронирование" : "Booking"}
             </p>
             <ul className="space-y-2.5 text-sm text-white/80">
-              <li>
-                <Link href="/visa" className="hover:text-white transition-colors">
-                  {t.nav.evisa}
-                </Link>
-              </li>
-              <li>
-                <Link href="/transfer" className="hover:text-white transition-colors">
-                  {t.nav.transfer}
-                </Link>
-              </li>
-              <li>
-                <Link href="/esim" className="hover:text-white transition-colors">
-                  eSIM 4G/5G
-                </Link>
-              </li>
-              <li>
-                <Link href="/custom-itinerary" className="hover:text-white transition-colors">
-                  {language === "AZ" ? "Fərdi Marşrut" : language === "RU" ? "Свой маршрут" : "Custom Itinerary"}
-                </Link>
-              </li>
+              {SERVICE_FLAGS.visa && (
+                <li>
+                  <Link href="/visa" className="hover:text-white transition-colors">
+                    {t.nav.evisa}
+                  </Link>
+                </li>
+              )}
+              {SERVICE_FLAGS.transfer && (
+                <>
+                  <li>
+                    <Link href="/transfer" className="hover:text-white transition-colors">
+                      {t.nav.transfer}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/transfer/book" className="hover:text-white transition-colors">
+                      {t.nav.bookTransfer}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/transfer/track" className="hover:text-white transition-colors">
+                      {t.nav.trackTransfer}
+                    </Link>
+                  </li>
+                </>
+              )}
+              {SERVICE_FLAGS.esim && (
+                <li>
+                  <Link href="/esim" className="hover:text-white transition-colors">
+                    eSIM 4G/5G
+                  </Link>
+                </li>
+              )}
+              {SERVICE_FLAGS.customItinerary && (
+                <li>
+                  <Link href="/custom-itinerary" className="hover:text-white transition-colors">
+                    {language === "AZ" ? "Fərdi Marşrut" : language === "RU" ? "Свой маршрут" : "Custom Itinerary"}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-footer-accent mb-4">
-              {language === "AZ" ? "Xüsusi Bölmələr" : language === "RU" ? "Программы" : "Programs"}
+              {language === "AZ" ? "Məlumat" : language === "RU" ? "Информация" : "Info & Policy"}
             </p>
             <ul className="space-y-2.5 text-sm text-white/80">
-              <li>
-                <Link href="/medical" className="hover:text-white transition-colors">
-                  {language === "AZ" ? "Müalicəvi Turizm" : language === "RU" ? "Медтуризм" : "Medical & Naftalan"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/mice" className="hover:text-white transition-colors">
-                  {language === "AZ" ? "Korporativ & MICE" : language === "RU" ? "Корпоративы и MICE" : "Corporate & MICE"}
-                </Link>
-              </li>
+              {SERVICE_FLAGS.medical && (
+                <li>
+                  <Link href="/medical" className="hover:text-white transition-colors">
+                    {language === "AZ" ? "Müalicəvi Turizm" : language === "RU" ? "Медтуризм" : "Medical & Naftalan"}
+                  </Link>
+                </li>
+              )}
+              {SERVICE_FLAGS.mice && (
+                <li>
+                  <Link href="/mice" className="hover:text-white transition-colors">
+                    {language === "AZ" ? "Korporativ & MICE" : language === "RU" ? "Корпоративы и MICE" : "Corporate & MICE"}
+                  </Link>
+                </li>
+              )}
+              {SERVICE_FLAGS.transfer && (
+                <li>
+                  <Link href="/transfer/policy" className="hover:text-white transition-colors">
+                    {language === "AZ" ? "Transfer Qaydaları" : language === "RU" ? "Правила трансфера" : "Transfer Policy"}
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/terms" className="hover:text-white transition-colors">
                   {language === "AZ" ? "Şərtlər" : language === "RU" ? "Условия" : "Terms & Policy"}

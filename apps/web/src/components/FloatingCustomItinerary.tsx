@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, Compass } from "lucide-react";
 import { useLanguage, LanguageCode } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/settings-context";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 const LABELS: Record<
   LanguageCode,
@@ -47,8 +48,8 @@ export default function FloatingCustomItinerary() {
   const { language } = useLanguage();
   const { settings } = useSiteSettings();
 
-  // Hide if disabled in operational settings
-  if (settings?.operations?.floatingItinerary === false) {
+  // Hide if disabled by feature flag or operational settings
+  if (!SERVICE_FLAGS.customItinerary || settings?.operations?.floatingItinerary === false) {
     return null;
   }
 

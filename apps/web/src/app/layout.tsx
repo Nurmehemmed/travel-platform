@@ -8,6 +8,7 @@ import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import FloatingWidgetsContainer from "@/components/FloatingWidgetsContainer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CURRENT_BRAND } from "@/lib/brand";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 // ─── Font Optimization via Next.js Font Engine (Zero render-blocking requests) ───
 const outfit = Outfit({
@@ -204,14 +205,27 @@ const jsonLd = {
         "@type": "OfferCatalog",
         name: "Azerbaijan Inbound Travel Services",
         itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Official Azerbaijan ASAN e-Visa Fast Processing",
-              description: "Standard (3 working days) and Urgent (3 hours) electronic visas for citizens of 95+ eligible countries.",
-            },
-          },
+          ...(SERVICE_FLAGS.visa
+            ? [
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Official Azerbaijan ASAN e-Visa Fast Processing",
+                    description: "Standard (3 working days) and Urgent (3 hours) electronic visas for citizens of 95+ eligible countries.",
+                  },
+                },
+              ]
+            : [
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Azerbaijan Tourist 4G/5G eSIM Data",
+                    description: "Instant QR-activated high-speed 4G/5G mobile internet packages for travelers visiting Azerbaijan.",
+                  },
+                },
+              ]),
           {
             "@type": "Offer",
             itemOffered: {

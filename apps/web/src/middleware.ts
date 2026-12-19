@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
+import { isDisabledServiceApi, isDisabledServicePath } from "@/lib/service-flags";
 
 function getSecretKey(): Uint8Array {
   const secret = process.env.AUTH_SECRET;
@@ -17,6 +18,17 @@ const SESSION_COOKIE_NAME = "travel_session";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  if (isDisabledServiceApi(pathname)) {
+    return NextResponse.json(
+      { error: "This service is temporarily unavailable." },
+      { status: 503 }
+    );
+  }
+
+  if (isDisabledServicePath(pathname)) {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
 
   // Protect Admin Dashboard & Admin APIs
   if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
@@ -65,5 +77,15 @@ export const config = {
   matcher: [
     "/admin/:path*",
     "/api/admin/:path*",
+    "/visa",
+    "/visa/:path*",
+    "/api/visa/:path*",
+    "/custom-itinerary",
+    "/custom-itinerary/:path*",
+    "/api/itinerary/:path*",
+    "/medical",
+    "/medical/:path*",
+    "/mice",
+    "/mice/:path*",
   ],
 };

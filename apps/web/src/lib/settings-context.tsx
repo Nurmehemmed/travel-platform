@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { COMPANY_CONTACT } from "./constants";
 import { CURRENT_BRAND } from "./brand";
+import { SERVICE_FLAGS } from "./service-flags";
 
 export interface PublicSettings {
   contact: {
@@ -108,9 +109,9 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
   operations: {
     floatingWhatsapp: true,
     floatingServices: true,
-    floatingItinerary: true,
-    visaServiceActive: true,
-    transferServiceActive: true,
+    floatingItinerary: SERVICE_FLAGS.customItinerary,
+    visaServiceActive: SERVICE_FLAGS.visa,
+    transferServiceActive: SERVICE_FLAGS.transfer,
     vehicleSedanActive: true,
     vehicleSuvActive: true,
     vehicleMinivanActive: true,
@@ -148,9 +149,9 @@ export const DEFAULT_SETTINGS_MAP: Record<string, any> = {
   marketing_tripadvisor_reviews: "2,400+",
   operations_floating_whatsapp: true,
   operations_floating_services: true,
-  operations_floating_itinerary: true,
-  operations_visa_service: true,
-  operations_transfer_service: true,
+  operations_floating_itinerary: SERVICE_FLAGS.customItinerary,
+  operations_visa_service: SERVICE_FLAGS.visa,
+  operations_transfer_service: SERVICE_FLAGS.transfer,
   operations_vehicle_sedan_active: true,
   operations_vehicle_suv_active: true,
   operations_vehicle_minivan_active: true,

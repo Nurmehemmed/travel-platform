@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, MapPin, Compass, Car, Users, FileCheck2, Sparkles, X, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 interface HomeSearchBarProps {
   searchQuery: string;
@@ -28,7 +29,87 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
   const [activeTab, setActiveTab] = useState<SearchTab>("tours");
   const [transferAirport, setTransferAirport] = useState("GYD");
   const [transferGroup, setTransferGroup] = useState("sedan");
-  const [selectedService, setSelectedService] = useState("/visa");
+  const serviceOptions = [
+    ...(SERVICE_FLAGS.visa
+      ? [
+          {
+            value: "/visa",
+            label:
+              language === "AZ"
+                ? "Rəsmi ASAN e-Viza (3 saat / 3 gün)"
+                : language === "RU"
+                ? "Официальная ASAN e-Visa (3 часа / 3 дня)"
+                : language === "AR"
+                ? "تأشيرة ASAN الرسمية (3 ساعات / 3 أيام)"
+                : "Official ASAN e-Visa (3-Hour Urgent / Standard)",
+          },
+        ]
+      : []),
+    ...(SERVICE_FLAGS.transfer
+      ? [
+          {
+            value: "/transfer",
+            label:
+              language === "AZ"
+                ? "Hava Limanı Transferi (24/7 GYD)"
+                : language === "RU"
+                ? "Трансфер из аэропорта Баку (24/7 GYD)"
+                : language === "AR"
+                ? "توصيل خاص من مطار باكو (24/7 GYD)"
+                : "Baku Airport Private Transfer (24/7 GYD)",
+          },
+        ]
+      : []),
+    ...(SERVICE_FLAGS.esim
+      ? [
+          {
+            value: "/esim",
+            label:
+              language === "AZ"
+                ? "Turist 4G/5G eSIM (Ani QR kod)"
+                : language === "RU"
+                ? "Туристическая eSIM 4G/5G (мгновенный QR)"
+                : language === "AR"
+                ? "شريحة إنترنت 4G/5G eSIM فورية"
+                : "Tourist 4G/5G eSIM (Instant QR Delivery)",
+          },
+        ]
+      : []),
+    ...(SERVICE_FLAGS.customItinerary
+      ? [
+          {
+            value: "/custom-itinerary",
+            label:
+              language === "AZ"
+                ? "Fərdi Marşrut Planlayıcı"
+                : language === "RU"
+                ? "Конструктор индивидуального тура"
+                : language === "AR"
+                ? "مصمم برنامج السفر الخاص"
+                : "Custom Private Itinerary Builder",
+          },
+        ]
+      : []),
+    ...(SERVICE_FLAGS.medical
+      ? [
+          {
+            value: "/medical",
+            label:
+              language === "AZ"
+                ? "Naftalan Müalicəvi Turizm & SPA"
+                : language === "RU"
+                ? "Нафталан: Медтуризм и СПА"
+                : language === "AR"
+                ? "منتجعات نفطالان العلاجية والسبا"
+                : "Naftalan Medical & Wellness Retreats",
+          },
+        ]
+      : []),
+  ];
+
+  const [selectedService, setSelectedService] = useState(
+    () => (SERVICE_FLAGS.esim ? "/esim" : serviceOptions[0]?.value || "/transfer")
+  );
 
   const tabs: { id: SearchTab; label: string }[] = [
     {
@@ -63,8 +144,8 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
     },
     {
       id: "services",
-      label:
-        language === "AZ"
+      label: SERVICE_FLAGS.visa
+        ? language === "AZ"
           ? "e-Viza & eSIM"
           : language === "RU"
           ? "e-Visa и eSIM"
@@ -74,7 +155,14 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
           ? "التأشيرة و eSIM"
           : language === "DE"
           ? "e-Visum & eSIM"
-          : "e-Visa & eSIM",
+          : "e-Visa & eSIM"
+        : language === "AZ"
+        ? "eSIM 4G/5G"
+        : language === "RU"
+        ? "eSIM 4G/5G"
+        : language === "AR"
+        ? "شريحة eSIM"
+        : "eSIM 4G/5G",
     },
   ];
 
@@ -314,42 +402,11 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
                     onChange={(e) => setSelectedService(e.target.value)}
                     className="w-full bg-transparent text-sm font-medium text-ink-heading focus:outline-none cursor-pointer"
                   >
-                    <option value="/visa">
-                      {language === "AZ"
-                        ? "Rəsmi ASAN e-Viza (3 saat / 3 gün)"
-                        : language === "RU"
-                        ? "Официальная ASAN e-Visa (3 часа / 3 дня)"
-                        : language === "AR"
-                        ? "تأشيرة ASAN الرسمية (3 ساعات / 3 أيام)"
-                        : "Official ASAN e-Visa (3-Hour Urgent / Standard)"}
-                    </option>
-                    <option value="/esim">
-                      {language === "AZ"
-                        ? "Turist 4G/5G eSIM (Ani QR kod)"
-                        : language === "RU"
-                        ? "Туристическая eSIM 4G/5G (мгновенный QR)"
-                        : language === "AR"
-                        ? "شريحة إنترنت 4G/5G eSIM فورية"
-                        : "Tourist 4G/5G eSIM (Instant QR Delivery)"}
-                    </option>
-                    <option value="/custom-itinerary">
-                      {language === "AZ"
-                        ? "Fərdi Marşrut Planlayıcı"
-                        : language === "RU"
-                        ? "Конструктор индивидуального тура"
-                        : language === "AR"
-                        ? "مصمم برنامج السفر الخاص"
-                        : "Custom Private Itinerary Builder"}
-                    </option>
-                    <option value="/medical">
-                      {language === "AZ"
-                        ? "Naftalan Müalicəvi Turizm & SPA"
-                        : language === "RU"
-                        ? "Нафталан: Медтуризм и СПА"
-                        : language === "AR"
-                        ? "منتجعات نفطالان العلاجية والسبا"
-                        : "Naftalan Medical & Wellness Retreats"}
-                    </option>
+                    {serviceOptions.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>

@@ -3,8 +3,12 @@ import { validateBotProtection } from "@/lib/anti-bot";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { logger } from "@/lib/logger";
 import { visaService } from "@/services/visa.service";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 export async function POST(req: Request) {
+  if (!SERVICE_FLAGS.visa) {
+    return NextResponse.json({ error: "This service is temporarily unavailable." }, { status: 503 });
+  }
   try {
     // 1. Rate limiting: max 10 applications per 10 minutes per IP
     const ip = getClientIp(req);

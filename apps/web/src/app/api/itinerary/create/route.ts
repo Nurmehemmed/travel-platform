@@ -3,10 +3,14 @@ import { requireAdmin } from "@/lib/auth";
 import { logger } from "@/lib/logger";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { itineraryService } from "@/services/itinerary.service";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 const log = logger.withContext({ route: "/api/itinerary/create" });
 
 export async function POST(req: Request) {
+  if (!SERVICE_FLAGS.customItinerary) {
+    return NextResponse.json({ error: "This service is temporarily unavailable." }, { status: 503 });
+  }
   try {
     // 1. Rate limiting
     const clientIp = getClientIp(req);

@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 export const HomeFeaturedTrip: React.FC = () => {
   const { language } = useLanguage();
@@ -116,7 +117,7 @@ export const HomeFeaturedTrip: React.FC = () => {
             </p>
             <div className="mt-8">
               <Link
-                href="/custom-itinerary"
+                href={SERVICE_FLAGS.customItinerary ? "/custom-itinerary" : "/tours/sheki-cultural-journey"}
                 className="inline-flex items-center justify-center rounded-xl bg-cobalt-bright hover:bg-cobalt text-white px-8 py-3.5 text-sm font-medium transition-colors shadow-soft-card"
               >
                 {cta}

@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 interface HomeHeroProps {
   currentSlide?: number;
@@ -29,8 +30,8 @@ export const HomeHero: React.FC<HomeHeroProps> = () => {
       ? "Aserbaidschan entspannt entdecken"
       : "Thoughtful journeys across Azerbaijan";
 
-  const subtitle =
-    language === "AZ"
+  const subtitle = SERVICE_FLAGS.visa
+    ? language === "AZ"
       ? "Bakıdan Böyük Qafqaz zirvələrinə qədər fərdi turlar, rəsmi ASAN e-Viza və komfortlu transferlər — hamısı bir yerdə."
       : language === "RU"
       ? "Авторские туры от Баку до вершин Кавказа, официальная e-Visa и комфортные трансферы — спокойно и прозрачно."
@@ -40,7 +41,18 @@ export const HomeHero: React.FC<HomeHeroProps> = () => {
       ? "جولات خاصة من باكو إلى جبال القوقاز، تأشيرة ASAN الرسمية وتوصيل مريح من المطار."
       : language === "DE"
       ? "Private Touren von Baku in den Kaukasus, offizielles ASAN e-Visum und komfortable Transfers."
-      : "Curated private & small-group tours from Baku to the Great Caucasus, paired with official ASAN e-Visa and airport transfers.";
+      : "Curated private & small-group tours from Baku to the Great Caucasus, paired with official ASAN e-Visa and airport transfers."
+    : language === "AZ"
+      ? "Bakıdan Böyük Qafqaz zirvələrinə qədər fərdi turlar, komfortlu hava limanı transferləri və 4G/5G eSIM — hamısı bir yerdə."
+      : language === "RU"
+      ? "Авторские туры от Баку до вершин Кавказа, комфортные трансферы из аэропорта и туристическая eSIM 4G/5G."
+      : language === "FR"
+      ? "Circuits privés de Bakou aux sommets du Caucase, transferts aéroport confortables et eSIM 4G/5G instantanée."
+      : language === "AR"
+      ? "جولات خاصة من باكو إلى جبال القوقاز، مع خدمة توصيل مطار باكو وشريحة إنترنت eSIM الفورية."
+      : language === "DE"
+      ? "Private Touren von Baku in den Kaukasus, komfortable Flughafentransfers und sofortige 4G/5G-eSIM."
+      : "Curated private & small-group tours from Baku to the Great Caucasus, paired with 24/7 airport transfers and instant 4G/5G eSIM.";
 
   const ctaLabel =
     language === "AZ"

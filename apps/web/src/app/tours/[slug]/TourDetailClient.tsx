@@ -14,6 +14,7 @@ import { useLanguage } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency-context";
 import { useSiteSettings } from "@/lib/settings-context";
 import { SubpageNavbar } from "@/components/SubpageNavbar";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 import { HomeFooter } from "@/app/_components/home/HomeFooter";
 import { DatePicker } from "@/components/DatePicker";
 import { TourDeparturesPicker } from "@/components/TourDeparturesPicker";
@@ -234,8 +235,15 @@ Please confirm guide availability and pickup details.`;
           <>
             <Link href="/" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Home</Link>
             <Link href="/#tours" className="text-sm font-medium text-cobalt transition-colors">All Tours</Link>
-            <Link href="/visa" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">e-Visa</Link>
-            <Link href="/transfer" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Airport Transfer</Link>
+            {SERVICE_FLAGS.visa && (
+              <Link href="/visa" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">e-Visa</Link>
+            )}
+            {SERVICE_FLAGS.transfer && (
+              <Link href="/transfer" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Airport Transfer</Link>
+            )}
+            {SERVICE_FLAGS.esim && (
+              <Link href="/esim" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">eSIM</Link>
+            )}
             <Link href="/#reviews" className="text-sm font-medium text-ink-primary hover:text-cobalt transition-colors">Reviews</Link>
           </>
         }

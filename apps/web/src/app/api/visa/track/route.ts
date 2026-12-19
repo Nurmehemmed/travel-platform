@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { visaService } from "@/services/visa.service";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 export async function GET(req: Request) {
+  if (!SERVICE_FLAGS.visa) {
+    return NextResponse.json({ error: "This service is temporarily unavailable." }, { status: 503 });
+  }
   try {
     // 1. Rate Limiting to prevent brute-force enumeration attacks
     const ip = getClientIp(req);

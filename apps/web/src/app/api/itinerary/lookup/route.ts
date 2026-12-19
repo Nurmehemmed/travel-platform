@@ -2,10 +2,14 @@ import { NextResponse } from "next/server";
 import { db, customItineraries } from "@travel/db";
 import { eq } from "drizzle-orm";
 import { logger } from "@/lib/logger";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 const log = logger.withContext({ route: "/api/itinerary/lookup" });
 
 export async function GET(req: Request) {
+  if (!SERVICE_FLAGS.customItinerary) {
+    return NextResponse.json({ error: "This service is temporarily unavailable." }, { status: 503 });
+  }
   try {
     const { searchParams } = new URL(req.url);
     const ref = searchParams.get("ref") || searchParams.get("code");

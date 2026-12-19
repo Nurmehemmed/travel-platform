@@ -3,6 +3,7 @@ import { db, siteSettings } from "@travel/db";
 import { logger } from "@/lib/logger";
 import { COMPANY_CONTACT } from "@/lib/constants";
 import { CURRENT_BRAND } from "@/lib/brand";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 const log = logger.withContext({ route: "/api/settings" });
 
@@ -68,9 +69,9 @@ export async function GET() {
       operations: {
         floatingWhatsapp: settingsMap["operations_floating_whatsapp"] !== false && settingsMap["operations_floating_whatsapp"] !== "false",
         floatingServices: settingsMap["operations_floating_services"] !== false && settingsMap["operations_floating_services"] !== "false",
-        floatingItinerary: settingsMap["operations_floating_itinerary"] !== false && settingsMap["operations_floating_itinerary"] !== "false",
-        visaServiceActive: settingsMap["operations_visa_service"] !== false && settingsMap["operations_visa_service"] !== "false",
-        transferServiceActive: settingsMap["operations_transfer_service"] !== false && settingsMap["operations_transfer_service"] !== "false",
+        floatingItinerary: SERVICE_FLAGS.customItinerary && settingsMap["operations_floating_itinerary"] !== false && settingsMap["operations_floating_itinerary"] !== "false",
+        visaServiceActive: SERVICE_FLAGS.visa && settingsMap["operations_visa_service"] !== false && settingsMap["operations_visa_service"] !== "false",
+        transferServiceActive: SERVICE_FLAGS.transfer && settingsMap["operations_transfer_service"] !== false && settingsMap["operations_transfer_service"] !== "false",
         vehicleSedanActive: settingsMap["operations_vehicle_sedan_active"] !== false && settingsMap["operations_vehicle_sedan_active"] !== "false",
         vehicleSuvActive: settingsMap["operations_vehicle_suv_active"] !== false && settingsMap["operations_vehicle_suv_active"] !== "false",
         vehicleMinivanActive: settingsMap["operations_vehicle_minivan_active"] !== false && settingsMap["operations_vehicle_minivan_active"] !== "false",
@@ -135,9 +136,9 @@ export async function GET() {
       operations: {
         floatingWhatsapp: true,
         floatingServices: true,
-        floatingItinerary: true,
-        visaServiceActive: true,
-        transferServiceActive: true,
+        floatingItinerary: SERVICE_FLAGS.customItinerary,
+        visaServiceActive: SERVICE_FLAGS.visa,
+        transferServiceActive: SERVICE_FLAGS.transfer,
         vehicleSedanActive: true,
         vehicleSuvActive: true,
         vehicleMinivanActive: true,
