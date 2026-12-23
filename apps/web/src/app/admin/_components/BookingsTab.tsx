@@ -33,23 +33,20 @@ export const BookingsTab: React.FC<BookingsTabProps> = ({
   return (
     <div className="space-y-6">
       {/* ── Direct Tour Reservations & Date Requests ── */}
-      <div
-        className="rounded-2xl border bg-white shadow-sm overflow-hidden"
-        style={{ borderColor: "#e0f2fe" }}
-      >
-        <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-sky-100/80 bg-white shadow-soft-card overflow-hidden">
+        <div className="p-5 border-b border-sky-100/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="font-bold text-base text-slate-900 font-display">
+              <h2 className="font-semibold text-base text-ink-heading">
                 {language === "AZ"
                   ? `Birbaşa Tur Rezervasiyaları (${tourReservationsList.length})`
                   : `Direct Tour Date Reservations (${tourReservationsList.length})`}
               </h2>
-              <span className="rounded-full px-2 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-900 uppercase tracking-wider">
+              <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-sun/25 text-brand-950 uppercase tracking-wider">
                 {language === "AZ" ? "Əsas Səhifə Sorğuları" : "Homepage Inquiries"}
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               {language === "AZ"
                 ? "Əsas səhifədən daxil olan birbaşa rezervasiya sorğuları — lisenziyalı bələdçi və sürücü təyin edin"
                 : "Direct inquiries submitted from landing page — assign licensed guides and chauffeurs"}
@@ -61,10 +58,10 @@ export const BookingsTab: React.FC<BookingsTabProps> = ({
               <button
                 key={st}
                 onClick={() => setTourResStatusFilter(st)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium capitalize transition-colors cursor-pointer ${
                   tourResStatusFilter === st
-                    ? "bg-[#0f3460] text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-cobalt text-white shadow-2xs"
+                    : "bg-wash-input text-ink-primary hover:bg-wash-sky hover:text-cobalt"
                 }`}
               >
                 {st === "all"
@@ -77,7 +74,7 @@ export const BookingsTab: React.FC<BookingsTabProps> = ({
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/80 text-slate-500 font-semibold border-b border-slate-100">
+            <thead className="bg-wash-input/80 text-ink-muted font-semibold border-b border-sky-100/80">
               <tr>
                 <th className="px-5 py-3.5">
                   {language === "AZ" ? "Kod və Tarix" : "Ref & Date"}
@@ -199,8 +196,7 @@ export const BookingsTab: React.FC<BookingsTabProps> = ({
                     <td className="px-5 py-4 text-right">
                       <button
                         onClick={() => handleOpenTourResModal(r)}
-                        className="rounded-xl px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
-                        style={{ backgroundColor: "#0f3460" }}
+                        className="rounded-xl px-3 py-1.5 text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
                       >
                         {language === "AZ" ? "Bələdçi Təyin Et" : "Assign Guide / Manage"}
                       </button>
@@ -220,33 +216,30 @@ export const BookingsTab: React.FC<BookingsTabProps> = ({
       </div>
 
       {/* ── Registered Portal Account Bookings ── */}
-      <div
-        className="rounded-2xl border bg-white shadow-sm overflow-hidden"
-        style={{ borderColor: "#e0f2fe" }}
-      >
-        <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-sky-100/80 bg-white shadow-soft-card overflow-hidden">
+        <div className="p-5 border-b border-sky-100/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="font-bold text-base text-slate-900 font-display">
+            <h2 className="font-semibold text-base text-ink-heading">
               {language === "AZ"
                 ? `Qeydiyyatlı İstifadəçi Sifarişləri (${bookingsList.length})`
                 : `Registered Account Bookings (${bookingsList.length})`}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               {language === "AZ"
                 ? "Qeydiyyatlı istifadəçilər tərəfindən yaradılan sifarişlər"
                 : "Bookings created by registered users through checkout slots"}
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 flex-wrap">
             {["all", "pending", "confirmed", "cancelled"].map((st) => (
               <button
                 key={st}
                 onClick={() => setBookingStatusFilter(st)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium capitalize transition-colors cursor-pointer ${
                   bookingStatusFilter === st
-                    ? "bg-slate-900 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-cobalt text-white shadow-2xs"
+                    : "bg-wash-input text-ink-primary hover:bg-wash-sky hover:text-cobalt"
                 }`}
               >
                 {st === "all"
@@ -259,7 +252,7 @@ export const BookingsTab: React.FC<BookingsTabProps> = ({
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/80 text-slate-500 font-semibold border-b border-slate-100">
+            <thead className="bg-wash-input/80 text-ink-muted font-semibold border-b border-sky-100/80">
               <tr>
                 <th className="px-6 py-3.5">
                   {language === "AZ" ? "Sifariş ID" : "Booking ID"}
@@ -317,16 +310,22 @@ export const BookingsTab: React.FC<BookingsTabProps> = ({
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <select
-                        value={b.status}
-                        onChange={(e) => handleUpdateBookingStatus(b.id, e.target.value)}
-                        className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs bg-white text-slate-800 outline-none focus:border-[#0f3460] cursor-pointer"
-                      >
-                        <option value="pending">{adminT.status.pending}</option>
-                        <option value="confirmed">{adminT.status.confirmed}</option>
-                        <option value="cancelled">{adminT.status.cancelled}</option>
-                        <option value="refunded">{adminT.status.refunded}</option>
-                      </select>
+                      <div className="inline-flex items-center gap-1 rounded-xl bg-wash-input p-1 border border-sky-100">
+                        {(["pending", "confirmed", "cancelled", "refunded"] as const).map((st) => (
+                          <button
+                            key={st}
+                            type="button"
+                            onClick={() => handleUpdateBookingStatus(b.id, st)}
+                            className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer ${
+                              b.status === st
+                                ? "bg-cobalt text-white shadow-2xs"
+                                : "text-ink-muted hover:text-cobalt hover:bg-white"
+                            }`}
+                          >
+                            {adminT.status[st as keyof typeof adminT.status] || st}
+                          </button>
+                        ))}
+                      </div>
                     </td>
                   </tr>
                 ))}

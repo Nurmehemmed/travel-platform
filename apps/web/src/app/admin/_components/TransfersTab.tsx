@@ -41,27 +41,27 @@ export const TransfersTab: React.FC<TransfersTabProps> = ({
     <div className="space-y-6">
       {/* Stat cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm">
-          <span className="text-[11px] font-semibold text-slate-500 uppercase">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card">
+          <span className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
             {language === "AZ" ? "Cəmi Transferlər" : "Total Transfers"}
           </span>
-          <p className="text-2xl font-bold font-display text-slate-900 mt-1">
+          <p className="text-2xl font-bold text-ink-heading mt-1">
             {transfersList.length}
           </p>
         </div>
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm">
-          <span className="text-[11px] font-semibold text-amber-600 uppercase">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card">
+          <span className="text-[11px] font-semibold text-sun-warm uppercase tracking-wider">
             {language === "AZ" ? "Sürücü Gözləyən / Yeni" : "Awaiting Driver / New"}
           </span>
-          <p className="text-2xl font-bold font-display text-amber-600 mt-1">
+          <p className="text-2xl font-bold text-sun-warm mt-1">
             {transfersList.filter((t) => t.status === "pending").length}
           </p>
         </div>
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm">
-          <span className="text-[11px] font-semibold text-sky-600 uppercase">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card">
+          <span className="text-[11px] font-semibold text-cobalt uppercase tracking-wider">
             {language === "AZ" ? "Təsdiqlənmiş / Yolda" : "Confirmed / En Route"}
           </span>
-          <p className="text-2xl font-bold font-display text-sky-600 mt-1">
+          <p className="text-2xl font-bold text-cobalt mt-1">
             {
               transfersList.filter(
                 (t) => t.status === "confirmed" || t.status === "in_progress"
@@ -69,40 +69,40 @@ export const TransfersTab: React.FC<TransfersTabProps> = ({
             }
           </p>
         </div>
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm">
-          <span className="text-[11px] font-semibold text-emerald-600 uppercase">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card">
+          <span className="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider">
             {language === "AZ" ? "Tamamlanmış" : "Completed"}
           </span>
-          <p className="text-2xl font-bold font-display text-emerald-600 mt-1">
+          <p className="text-2xl font-bold text-emerald-600 mt-1">
             {transfersList.filter((t) => t.status === "completed").length}
           </p>
         </div>
       </div>
 
       {/* Filter & Search Bar + Tariff Matrix Button */}
-      <div className="p-4 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="p-4 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
-          <div className="flex items-center gap-2 w-full sm:w-80 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
-            <Search className="h-4 w-4 text-slate-400 shrink-0" />
+          <div className="flex items-center gap-2 w-full sm:w-80 rounded-xl bg-wash-input border border-sky-100 focus-within:border-cobalt focus-within:bg-white transition-colors px-3 py-2">
+            <Search className="h-4 w-4 text-ink-muted shrink-0" />
             <input
               type="text"
               placeholder={adminT.transfersTab.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent text-xs text-slate-800 outline-none"
+              className="w-full bg-transparent text-xs text-ink-heading placeholder:text-ink-muted outline-none"
             />
           </div>
 
           <button
             type="button"
             onClick={() => setIsZonesModalOpen(true)}
-            className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 hover:bg-sky-100 transition-colors cursor-pointer shadow-2xs whitespace-nowrap"
+            className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-cobalt bg-wash-sky border border-sky-100 hover:bg-sky-100/80 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Compass className="h-4 w-4 text-sky-600" />
+            <Compass className="h-4 w-4 text-cobalt" />
             <span>
               {language === "AZ" ? "Zonalar və Canlı Qiymət Matrisi" : "Zones & Live Tariff Matrix"}
             </span>
-            <span className="ml-1 rounded-full bg-sky-200/80 px-1.5 py-0.2 text-[10px] text-sky-900 font-bold">
+            <span className="ml-1 rounded-full bg-white px-2 py-0.2 text-[10px] text-cobalt font-bold">
               {TRANSFER_ZONES.length}
             </span>
           </button>
@@ -113,10 +113,10 @@ export const TransfersTab: React.FC<TransfersTabProps> = ({
             <button
               key={st}
               onClick={() => setTransferStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium capitalize transition-all cursor-pointer ${
                 transferStatusFilter === st
-                  ? "bg-[#0f3460] text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-cobalt text-white shadow-2xs"
+                  : "bg-wash-input text-ink-primary hover:bg-wash-sky hover:text-cobalt"
               }`}
             >
               {st === "all"
@@ -168,11 +168,11 @@ export const TransfersTab: React.FC<TransfersTabProps> = ({
       />
 
       {/* Transfers Table */}
-      <div className="rounded-2xl bg-white border border-[#e0f2fe] shadow-sm overflow-hidden">
+      <div className="rounded-2xl bg-white border border-sky-100/80 shadow-soft-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/75 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+              <tr className="border-b border-sky-100/80 bg-wash-input/80 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
                 <th className="py-3 px-4">{adminT.transfersTab.colRoute}</th>
                 <th className="py-3 px-4">{adminT.transfersTab.colFlight}</th>
                 <th className="py-3 px-4">{adminT.transfersTab.colPassenger}</th>
@@ -399,8 +399,7 @@ export const TransfersTab: React.FC<TransfersTabProps> = ({
                         </a>
                         <button
                           onClick={() => handleOpenTransferModal(item)}
-                          className="rounded-xl px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
-                          style={{ backgroundColor: "#0f3460" }}
+                          className="rounded-xl px-3 py-1.5 text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
                         >
                           {item.driverName
                             ? language === "AZ"

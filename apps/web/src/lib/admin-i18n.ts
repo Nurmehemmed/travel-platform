@@ -10,6 +10,7 @@ export interface AdminTranslations {
     bookings: string;
     visas: string;
     transfers: string;
+    esims: string;
     users: string;
     destinations: string;
     audit: string;
@@ -26,6 +27,7 @@ export interface AdminTranslations {
     bookings: string;
     visas: string;
     transfers: string;
+    esims: string;
     users: string;
     destinations: string;
     audit: string;
@@ -176,6 +178,19 @@ export interface AdminTranslations {
     cancel: string;
     complete: string;
   };
+  esimsTab: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    colOrder: string;
+    colCustomer: string;
+    colPlan: string;
+    colPricing: string;
+    colStatus: string;
+    colActions: string;
+    noEsims: string;
+    manageBtn: string;
+  };
   usersTab: {
     title: string;
     subtitle: string;
@@ -217,6 +232,7 @@ export interface AdminTranslations {
     cancelled: string;
     refunded: string;
     completed: string;
+    delivered: string;
     received: string;
     processing: string;
     issued: string;
@@ -255,6 +271,7 @@ export const ADMIN_TRANSLATIONS: Record<"EN" | "AZ", AdminTranslations> = {
       bookings: "Bookings",
       visas: "e-Visa Processing",
       transfers: "Airport Transfers",
+      esims: "Tourist eSIMs",
       users: "Users & Staff",
       destinations: "Destinations",
       audit: "Audit Trail",
@@ -271,6 +288,7 @@ export const ADMIN_TRANSLATIONS: Record<"EN" | "AZ", AdminTranslations> = {
       bookings: "Customer Bookings & Reservations",
       visas: "e-Visa Operations & Fulfillment Queue",
       transfers: "Airport Transfer Dispatch & Chauffeur Management",
+      esims: "Tourist eSIM Orders & QR Delivery",
       users: "User & Staff Directory",
       destinations: "Destinations & Regions",
       audit: "System Audit Trail & Security Logs",
@@ -421,6 +439,19 @@ export const ADMIN_TRANSLATIONS: Record<"EN" | "AZ", AdminTranslations> = {
       cancel: "Cancel",
       complete: "Complete",
     },
+    esimsTab: {
+      title: "Tourist eSIM Orders & QR Fulfillment",
+      subtitle: "Track 4G/5G tourist data orders, verify Payriff payments, and deliver QR codes",
+      searchPlaceholder: "Search order #, customer, email, phone, plan...",
+      colOrder: "Order & Date",
+      colCustomer: "Customer",
+      colPlan: "Plan & Device",
+      colPricing: "Price & Margin",
+      colStatus: "Status",
+      colActions: "Actions",
+      noEsims: "No eSIM orders match your search.",
+      manageBtn: "Manage / QR",
+    },
     usersTab: {
       title: "Users & Staff Directory",
       subtitle: "Platform administrators, managers, and registered travelers",
@@ -462,6 +493,7 @@ export const ADMIN_TRANSLATIONS: Record<"EN" | "AZ", AdminTranslations> = {
       cancelled: "Cancelled",
       refunded: "Refunded",
       completed: "Completed",
+      delivered: "Delivered",
       received: "Received",
       processing: "Processing",
       issued: "Issued",
@@ -498,6 +530,7 @@ export const ADMIN_TRANSLATIONS: Record<"EN" | "AZ", AdminTranslations> = {
       bookings: "Sifarişlər",
       visas: "e-Viza Əməliyyatları",
       transfers: "Aeroport Transferləri",
+      esims: "Turist eSIM",
       users: "İstifadəçilər və Heyət",
       destinations: "İstiqamətlər",
       audit: "Audit Girişləri",
@@ -514,6 +547,7 @@ export const ADMIN_TRANSLATIONS: Record<"EN" | "AZ", AdminTranslations> = {
       bookings: "Müştəri Sifarişləri və Rezervasiyalar",
       visas: "e-Viza Əməliyyatları və İcra Növbəsi",
       transfers: "Aeroport Transferləri və Sürücü İdarəetməsi",
+      esims: "Turist eSIM Sifarişləri və QR Çatdırılma",
       users: "İstifadəçi və Heyət Siyahısı",
       destinations: "İstiqamətlər və Regionlar",
       audit: "Sistem Audit və Təhlükəsizlik Girişləri",
@@ -664,6 +698,19 @@ export const ADMIN_TRANSLATIONS: Record<"EN" | "AZ", AdminTranslations> = {
       cancel: "Ləğv et",
       complete: "Tamamla",
     },
+    esimsTab: {
+      title: "Turist eSIM Sifarişləri və QR İcrası",
+      subtitle: "4G/5G turist internet sifarişlərini, ödənişləri və QR kod çatdırılmasını idarə edin",
+      searchPlaceholder: "Sifariş kodu, müştəri, e-poçt, telefon axtar...",
+      colOrder: "Sifariş və Tarix",
+      colCustomer: "Müştəri",
+      colPlan: "Paket və Cihaz",
+      colPricing: "Qiymət və Gəlir",
+      colStatus: "Status",
+      colActions: "Əməliyyatlar",
+      noEsims: "Axtarışa uyğun eSIM sifarişi tapılmadı.",
+      manageBtn: "İdarə Et / QR",
+    },
     usersTab: {
       title: "İstifadəçilər və Heyət Siyahısı",
       subtitle: "Platform inzibatçıları, menecerlər və qeydiyyatlı səyahətçilər",
@@ -705,6 +752,7 @@ export const ADMIN_TRANSLATIONS: Record<"EN" | "AZ", AdminTranslations> = {
       cancelled: "Ləğv edildi",
       refunded: "Qaytarıldı",
       completed: "Tamamlandı",
+      delivered: "Çatdırılıb",
       received: "Qəbul edildi",
       processing: "İcrada",
       issued: "Verildi",

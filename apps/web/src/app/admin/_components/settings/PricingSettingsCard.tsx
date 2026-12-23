@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
-import { DollarSign, ShieldCheck, Car, AlertTriangle, CheckCircle2, Save } from "lucide-react";
+import { DollarSign, ShieldCheck, Car, AlertTriangle, Save, Wifi } from "lucide-react";
 import { AdminLanguage } from "../types";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
+import { ESIM_PLANS } from "@/lib/esim-plans";
 
 interface PricingSettingsCardProps {
   language: AdminLanguage;
@@ -81,16 +83,20 @@ export const PricingSettingsCard: React.FC<PricingSettingsCardProps> = ({
   ];
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-7">
+    <div className="rounded-2xl border border-sky-100/80 bg-white p-6 shadow-soft-card space-y-7">
       {/* ─── Header ─── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sky-100/80 pb-4">
         <div>
           <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
             <DollarSign className="h-4 w-4 text-emerald-600" />
             <span>
-              {isAZ
-                ? "e-Viza və Aeroport Transfer Qiymət və Nəqliyyat İdarəetməsi"
-                : "e-Visa & Airport Transfer Fleet & Pricing Management"}
+              {SERVICE_FLAGS.visa
+                ? isAZ
+                  ? "e-Viza və Aeroport Transfer Qiymət və Nəqliyyat İdarəetməsi"
+                  : "e-Visa & Airport Transfer Fleet & Pricing Management"
+                : isAZ
+                ? "Turlar, Aeroport Transferi və eSIM Tarif İdarəetməsi"
+                : "Tours, Airport Transfer Fleet & eSIM Pricing"}
             </span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -105,72 +111,112 @@ export const PricingSettingsCard: React.FC<PricingSettingsCardProps> = ({
             type="button"
             onClick={handleSaveSettings}
             disabled={settingsSaving}
-            className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all cursor-pointer disabled:opacity-50 shrink-0"
-            style={{ backgroundColor: "#0f3460" }}
+            className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors cursor-pointer disabled:opacity-50 shrink-0"
           >
-            <Save className={`h-3.5 w-3.5 text-[#f59e0b] ${settingsSaving ? "animate-spin" : ""}`} />
+            <Save className={`h-3.5 w-3.5 text-sun ${settingsSaving ? "animate-spin" : ""}`} />
             <span>{settingsSaving ? (isAZ ? "Saxlanılır..." : "Saving...") : (isAZ ? "Dəyişiklikləri Saxla" : "Save Changes")}</span>
           </button>
         )}
       </div>
 
-      {/* ─── SECTION 1: e-Visa Pricing ─── */}
-      <div>
-        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-1.5">
-          <span>🛂</span>
-          <span>{isAZ ? "Elektron Viza Tarifləri" : "Electronic Visa Pricing"}</span>
-        </h4>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
-            <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
-              {isAZ ? "Standart e-Viza (3 gün)" : "Standard eVisa (3d)"}
-            </span>
-            <div className="flex items-center gap-1">
-              <span className="text-slate-400 font-bold">$</span>
-              <input
-                type="number"
-                value={settingsDraft["pricing_visa_standard"] ?? 45}
-                onChange={(e) =>
-                  setSettingsDraft((prev) => ({
-                    ...prev,
-                    pricing_visa_standard: Number(e.target.value),
-                  }))
-                }
-                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none focus:ring-2 focus:ring-sky-200"
-              />
+      {/* ─── SECTION 1: e-Visa Pricing (only when Visa service is enabled) ─── */}
+      {SERVICE_FLAGS.visa && (
+        <div>
+          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-1.5">
+            <span>🛂</span>
+            <span>{isAZ ? "Elektron Viza Tarifləri" : "Electronic Visa Pricing"}</span>
+          </h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+              <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
+                {isAZ ? "Standart e-Viza (3 gün)" : "Standard eVisa (3d)"}
+              </span>
+              <div className="flex items-center gap-1">
+                <span className="text-slate-400 font-bold">$</span>
+                <input
+                  type="number"
+                  value={settingsDraft["pricing_visa_standard"] ?? 45}
+                  onChange={(e) =>
+                    setSettingsDraft((prev) => ({
+                      ...prev,
+                      pricing_visa_standard: Number(e.target.value),
+                    }))
+                  }
+                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none focus:ring-2 focus:ring-sky-200"
+                />
+              </div>
+              <span className="text-[10px] text-slate-400 mt-1 block">
+                {isAZ ? "Dövlət rüsumu daxildir ($26)" : "Includes govt fee ($26)"}
+              </span>
             </div>
-            <span className="text-[10px] text-slate-400 mt-1 block">
-              {isAZ ? "Dövlət rüsumu daxildir ($26)" : "Includes govt fee ($26)"}
-            </span>
-          </div>
 
-          <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/40">
-            <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wider block mb-1">
-              {isAZ ? "Təcili e-Viza (3 saat)" : "Urgent eVisa (3h)"}
-            </span>
-            <div className="flex items-center gap-1">
-              <span className="text-amber-700 font-bold">$</span>
-              <input
-                type="number"
-                value={settingsDraft["pricing_visa_urgent"] ?? 85}
-                onChange={(e) =>
-                  setSettingsDraft((prev) => ({
-                    ...prev,
-                    pricing_visa_urgent: Number(e.target.value),
-                  }))
-                }
-                className="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none focus:ring-2 focus:ring-amber-200"
-              />
+            <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/40">
+              <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wider block mb-1">
+                {isAZ ? "Təcili e-Viza (3 saat)" : "Urgent eVisa (3h)"}
+              </span>
+              <div className="flex items-center gap-1">
+                <span className="text-amber-700 font-bold">$</span>
+                <input
+                  type="number"
+                  value={settingsDraft["pricing_visa_urgent"] ?? 85}
+                  onChange={(e) =>
+                    setSettingsDraft((prev) => ({
+                      ...prev,
+                      pricing_visa_urgent: Number(e.target.value),
+                    }))
+                  }
+                  className="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none focus:ring-2 focus:ring-amber-200"
+                />
+              </div>
+              <span className="text-[10px] text-amber-700 mt-1 block">
+                {isAZ ? "Təcili rüsum daxildir ($61)" : "Includes urgent fee ($61)"}
+              </span>
             </div>
-            <span className="text-[10px] text-amber-700 mt-1 block">
-              {isAZ ? "Təcili rüsum daxildir ($61)" : "Includes urgent fee ($61)"}
-            </span>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* ─── SECTION 2: Transfer Vehicle Fleet & Availability Cards ─── */}
-      <div>
+      {/* ─── SECTION 2: Tourist eSIM Plans Overview (when eSIM is active) ─── */}
+      {SERVICE_FLAGS.esim && (
+        <div>
+          <div className="flex items-center justify-between mb-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+              <Wifi className="h-4 w-4 text-purple-600" />
+              <span>{isAZ ? "Aktiv Turist eSIM Paketləri" : "Active Tourist eSIM Plans"}</span>
+            </h4>
+            <span className="text-[10px] font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full">
+              {isAZ ? "Canlı Kataloq" : "Live Catalog"}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {ESIM_PLANS.map((plan) => (
+              <div
+                key={plan.id}
+                className="p-3.5 rounded-xl border border-purple-100 bg-purple-50/30 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-xs font-bold text-slate-900 block">
+                    {plan.name}
+                  </span>
+                  <span className="text-[11px] text-slate-500">
+                    {plan.dataGb} GB &middot; {plan.durationDays} {isAZ ? "gün" : "days"}
+                  </span>
+                </div>
+                <div className="mt-2.5 pt-2 border-t border-purple-100 flex items-center justify-between text-xs">
+                  <span className="font-bold text-slate-900">${plan.priceUsd}</span>
+                  <span className="text-[10px] font-semibold text-emerald-700">
+                    {isAZ ? "Gəlir" : "Margin"}: +${plan.commissionUsd}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ─── SECTION 3: Transfer Vehicle Fleet & Availability Cards ─── */}
+      {SERVICE_FLAGS.transfer && (
+        <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
@@ -306,6 +352,7 @@ export const PricingSettingsCard: React.FC<PricingSettingsCardProps> = ({
           })}
         </div>
       </div>
+      )}
 
       {/* ─── SECTION 3: Round-Trip Discount & SLA Rules ─── */}
       <div className="border-t border-slate-100 pt-5">
@@ -314,52 +361,56 @@ export const PricingSettingsCard: React.FC<PricingSettingsCardProps> = ({
           <span>{isAZ ? "Endirim və Zəmanət Qaydaları (SLA)" : "Discounts & SLA Guarantee Parameters"}</span>
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40">
-            <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block mb-1">
-              {isAZ ? "Gediş-Dönüş Endirimi (%)" : "Round-Trip Discount (%)"}
-            </span>
-            <div className="flex items-center gap-1">
-              <span className="text-emerald-600 font-bold">%</span>
-              <input
-                type="number"
-                value={settingsDraft["pricing_transfer_roundtrip_discount"] ?? 10}
-                onChange={(e) =>
-                  setSettingsDraft((prev) => ({
-                    ...prev,
-                    pricing_transfer_roundtrip_discount: Number(e.target.value),
-                  }))
-                }
-                className="w-full rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none"
-              />
-            </div>
-            <span className="text-[10px] text-emerald-700 mt-1 block">
-              {isAZ ? "Hər iki istiqamətə tətbiq olunur" : "Applied to both legs"}
-            </span>
-          </div>
+          {SERVICE_FLAGS.transfer && (
+            <>
+              <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40">
+                <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block mb-1">
+                  {isAZ ? "Gediş-Dönüş Endirimi (%)" : "Round-Trip Discount (%)"}
+                </span>
+                <div className="flex items-center gap-1">
+                  <span className="text-emerald-600 font-bold">%</span>
+                  <input
+                    type="number"
+                    value={settingsDraft["pricing_transfer_roundtrip_discount"] ?? 10}
+                    onChange={(e) =>
+                      setSettingsDraft((prev) => ({
+                        ...prev,
+                        pricing_transfer_roundtrip_discount: Number(e.target.value),
+                      }))
+                    }
+                    className="w-full rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none"
+                  />
+                </div>
+                <span className="text-[10px] text-emerald-700 mt-1 block">
+                  {isAZ ? "Hər iki istiqamətə tətbiq olunur" : "Applied to both legs"}
+                </span>
+              </div>
 
-          <div className="p-3.5 rounded-xl border border-sky-200 bg-sky-50/50">
-            <span className="text-[11px] font-bold text-sky-800 block mb-1">
-              {isAZ ? "Transfer İlkin Depoziti (%)" : "Transfer Down Payment (%)"}
-            </span>
-            <div className="flex items-center gap-1.5">
-              <input
-                type="number"
-                min="0"
-                max="100"
-                value={settingsDraft["pricing_transfer_deposit_percent"] ?? 20}
-                onChange={(e) =>
-                  setSettingsDraft((prev) => ({
-                    ...prev,
-                    pricing_transfer_deposit_percent: Number(e.target.value),
-                  }))
-                }
-                className="w-full rounded-lg border border-sky-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none"
-              />
-            </div>
-            <span className="text-[10px] text-sky-700 mt-1 block">
-              {isAZ ? "Transfer üçün onlayn depozit (qalanı çatdırılmada)" : "Transfer online deposit; remainder on arrival"}
-            </span>
-          </div>
+              <div className="p-3.5 rounded-xl border border-sky-200 bg-sky-50/50">
+                <span className="text-[11px] font-bold text-sky-800 block mb-1">
+                  {isAZ ? "Transfer İlkin Depoziti (%)" : "Transfer Down Payment (%)"}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    value={settingsDraft["pricing_transfer_deposit_percent"] ?? 20}
+                    onChange={(e) =>
+                      setSettingsDraft((prev) => ({
+                        ...prev,
+                        pricing_transfer_deposit_percent: Number(e.target.value),
+                      }))
+                    }
+                    className="w-full rounded-lg border border-sky-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none"
+                  />
+                </div>
+                <span className="text-[10px] text-sky-700 mt-1 block">
+                  {isAZ ? "Transfer üçün onlayn depozit (qalanı çatdırılmada)" : "Transfer online deposit; remainder on arrival"}
+                </span>
+              </div>
+            </>
+          )}
 
           <div className="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/50">
             <span className="text-[11px] font-bold text-indigo-800 block mb-1">
@@ -385,7 +436,9 @@ export const PricingSettingsCard: React.FC<PricingSettingsCardProps> = ({
             </span>
           </div>
 
-          <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50">
+          {SERVICE_FLAGS.transfer && (
+            <>
+              <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/50">
             <span className="text-[11px] font-bold text-amber-800 block mb-1">
               {isAZ ? "Minimum Sifariş Vaxtı (Saat)" : "Min Lead Time (Hours)"}
             </span>
@@ -485,6 +538,8 @@ export const PricingSettingsCard: React.FC<PricingSettingsCardProps> = ({
               {isAZ ? "24/7 əməliyyat dəstəyi" : "24/7 flight coordination"}
             </span>
           </div>
+            </>
+          )}
         </div>
       </div>
     </div>

@@ -44,8 +44,8 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
   if (!isOpen) return null;
 
   return (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto border border-sky-100">
+        <div className="fixed inset-0 z-50 bg-brand-950/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl shadow-search-bar max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto modal-scrollbar border border-sky-100">
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-3">
@@ -147,7 +147,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                       }
                     }}
                     placeholder="e.g. Gobustan, Gabala, Sheki"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:border-[#0f3460] focus:ring-1 focus:ring-[#0f3460]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-sky-100 bg-wash-input text-base sm:text-xs text-ink-heading placeholder:text-ink-muted focus:outline-none focus:border-cobalt focus:bg-white focus:ring-1 focus:ring-cobalt"
                   />
                 </div>
 
@@ -161,7 +161,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                     value={destFormCountry}
                     onChange={(e) => setDestFormCountry(e.target.value)}
                     placeholder="e.g. Azerbaijan"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:border-[#0f3460] focus:ring-1 focus:ring-[#0f3460]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-sky-100 bg-wash-input text-base sm:text-xs text-ink-heading placeholder:text-ink-muted focus:outline-none focus:border-cobalt focus:bg-white focus:ring-1 focus:ring-cobalt"
                   />
                 </div>
               </div>
@@ -185,7 +185,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                         )
                       }
                       placeholder="e.g. gobustan"
-                      className="w-full pl-7 pr-3.5 py-2.5 rounded-xl border border-slate-200 font-mono text-base sm:text-xs text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:border-[#0f3460] focus:ring-1 focus:ring-[#0f3460]"
+                      className="w-full pl-7 pr-3.5 py-2.5 rounded-xl border border-sky-100 bg-wash-input font-mono text-base sm:text-xs text-ink-heading placeholder:text-ink-muted focus:outline-none focus:border-cobalt focus:bg-white focus:ring-1 focus:ring-cobalt"
                     />
                   </div>
                   <span className="text-[10px] text-slate-400 mt-1 block">
@@ -205,7 +205,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                     value={destFormHeroImage}
                     onChange={(e) => setDestFormHeroImage(e.target.value)}
                     placeholder="https://images.unsplash.com/..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-base sm:text-xs text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:border-[#0f3460] focus:ring-1 focus:ring-[#0f3460]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-sky-100 bg-wash-input text-base sm:text-xs text-ink-heading placeholder:text-ink-muted focus:outline-none focus:border-cobalt focus:bg-white focus:ring-1 focus:ring-cobalt"
                   />
                   <span className="text-[10px] text-slate-400 mt-1 block">
                     {language === "AZ"
@@ -262,8 +262,7 @@ export const DestinationModal: React.FC<DestinationModalProps> = ({
                 <button
                   type="submit"
                   disabled={destSaving}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white shadow-md hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
-                  style={{ backgroundColor: "#0f3460" }}
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {destSaving ? (
                     <>

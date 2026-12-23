@@ -16,11 +16,11 @@ export const AnnouncementSettingsCard: React.FC<AnnouncementSettingsCardProps> =
   setSettingsDraft,
 }) => {
   return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
-          <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <div className="rounded-2xl border border-sky-100/80 bg-white p-6 shadow-soft-card space-y-5">
+          <div className="border-b border-sky-100/80 pb-3 flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <Megaphone className="h-4 w-4 text-[#f59e0b]" />
+              <h3 className="font-semibold text-ink-heading text-sm flex items-center gap-2">
+                <Megaphone className="h-4 w-4 text-sun-warm" />
                 <span>
                   {language === "AZ"
                     ? "Sayt Üzrə Canlı Elan Zolağı"
@@ -61,9 +61,9 @@ export const AnnouncementSettingsCard: React.FC<AnnouncementSettingsCardProps> =
 
           {/* Banner Preview */}
           {settingsDraft["announcement_active"] && (
-            <div className="p-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 flex items-center justify-between text-xs font-semibold shadow-sm">
+            <div className="p-3 rounded-xl bg-wash-sky border border-sky-200/80 text-ink-heading flex items-center justify-between text-xs font-medium shadow-2xs">
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[10px] uppercase font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-cobalt text-white text-[10px] uppercase font-bold">
                   {settingsDraft["announcement_badge"] ||
                     (language === "AZ" ? "Təklif" : "Offer")}
                 </span>
@@ -74,7 +74,7 @@ export const AnnouncementSettingsCard: React.FC<AnnouncementSettingsCardProps> =
                       : "Preview announcement text goes here...")}
                 </span>
               </div>
-              <span className="text-[11px] underline font-bold cursor-pointer">
+              <span className="text-[11px] text-cobalt underline font-semibold cursor-pointer">
                 {settingsDraft["announcement_link"] ||
                   (language === "AZ" ? "Ətraflı" : "Learn More")}{" "}
                 ↗

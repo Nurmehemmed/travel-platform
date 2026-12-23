@@ -6,3 +6,4 @@ export * from "./DestinationModal";
 export * from "./LightboxModal";
 export * from "./TransferZonesModal";
 export * from "./TourDeparturesModal";
+export * from "./EsimModal";

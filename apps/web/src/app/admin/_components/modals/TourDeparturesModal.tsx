@@ -155,30 +155,30 @@ export function TourDeparturesModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-950/50 backdrop-blur-sm animate-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-3xl rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-3xl rounded-3xl bg-white shadow-search-bar overflow-hidden border border-sky-100 flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 bg-gradient-to-r from-[#061225] to-[#0f3460] text-white flex items-center justify-between">
+        <div className="p-5 border-b border-sky-100 bg-gradient-to-r from-wash-sky via-wash-lavender to-wash-mist text-ink-heading flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-white/10 text-emerald-400 border border-white/15">
+            <div className="p-2.5 rounded-xl bg-cobalt text-white shadow-2xs">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-base text-white font-display">
+                <h3 className="font-semibold text-base text-ink-heading">
                   Guaranteed Departures & Capacity
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                   {slots.length} Active Slots
                 </span>
               </div>
-              <p className="text-xs text-blue-100/80 truncate max-w-md mt-0.5">
+              <p className="text-xs text-ink-muted truncate max-w-md mt-0.5">
                 {tour.title}
               </p>
             </div>
@@ -186,21 +186,21 @@ export function TourDeparturesModal({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full bg-white/10 text-white/80 hover:bg-white/20 transition-colors"
+            className="p-1.5 rounded-full bg-white text-ink-muted hover:text-ink-heading border border-sky-100 transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Action Controls Banner */}
-        <div className="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-4 bg-wash-input/70 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <button
               onClick={handleBulkGenerate}
               disabled={generating}
-              className="px-3.5 py-1.5 rounded-xl bg-[#0f3460] hover:bg-[#1a4a80] text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-semibold transition-all shadow-2xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
             >
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+              <Sparkles className="h-3.5 w-3.5 text-sun" />
               <span>{generating ? "Generating..." : "⚡ Generate 8-Week Schedule (Tue/Sat)"}</span>
             </button>
 
@@ -311,14 +311,14 @@ export function TourDeparturesModal({
                   type="checkbox"
                   checked={newIsGuaranteed}
                   onChange={(e) => setNewIsGuaranteed(e.target.checked)}
-                  className="rounded text-[#0f3460]"
+                  className="rounded text-cobalt"
                 />
                 <span>Mark 100% Guaranteed from day 1</span>
               </label>
 
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-xl bg-[#0f3460] text-white text-xs font-bold hover:bg-[#1a4a80] transition-colors"
+                className="px-4 py-1.5 rounded-xl bg-cobalt text-white text-xs font-semibold hover:bg-cobalt-hover transition-colors"
               >
                 Save Departure Slot
               </button>
@@ -327,21 +327,21 @@ export function TourDeparturesModal({
         )}
 
         {/* Departures Table */}
-        <div className="overflow-y-auto flex-1 p-5">
+        <div className="overflow-y-auto modal-scrollbar flex-1 p-5">
           {loading ? (
-            <div className="py-12 text-center text-xs text-slate-400">Loading departures...</div>
+            <div className="py-12 text-center text-xs text-ink-muted">Loading departures...</div>
           ) : slots.length === 0 ? (
             <div className="py-12 text-center space-y-3">
               <Calendar className="h-10 w-10 text-slate-300 mx-auto" />
-              <p className="text-xs text-slate-500 font-medium">
+              <p className="text-xs text-ink-muted font-medium">
                 No active departure slots in database for this tour yet.
               </p>
               <button
                 onClick={handleBulkGenerate}
                 disabled={generating}
-                className="px-4 py-2 rounded-xl bg-[#0f3460] text-white text-xs font-bold shadow-sm inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-semibold shadow-2xs inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+                <Sparkles className="h-3.5 w-3.5 text-sun" />
                 <span>Generate Guaranteed Schedule Now</span>
               </button>
             </div>

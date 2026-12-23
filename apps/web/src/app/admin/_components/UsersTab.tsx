@@ -17,16 +17,13 @@ export const UsersTab: React.FC<UsersTabProps> = ({
   handleUpdateUserRole,
 }) => {
   return (
-    <div
-      className="rounded-2xl border bg-white shadow-sm overflow-hidden"
-      style={{ borderColor: "#e0f2fe" }}
-    >
-      <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="rounded-2xl border border-sky-100/80 bg-white shadow-soft-card overflow-hidden">
+      <div className="p-5 border-b border-sky-100/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-bold text-base text-slate-900 font-display">
+          <h2 className="font-semibold text-base text-ink-heading">
             {adminT.usersTab.title} ({usersList.length})
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             {adminT.usersTab.subtitle}
           </p>
         </div>
@@ -34,7 +31,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-50/80 text-slate-500 font-semibold border-b border-slate-100">
+          <thead className="bg-wash-input/80 text-ink-muted font-semibold border-b border-sky-100/80">
             <tr>
               <th className="px-6 py-3.5">{adminT.usersTab.colUser}</th>
               <th className="px-6 py-3.5">{adminT.common.email}</th>
@@ -50,33 +47,34 @@ export const UsersTab: React.FC<UsersTabProps> = ({
           </thead>
           <tbody className="divide-y divide-slate-100">
             {usersList.map((u) => (
-              <tr key={u.id} className="hover:bg-slate-50/60 transition-colors">
+              <tr key={u.id} className="hover:bg-wash-input/40 transition-colors">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-2.5">
                     <div
-                      className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm"
-                      style={{
-                        backgroundColor: u.role === "admin" ? "#0f3460" : "#f59e0b",
-                      }}
+                      className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold shadow-2xs ${
+                        u.role === "admin"
+                          ? "bg-cobalt text-white"
+                          : "bg-sun text-brand-950"
+                      }`}
                     >
                       {u.name ? u.name.charAt(0).toUpperCase() : u.email.charAt(0).toUpperCase()}
                     </div>
-                    <span className="font-bold text-slate-900">
+                    <span className="font-semibold text-ink-heading">
                       {u.name || adminT.usersTab.userRole}
                     </span>
                   </div>
                 </td>
-                <td className="px-6 py-4 text-slate-600 font-mono text-[11px]">
+                <td className="px-6 py-4 text-ink-primary font-mono text-[11px]">
                   {u.email}
                 </td>
                 <td className="px-6 py-4">
                   <span
                     className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                       u.role === "admin"
-                        ? "bg-purple-100 text-purple-900"
+                        ? "bg-wash-lavender text-cobalt"
                         : u.role === "agent"
-                        ? "bg-blue-100 text-blue-900"
-                        : "bg-slate-100 text-slate-700"
+                        ? "bg-wash-sky text-cobalt"
+                        : "bg-wash-input text-ink-primary"
                     }`}
                   >
                     {u.role === "admin"
@@ -86,29 +84,40 @@ export const UsersTab: React.FC<UsersTabProps> = ({
                       : adminT.usersTab.userRole}
                   </span>
                 </td>
-                <td className="px-6 py-4 font-semibold text-slate-800">
+                <td className="px-6 py-4 font-semibold text-ink-heading">
                   {u.bookingCount || 0}
                 </td>
-                <td className="px-6 py-4 text-slate-400">
+                <td className="px-6 py-4 text-ink-muted">
                   {new Date(u.createdAt).toLocaleDateString()}
                 </td>
                 <td className="px-6 py-4 text-right">
-                  <select
-                    value={u.role}
-                    onChange={(e) => handleUpdateUserRole(u.id, e.target.value)}
-                    className="px-2.5 py-1 rounded-lg border border-slate-200 text-xs bg-white text-slate-800 outline-none focus:border-[#0f3460] cursor-pointer"
-                  >
-                    <option value="customer">{adminT.usersTab.userRole}</option>
-                    <option value="agent">{adminT.usersTab.staffRole}</option>
-                    <option value="admin">{adminT.usersTab.adminRole}</option>
-                  </select>
+                  <div className="inline-flex items-center gap-1 rounded-xl bg-wash-input p-1 border border-sky-100">
+                    {[
+                      { value: "customer", label: adminT.usersTab.userRole },
+                      { value: "agent", label: adminT.usersTab.staffRole },
+                      { value: "admin", label: adminT.usersTab.adminRole },
+                    ].map((roleOpt) => (
+                      <button
+                        key={roleOpt.value}
+                        type="button"
+                        onClick={() => handleUpdateUserRole(u.id, roleOpt.value)}
+                        className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer ${
+                          u.role === roleOpt.value
+                            ? "bg-cobalt text-white shadow-2xs"
+                            : "text-ink-muted hover:text-cobalt hover:bg-white"
+                        }`}
+                      >
+                        {roleOpt.label}
+                      </button>
+                    ))}
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
         {usersList.length === 0 && (
-          <div className="py-10 text-center text-xs text-slate-500">
+          <div className="py-10 text-center text-xs text-ink-muted">
             {language === "AZ" ? "İstifadəçi tapılmadı." : "No users found."}
           </div>
         )}

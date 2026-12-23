@@ -44,74 +44,74 @@ export const DestinationsTab: React.FC<DestinationsTabProps> = ({
     <div className="space-y-6">
       {/* Stat Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
               {adminT.stats.totalDestinations}
             </span>
-            <p className="text-2xl font-bold font-display text-slate-900 mt-1">
+            <p className="text-2xl font-bold text-ink-heading mt-1">
               {destinationsList.length}
             </p>
-            <span className="text-[11px] text-slate-400 mt-0.5 block">
+            <span className="text-[11px] text-ink-muted mt-0.5 block">
               {adminT.stats.catalogedRegions}
             </span>
           </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 text-sky-600 border border-sky-100">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-wash-sky text-cobalt">
             <MapPin className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-amber-600 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-sun-warm uppercase tracking-wider">
               {adminT.stats.azerbaijanRegions}
             </span>
-            <p className="text-2xl font-bold font-display text-amber-600 mt-1">
+            <p className="text-2xl font-bold text-ink-heading mt-1">
               {
                 destinationsList.filter((d) =>
                   d.country?.toLowerCase().includes("azerbaijan")
                 ).length
               }
             </p>
-            <span className="text-[11px] text-amber-600/70 mt-0.5 block">
+            <span className="text-[11px] text-ink-muted mt-0.5 block">
               Baku, Sheki, Gobustan & more
             </span>
           </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-100">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-sun-warm">
             <Globe className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card flex items-center justify-between">
           <div>
             <span className="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider">
               {adminT.stats.linkedTours}
             </span>
-            <p className="text-2xl font-bold font-display text-emerald-600 mt-1">
+            <p className="text-2xl font-bold text-ink-heading mt-1">
               {destinationsList.reduce((acc, d) => acc + (d.tourCount || 0), 0)}
             </p>
-            <span className="text-[11px] text-emerald-600/70 mt-0.5 block">
+            <span className="text-[11px] text-ink-muted mt-0.5 block">
               {adminT.stats.activeTourPackages}
             </span>
           </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
             <Compass className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-indigo-600 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-cobalt uppercase tracking-wider">
               {adminT.stats.topDestination}
             </span>
-            <p className="text-lg font-bold font-display text-indigo-900 mt-1 truncate max-w-[150px]">
+            <p className="text-lg font-bold text-ink-heading mt-1 truncate max-w-[150px]">
               {destinationsList.length > 0
                 ? [...destinationsList].sort(
                     (a, b) => (b.tourCount || 0) - (a.tourCount || 0)
                   )[0]?.name || "Baku"
                 : "None"}
             </p>
-            <span className="text-[11px] text-indigo-600/70 mt-0.5 block">
+            <span className="text-[11px] text-ink-muted mt-0.5 block">
               {destinationsList.length > 0
                 ? `${
                     [...destinationsList].sort(
@@ -121,27 +121,27 @@ export const DestinationsTab: React.FC<DestinationsTabProps> = ({
                 : "0 packages"}
             </span>
           </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-wash-lavender text-cobalt">
             <Sparkles className="h-5 w-5" />
           </div>
         </div>
       </div>
 
       {/* Search & Actions Toolbar */}
-      <div className="p-4 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="relative flex-1 w-full max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted" />
           <input
             type="text"
             value={destSearchQuery}
             onChange={(e) => setDestSearchQuery(e.target.value)}
             placeholder={adminT.destinationsTab.searchPlaceholder}
-            className="w-full pl-10 pr-9 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0f3460] bg-slate-50 focus:bg-white transition-all"
+            className="w-full pl-10 pr-9 py-2 rounded-xl border border-sky-100 text-xs text-ink-heading placeholder:text-ink-muted focus:outline-none focus:border-cobalt bg-wash-input focus:bg-white transition-all"
           />
           {destSearchQuery && (
             <button
               onClick={() => setDestSearchQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink-heading cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -149,7 +149,7 @@ export const DestinationsTab: React.FC<DestinationsTabProps> = ({
         </div>
 
         <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-          <span className="text-xs font-semibold text-slate-500 hidden sm:inline">
+          <span className="text-xs font-medium text-ink-muted hidden sm:inline">
             {language === "AZ"
               ? `${destinationsList.length} istiqamətdən ${filteredDestinations.length}-i göstərilir`
               : `Showing ${filteredDestinations.length} of ${destinationsList.length} destinations`}
@@ -157,10 +157,9 @@ export const DestinationsTab: React.FC<DestinationsTabProps> = ({
           <button
             type="button"
             onClick={handleOpenCreateDestination}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-md hover:opacity-90 transition-all cursor-pointer whitespace-nowrap"
-            style={{ backgroundColor: "#0f3460" }}
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-all cursor-pointer whitespace-nowrap"
           >
-            <Plus className="h-4 w-4 text-[#f59e0b]" />
+            <Plus className="h-4 w-4 text-sun" />
             <span>{adminT.destinationsTab.addBtn}</span>
           </button>
         </div>
@@ -168,14 +167,14 @@ export const DestinationsTab: React.FC<DestinationsTabProps> = ({
 
       {/* Destination Cards Grid */}
       {filteredDestinations.length === 0 ? (
-        <div className="p-12 rounded-2xl bg-white border border-[#e0f2fe] text-center space-y-3">
-          <div className="flex h-12 w-12 mx-auto items-center justify-center rounded-full bg-slate-100 text-slate-400">
+        <div className="p-12 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card text-center space-y-3">
+          <div className="flex h-12 w-12 mx-auto items-center justify-center rounded-full bg-wash-sky text-cobalt">
             <MapPin className="h-6 w-6" />
           </div>
-          <h3 className="font-bold text-base text-slate-800">
+          <h3 className="font-semibold text-base text-ink-heading">
             {language === "AZ" ? "İstiqamət Tapılmadı" : "No Destinations Found"}
           </h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <p className="text-xs text-ink-muted max-w-sm mx-auto">
             {destSearchQuery
               ? language === "AZ"
                 ? `"${destSearchQuery}" sorğusuna uyğun istiqamət tapılmadı.`
@@ -187,14 +186,14 @@ export const DestinationsTab: React.FC<DestinationsTabProps> = ({
           {destSearchQuery ? (
             <button
               onClick={() => setDestSearchQuery("")}
-              className="px-4 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition-colors cursor-pointer"
+              className="px-4 py-1.5 rounded-xl bg-wash-input text-ink-primary text-xs font-semibold hover:bg-wash-sky transition-colors cursor-pointer"
             >
               {language === "AZ" ? "Axtarışı Təmizlə" : "Clear Search"}
             </button>
           ) : (
             <button
               onClick={handleOpenCreateDestination}
-              className="px-4 py-2 rounded-xl bg-[#0f3460] text-white text-xs font-bold shadow-sm cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-semibold shadow-xs cursor-pointer"
             >
               {adminT.destinationsTab.addBtn}
             </button>
@@ -205,7 +204,7 @@ export const DestinationsTab: React.FC<DestinationsTabProps> = ({
           {filteredDestinations.map((d) => (
             <div
               key={d.id}
-              className="group rounded-2xl border bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between border-[#e0f2fe] hover:border-sky-300"
+              className="group rounded-2xl border bg-white overflow-hidden shadow-soft-card hover:shadow-search-bar transition-all duration-300 flex flex-col justify-between border-sky-100/80 hover:border-cobalt/35"
             >
               {/* Image Header with Gradient Overlay */}
               <div className="relative h-48 w-full bg-slate-900 overflow-hidden">

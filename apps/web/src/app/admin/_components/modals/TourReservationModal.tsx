@@ -4,6 +4,7 @@ import React from "react";
 import { X, MessageCircle } from "lucide-react";
 import { TourReservationItem, AdminLanguage } from "../types";
 import { CURRENT_BRAND } from "@/lib/brand";
+import { CustomSelect } from "@/components/CustomSelect";
 
 interface TourReservationModalProps {
   isOpen: boolean;
@@ -43,8 +44,8 @@ export const TourReservationModal: React.FC<TourReservationModalProps> = ({
   if (!isOpen || !selectedTourRes) return null;
 
   return (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto border border-amber-100">
+        <div className="fixed inset-0 z-50 bg-brand-950/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl shadow-search-bar max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto modal-scrollbar border border-sky-100">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
@@ -172,29 +173,35 @@ export const TourReservationModal: React.FC<TourReservationModalProps> = ({
               {/* Right: Guide Assignment Form */}
               <form onSubmit={handleUpdateTourRes} className="space-y-4 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">
+                  <label className="font-semibold text-ink-heading block mb-1.5">
                     {language === "AZ" ? "Rezervasiya Statusu" : "Reservation Status"}
                   </label>
-                  <select
+                  <CustomSelect
                     value={editTourResStatus}
-                    onChange={(e) => setEditTourResStatus(e.target.value as any)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-800 outline-none font-semibold cursor-pointer"
-                  >
-                    <option value="pending">
-                      {language === "AZ" ? "Baxış Gözlənilir" : "Pending Review"}
-                    </option>
-                    <option value="confirmed">
-                      {language === "AZ"
-                        ? "Təsdiqləndi (Bələdçi Təyin Edildi)"
-                        : "Confirmed (Guide Assigned)"}
-                    </option>
-                    <option value="completed">
-                      {language === "AZ" ? "Tamamlandı" : "Completed"}
-                    </option>
-                    <option value="cancelled">
-                      {language === "AZ" ? "Ləğv edildi" : "Cancelled"}
-                    </option>
-                  </select>
+                    onChange={(val) => setEditTourResStatus(val as any)}
+                    triggerClassName="min-h-[40px] py-2 text-xs rounded-xl border-sky-100 bg-wash-input"
+                    options={[
+                      {
+                        value: "pending",
+                        label: language === "AZ" ? "Baxış Gözlənilir" : "Pending Review",
+                      },
+                      {
+                        value: "confirmed",
+                        label:
+                          language === "AZ"
+                            ? "Təsdiqləndi (Bələdçi Təyin Edildi)"
+                            : "Confirmed (Guide Assigned)",
+                      },
+                      {
+                        value: "completed",
+                        label: language === "AZ" ? "Tamamlandı" : "Completed",
+                      },
+                      {
+                        value: "cancelled",
+                        label: language === "AZ" ? "Ləğv edildi" : "Cancelled",
+                      },
+                    ]}
+                  />
                 </div>
 
                 <div>
@@ -244,8 +251,7 @@ export const TourReservationModal: React.FC<TourReservationModalProps> = ({
                   <button
                     type="submit"
                     disabled={tourResUpdateLoading}
-                    className="w-full py-3 px-4 rounded-xl text-xs font-semibold text-white shadow-md hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-50"
-                    style={{ backgroundColor: "#0f3460" }}
+                    className="w-full py-3 px-4 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {tourResUpdateLoading
                       ? language === "AZ"

@@ -55,6 +55,7 @@ export interface PublicSettings {
     floatingItinerary: boolean;
     visaServiceActive: boolean;
     transferServiceActive: boolean;
+    esimServiceActive: boolean;
     vehicleSedanActive: boolean;
     vehicleSuvActive: boolean;
     vehicleMinivanActive: boolean;
@@ -112,6 +113,7 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
     floatingItinerary: SERVICE_FLAGS.customItinerary,
     visaServiceActive: SERVICE_FLAGS.visa,
     transferServiceActive: SERVICE_FLAGS.transfer,
+    esimServiceActive: SERVICE_FLAGS.esim,
     vehicleSedanActive: true,
     vehicleSuvActive: true,
     vehicleMinivanActive: true,
@@ -152,6 +154,7 @@ export const DEFAULT_SETTINGS_MAP: Record<string, any> = {
   operations_floating_itinerary: SERVICE_FLAGS.customItinerary,
   operations_visa_service: SERVICE_FLAGS.visa,
   operations_transfer_service: SERVICE_FLAGS.transfer,
+  operations_esim_service: SERVICE_FLAGS.esim,
   operations_vehicle_sedan_active: true,
   operations_vehicle_suv_active: true,
   operations_vehicle_minivan_active: true,

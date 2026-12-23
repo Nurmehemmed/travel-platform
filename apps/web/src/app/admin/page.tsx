@@ -13,6 +13,7 @@ import { LanguageSelector } from "@/components/LanguageSelector";
 import { useLanguage } from "@/lib/i18n";
 import { getAdminTranslations } from "@/lib/admin-i18n";
 import { DEFAULT_SETTINGS_MAP, broadcastSettingsUpdate } from "@/lib/settings-context";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 
 import {
   AuditLogItem,
@@ -23,6 +24,7 @@ import {
   DestinationItem,
   VisaItem,
   TransferItem,
+  EsimOrderItem,
   TourReservationItem,
   SiteSettingItem,
   TabType,
@@ -39,6 +41,7 @@ import { UsersTab } from "./_components/UsersTab";
 import { DestinationsTab } from "./_components/DestinationsTab";
 import { VisasTab } from "./_components/VisasTab";
 import { TransfersTab } from "./_components/TransfersTab";
+import { EsimsTab } from "./_components/EsimsTab";
 import { AuditLogsTab } from "./_components/AuditLogsTab";
 import { SettingsTab } from "./_components/SettingsTab";
 import { AdminModals } from "./_components/AdminModals";
@@ -65,6 +68,7 @@ export default function AdminPortalPage() {
   const [destinationsList, setDestinationsList] = useState<DestinationItem[]>([]);
   const [visasList, setVisasList] = useState<VisaItem[]>([]);
   const [transfersList, setTransfersList] = useState<TransferItem[]>([]);
+  const [esimsList, setEsimsList] = useState<EsimOrderItem[]>([]);
   const [tourReservationsList, setTourReservationsList] = useState<TourReservationItem[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
 
@@ -80,6 +84,7 @@ export default function AdminPortalPage() {
   const [tourResStatusFilter, setTourResStatusFilter] = useState<string>("all");
   const [visaStatusFilter, setVisaStatusFilter] = useState<string>("all");
   const [transferStatusFilter, setTransferStatusFilter] = useState<string>("all");
+  const [esimStatusFilter, setEsimStatusFilter] = useState<string>("all");
   const [auditEntityFilter, setAuditEntityFilter] = useState<string>("all");
   const [expandedLogId, setExpandedLogId] = useState<string | null>(null);
 
@@ -104,6 +109,17 @@ export default function AdminPortalPage() {
   const [editDriverPhone, setEditDriverPhone] = useState("");
   const [editTransferNotes, setEditTransferNotes] = useState("");
   const [transferUpdateLoading, setTransferUpdateLoading] = useState(false);
+
+  // eSIM Modal & Fulfillment States
+  const [selectedEsim, setSelectedEsim] = useState<EsimOrderItem | null>(null);
+  const [isEsimModalOpen, setIsEsimModalOpen] = useState(false);
+  const [editEsimStatus, setEditEsimStatus] = useState<EsimOrderItem["status"]>("pending");
+  const [editEsimPaymentStatus, setEditEsimPaymentStatus] = useState("pending");
+  const [editEsimQrUrl, setEditEsimQrUrl] = useState("");
+  const [editEsimCost, setEditEsimCost] = useState("");
+  const [editEsimCommission, setEditEsimCommission] = useState("");
+  const [editEsimNotes, setEditEsimNotes] = useState("");
+  const [esimUpdateLoading, setEsimUpdateLoading] = useState(false);
 
   // Visa Modal & Processing States
   const [selectedVisa, setSelectedVisa] = useState<VisaItem | null>(null);
@@ -142,19 +158,37 @@ export default function AdminPortalPage() {
   const fetchAllData = async () => {
     try {
       setRefreshing(true);
-      const [statsRes, toursRes, bookingsRes, usersRes, destsRes, visasRes, transfersRes, auditRes, tourRes, settingsRes] =
-        await Promise.all([
-          fetch("/api/admin/stats").then((r) => r.json()),
-          fetch("/api/admin/tours").then((r) => r.json()),
-          fetch("/api/admin/bookings").then((r) => r.json()),
-          fetch("/api/admin/users").then((r) => r.json()),
-          fetch("/api/admin/destinations").then((r) => r.json()),
-          fetch("/api/admin/visas").then((r) => r.json()).catch(() => ({ visas: [] })),
-          fetch("/api/admin/transfers").then((r) => r.json()).catch(() => ({ transfers: [] })),
-          fetch("/api/admin/audit-logs?limit=100").then((r) => r.json()).catch(() => ({ logs: [] })),
-          fetch("/api/tours/reserve").then((r) => r.json()).catch(() => ({ reservations: [] })),
-          fetch("/api/admin/settings").then((r) => r.json()).catch(() => ({ settings: [] })),
-        ]);
+      const [
+        statsRes,
+        toursRes,
+        bookingsRes,
+        usersRes,
+        destsRes,
+        visasRes,
+        transfersRes,
+        esimsRes,
+        auditRes,
+        tourRes,
+        settingsRes,
+      ] = await Promise.all([
+        fetch("/api/admin/stats").then((r) => r.json()),
+        fetch("/api/admin/tours").then((r) => r.json()),
+        fetch("/api/admin/bookings").then((r) => r.json()),
+        fetch("/api/admin/users").then((r) => r.json()),
+        fetch("/api/admin/destinations").then((r) => r.json()),
+        SERVICE_FLAGS.visa
+          ? fetch("/api/admin/visas").then((r) => r.json()).catch(() => ({ visas: [] }))
+          : Promise.resolve({ visas: [] }),
+        SERVICE_FLAGS.transfer
+          ? fetch("/api/admin/transfers").then((r) => r.json()).catch(() => ({ transfers: [] }))
+          : Promise.resolve({ transfers: [] }),
+        SERVICE_FLAGS.esim
+          ? fetch("/api/admin/esims").then((r) => r.json()).catch(() => ({ orders: [] }))
+          : Promise.resolve({ orders: [] }),
+        fetch("/api/admin/audit-logs?limit=100").then((r) => r.json()).catch(() => ({ logs: [] })),
+        fetch("/api/tours/reserve").then((r) => r.json()).catch(() => ({ reservations: [] })),
+        fetch("/api/admin/settings").then((r) => r.json()).catch(() => ({ settings: [] })),
+      ]);
 
       if (statsRes?.stats) {
         setStats(statsRes.stats);
@@ -165,6 +199,8 @@ export default function AdminPortalPage() {
       if (usersRes?.users) setUsersList(usersRes.users);
       if (visasRes?.visas) setVisasList(visasRes.visas);
       if (transfersRes?.transfers) setTransfersList(transfersRes.transfers);
+      if (esimsRes?.orders) setEsimsList(esimsRes.orders);
+      if (auditRes?.logs) setAuditLogs(auditRes.logs);
       if (tourRes?.reservations) setTourReservationsList(tourRes.reservations);
       if (settingsRes?.settings) {
         setSettingsList(settingsRes.settings);
@@ -540,6 +576,55 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
     }
   };
 
+  // Open eSIM Modal
+  const handleOpenEsimModal = (order: EsimOrderItem) => {
+    setSelectedEsim(order);
+    setEditEsimStatus(order.status);
+    setEditEsimPaymentStatus(order.paymentStatus || "pending");
+    setEditEsimQrUrl(order.qrCodeUrl || "");
+    setEditEsimCost(order.costPriceUsd || "");
+    setEditEsimCommission(order.commissionUsd || "");
+    setEditEsimNotes(order.adminNotes || "");
+    setIsEsimModalOpen(true);
+  };
+
+  // Update eSIM Order
+  const handleUpdateEsim = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedEsim) return;
+    try {
+      setEsimUpdateLoading(true);
+      const res = await fetch("/api/admin/esims", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: selectedEsim.id,
+          status: editEsimStatus,
+          paymentStatus: editEsimPaymentStatus,
+          qrCodeUrl: editEsimQrUrl.trim() || null,
+          costPriceUsd: editEsimCost !== "" ? editEsimCost : undefined,
+          commissionUsd: editEsimCommission !== "" ? editEsimCommission : undefined,
+          adminNotes: editEsimNotes.trim() || null,
+        }),
+      });
+
+      const data = await res.json();
+      if (res.ok && data?.order) {
+        setEsimsList((prev) =>
+          prev.map((o) => (o.id === selectedEsim.id ? { ...o, ...data.order } : o))
+        );
+        setIsEsimModalOpen(false);
+        showNotification(`eSIM order ${selectedEsim.orderNumber} updated!`);
+      } else {
+        alert(data?.error || "Failed to update eSIM order");
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setEsimUpdateLoading(false);
+    }
+  };
+
   const handleOpenTourResModal = (resItem: TourReservationItem) => {
     setSelectedTourRes(resItem);
     setEditTourResStatus(resItem.status);
@@ -689,7 +774,7 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
   });
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row" style={{ backgroundColor: "#f8f5f0" }}>
+    <div className="min-h-screen flex flex-col md:flex-row bg-surface-muted text-ink-primary">
       {/* Sidebar */}
       <AdminSidebar
         adminT={adminT}
@@ -700,6 +785,7 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
         tours={tours}
         visasList={visasList}
         transfersList={transfersList}
+        esimsList={esimsList}
         usersList={usersList}
         destinationsList={destinationsList}
         auditLogs={auditLogs}
@@ -709,17 +795,15 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         {/* Top Header Bar */}
-        <header
-          className="h-16 px-6 border-b flex items-center justify-between sticky top-0 z-20 backdrop-blur-md"
-          style={{ backgroundColor: "rgba(255, 255, 255, 0.85)", borderColor: "#e5ded4" }}
-        >
-          <div className="flex items-center gap-3">
-            <h1 className="text-lg font-bold text-slate-900 capitalize font-display">
+        <header className="h-16 px-4 sm:px-6 border-b border-sky-100/80 bg-white/95 backdrop-blur-md flex items-center justify-between sticky top-0 z-20 shadow-2xs">
+          <div className="flex items-center gap-3 min-w-0">
+            <h1 className="text-base sm:text-lg font-semibold text-ink-heading tracking-tight truncate">
               {activeTab === "overview" && adminT.headers.overview}
               {activeTab === "tours" && adminT.headers.tours}
               {activeTab === "bookings" && adminT.headers.bookings}
-              {activeTab === "visas" && adminT.headers.visas}
-              {activeTab === "transfers" && adminT.headers.transfers}
+              {activeTab === "visas" && SERVICE_FLAGS.visa && adminT.headers.visas}
+              {activeTab === "transfers" && SERVICE_FLAGS.transfer && adminT.headers.transfers}
+              {activeTab === "esims" && SERVICE_FLAGS.esim && adminT.headers.esims}
               {activeTab === "users" && adminT.headers.users}
               {activeTab === "destinations" && adminT.headers.destinations}
               {activeTab === "audit" && adminT.headers.audit}
@@ -727,62 +811,62 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <LanguageSelector variant="light" allowedLanguages={["EN", "AZ"]} />
 
             {activeTab === "settings" && (
               <button
                 onClick={handleSaveSettings}
                 disabled={settingsSaving}
-                className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold text-white shadow-md hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
-                style={{ backgroundColor: "#0f3460" }}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors cursor-pointer disabled:opacity-50"
               >
-                <Save className={`h-3.5 w-3.5 text-[#f59e0b] ${settingsSaving ? "animate-spin" : ""}`} />
-                {settingsSaving ? adminT.actions.savingSettings : adminT.actions.saveSettings}
+                <Save className={`h-3.5 w-3.5 text-sun ${settingsSaving ? "animate-spin" : ""}`} />
+                <span className="hidden sm:inline">
+                  {settingsSaving ? adminT.actions.savingSettings : adminT.actions.saveSettings}
+                </span>
               </button>
             )}
 
             <button
               onClick={fetchAllData}
               disabled={refreshing}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 transition-colors shadow-sm cursor-pointer disabled:opacity-70"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-ink-primary bg-white hover:border-cobalt/40 hover:text-cobalt transition-colors shadow-2xs cursor-pointer disabled:opacity-70"
             >
-              <RefreshCw className={`h-3.5 w-3.5 text-[#f59e0b] ${refreshing ? "animate-spin" : ""}`} />
-              <span>{refreshing ? adminT.actions.refreshing : adminT.actions.refreshData}</span>
+              <RefreshCw className={`h-3.5 w-3.5 text-cobalt ${refreshing ? "animate-spin" : ""}`} />
+              <span className="hidden sm:inline">
+                {refreshing ? adminT.actions.refreshing : adminT.actions.refreshData}
+              </span>
             </button>
 
-            {activeTab === "visas" && (
+            {activeTab === "visas" && SERVICE_FLAGS.visa && (
               <a
                 href="https://evisa.gov.az/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white shadow-sm hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: "#0f3460" }}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors"
               >
-                <ExternalLink className="h-3.5 w-3.5 text-[#f59e0b]" />
-                {adminT.actions.openEvisaGov}
+                <ExternalLink className="h-3.5 w-3.5 text-sun" />
+                <span>{adminT.actions.openEvisaGov}</span>
               </a>
             )}
 
             {activeTab === "destinations" && (
               <button
                 onClick={handleOpenCreateDestination}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white shadow-sm hover:opacity-90 transition-opacity cursor-pointer"
-                style={{ backgroundColor: "#0f3460" }}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors cursor-pointer"
               >
-                <Plus className="h-4 w-4 text-[#f59e0b]" />
-                {adminT.actions.addDestination}
+                <Plus className="h-4 w-4 text-sun" />
+                <span>{adminT.actions.addDestination}</span>
               </button>
             )}
 
             {activeTab === "tours" && (
               <button
                 onClick={() => setIsNewTourOpen(true)}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white shadow-sm hover:opacity-90 transition-opacity cursor-pointer"
-                style={{ backgroundColor: "#0f3460" }}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors cursor-pointer"
               >
-                <Plus className="h-4 w-4 text-[#f59e0b]" />
-                {adminT.actions.addNewTour}
+                <Plus className="h-4 w-4 text-sun" />
+                <span>{adminT.actions.addNewTour}</span>
               </button>
             )}
           </div>
@@ -790,7 +874,7 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
 
         {/* Notification Toast */}
         {actionSuccess && (
-          <div className="m-6 mb-0 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2 animate-fade-in">
+          <div className="mx-6 mt-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-semibold flex items-center gap-2 shadow-2xs animate-fade-in">
             <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
             <span>{actionSuccess}</span>
           </div>
@@ -806,11 +890,18 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
             <>
               {activeTab === "overview" && (
                 <OverviewTab
+                  language={language}
                   adminT={adminT}
                   stats={stats}
                   tours={tours}
+                  destinationsList={destinationsList}
+                  transfersList={transfersList}
+                  esimsList={esimsList}
+                  visasList={visasList}
+                  tourReservationsList={tourReservationsList}
                   recentBookings={recentBookings}
                   setActiveTab={setActiveTab}
+                  handleOpenTourResModal={handleOpenTourResModal}
                   handleUpdateBookingStatus={handleUpdateBookingStatus}
                 />
               )}
@@ -864,7 +955,7 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
                 />
               )}
 
-              {activeTab === "visas" && (
+              {activeTab === "visas" && SERVICE_FLAGS.visa && (
                 <VisasTab
                   language={language}
                   adminT={adminT}
@@ -881,7 +972,7 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
                 />
               )}
 
-              {activeTab === "transfers" && (
+              {activeTab === "transfers" && SERVICE_FLAGS.transfer && (
                 <TransfersTab
                   language={language}
                   adminT={adminT}
@@ -891,6 +982,19 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
                   transferStatusFilter={transferStatusFilter}
                   setTransferStatusFilter={setTransferStatusFilter}
                   handleOpenTransferModal={handleOpenTransferModal}
+                />
+              )}
+
+              {activeTab === "esims" && SERVICE_FLAGS.esim && (
+                <EsimsTab
+                  language={language}
+                  adminT={adminT}
+                  esimsList={esimsList}
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  esimStatusFilter={esimStatusFilter}
+                  setEsimStatusFilter={setEsimStatusFilter}
+                  handleOpenEsimModal={handleOpenEsimModal}
                 />
               )}
 
@@ -982,6 +1086,23 @@ Purpose of Visit: ${visa.purposeOfVisit}`;
         setEditTransferNotes={setEditTransferNotes}
         transferUpdateLoading={transferUpdateLoading}
         handleUpdateTransfer={handleUpdateTransfer}
+        isEsimModalOpen={isEsimModalOpen}
+        setIsEsimModalOpen={setIsEsimModalOpen}
+        selectedEsim={selectedEsim}
+        editEsimStatus={editEsimStatus}
+        setEditEsimStatus={setEditEsimStatus}
+        editEsimPaymentStatus={editEsimPaymentStatus}
+        setEditEsimPaymentStatus={setEditEsimPaymentStatus}
+        editEsimQrUrl={editEsimQrUrl}
+        setEditEsimQrUrl={setEditEsimQrUrl}
+        editEsimCost={editEsimCost}
+        setEditEsimCost={setEditEsimCost}
+        editEsimCommission={editEsimCommission}
+        setEditEsimCommission={setEditEsimCommission}
+        editEsimNotes={editEsimNotes}
+        setEditEsimNotes={setEditEsimNotes}
+        esimUpdateLoading={esimUpdateLoading}
+        handleUpdateEsim={handleUpdateEsim}
         isTourResModalOpen={isTourResModalOpen}
         setIsTourResModalOpen={setIsTourResModalOpen}
         selectedTourRes={selectedTourRes}

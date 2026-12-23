@@ -21,6 +21,15 @@ export interface AdminStats {
   pendingBookings: number;
   activeTours: number;
   totalUsers: number;
+  totalDestinations?: number;
+  tourReservationsCount?: number;
+  pendingTourReservations?: number;
+  transfersCount?: number;
+  pendingTransfers?: number;
+  esimsCount?: number;
+  pendingEsims?: number;
+  visasCount?: number;
+  pendingVisas?: number;
 }
 
 export interface BookingItem {
@@ -169,6 +178,35 @@ export interface TourReservationItem {
   createdAt: string;
 }
 
+export interface EsimOrderItem {
+  id: string;
+  orderNumber: string;
+  userId?: string | null;
+  customerName: string;
+  email: string;
+  phone: string;
+  planId: string;
+  planName: string;
+  dataAmountGb: number;
+  durationDays: number;
+  priceUsd: string;
+  costPriceUsd?: string | null;
+  commissionUsd?: string | null;
+  currency: string;
+  deviceModel?: string | null;
+  arrivalDate?: string | null;
+  status: "pending" | "confirmed" | "delivered" | "cancelled";
+  paymentMethod: string;
+  paymentStatus: string;
+  payriffOrderId?: string | null;
+  payriffSessionId?: string | null;
+  qrCodeUrl?: string | null;
+  activationNotes?: string | null;
+  adminNotes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface SiteSettingItem {
   key: string;
   value: any;
@@ -229,6 +267,20 @@ export const AZERBAIJAN_DESTINATION_PRESETS: DestinationPreset[] = [
     desc: "Tufandag Mountains & Nohur Lake",
   },
   {
+    name: "Shahdag",
+    country: "Azerbaijan",
+    slug: "shahdag",
+    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1000&q=80",
+    desc: "Ski Resort & Alpine Peaks",
+  },
+  {
+    name: "Naftalan",
+    country: "Azerbaijan",
+    slug: "naftalan",
+    image: "/images/baku-old-city.jpg",
+    desc: "Thermal Wellness & Resorts",
+  },
+  {
     name: "Quba",
     country: "Azerbaijan",
     slug: "quba",
@@ -252,5 +304,6 @@ export type TabType =
   | "destinations"
   | "visas"
   | "transfers"
+  | "esims"
   | "audit"
   | "settings";

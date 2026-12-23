@@ -4,6 +4,7 @@ import React from "react";
 import { X, Copy, Eye, MessageCircle } from "lucide-react";
 import { VisaItem, LightboxImage, AdminLanguage } from "../types";
 import { CURRENT_BRAND } from "@/lib/brand";
+import { CustomSelect } from "@/components/CustomSelect";
 
 interface VisaModalProps {
   isOpen: boolean;
@@ -55,25 +56,22 @@ export const VisaModal: React.FC<VisaModalProps> = ({
 
   return (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-950/50 backdrop-blur-sm animate-fade-in"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
           role="dialog"
         >
-          <div
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-8 shadow-2xl"
-            style={{ backgroundColor: "#f0f9ff", border: "1px solid #e0f2fe" }}
-          >
+          <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto modal-scrollbar rounded-3xl p-6 sm:p-8 bg-white border border-sky-100 shadow-search-bar">
             <button
               onClick={() => onClose()}
-              className="absolute top-6 right-6 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 hover:bg-black/5 cursor-pointer"
+              className="absolute top-6 right-6 flex h-8 w-8 items-center justify-center rounded-full text-ink-muted hover:text-ink-heading hover:bg-wash-input cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono font-bold text-sm text-[#0f3460]">
+              <span className="font-mono font-bold text-sm text-cobalt">
                 {selectedVisa.applicationNumber}
               </span>
               <span
@@ -130,16 +128,16 @@ export const VisaModal: React.FC<VisaModalProps> = ({
             {/* Side-by-Side Content */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               {/* Left Column: Applicant Bio Data */}
-              <div className="p-4 rounded-2xl bg-white border border-[#e2d8cc] text-xs space-y-2.5">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                  <span className="font-bold text-slate-900">
+              <div className="p-4 rounded-2xl bg-wash-input/80 border border-sky-100/80 text-xs space-y-2.5">
+                <div className="flex items-center justify-between border-b border-sky-100 pb-2">
+                  <span className="font-semibold text-ink-heading">
                     {language === "AZ"
                       ? "Müraciətçinin Bioqrafik Məlumatları"
                       : "Applicant Bio Data"}
                   </span>
                   <button
                     onClick={() => handleCopyAsanFormat(selectedVisa)}
-                    className="flex items-center gap-1 text-[11px] font-bold text-[#0f3460] hover:underline cursor-pointer"
+                    className="flex items-center gap-1 text-[11px] font-semibold text-cobalt hover:underline cursor-pointer"
                   >
                     <Copy className="h-3 w-3" />
                     {language === "AZ" ? "ASAN üçün kopyala" : "Copy for ASAN"}
@@ -274,39 +272,48 @@ export const VisaModal: React.FC<VisaModalProps> = ({
               {/* Right Column: Update Status Form */}
               <form onSubmit={handleUpdateVisa} className="space-y-4 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">
+                  <label className="font-semibold text-ink-heading block mb-1.5">
                     {language === "AZ" ? "Müraciət Statusu" : "Application Status"}
                   </label>
-                  <select
+                  <CustomSelect
                     value={editStatus}
-                    onChange={(e) => setEditStatus(e.target.value as any)}
-                    className="w-full rounded-xl border border-[#e2d8cc] bg-white px-3 py-2 text-slate-800 outline-none font-semibold cursor-pointer"
-                  >
-                    <option value="received">
-                      {language === "AZ"
-                        ? "Qəbul edildi / Yeni Yoxlama"
-                        : "Received / New Verification"}
-                    </option>
-                    <option value="submitted_to_govt">
-                      {language === "AZ"
-                        ? "evisa.gov.az portalına göndərildi (Baxışda)"
-                        : "Submitted to evisa.gov.az (In Review)"}
-                    </option>
-                    <option value="approved">
-                      {language === "AZ"
-                        ? "Təsdiqləndi & Viza Verildi"
-                        : "Approved & Visa Issued"}
-                    </option>
-                    <option value="rejected">
-                      {language === "AZ"
-                        ? "İmtina edildi / Düzəliş lazımdır"
-                        : "Rejected / Action Needed"}
-                    </option>
-                  </select>
+                    onChange={(val) => setEditStatus(val as any)}
+                    triggerClassName="min-h-[40px] py-2 text-xs rounded-xl border-sky-100 bg-wash-input"
+                    options={[
+                      {
+                        value: "received",
+                        label:
+                          language === "AZ"
+                            ? "Qəbul edildi / Yeni Yoxlama"
+                            : "Received / New Verification",
+                      },
+                      {
+                        value: "submitted_to_govt",
+                        label:
+                          language === "AZ"
+                            ? "evisa.gov.az portalına göndərildi (Baxışda)"
+                            : "Submitted to evisa.gov.az (In Review)",
+                      },
+                      {
+                        value: "approved",
+                        label:
+                          language === "AZ"
+                            ? "Təsdiqləndi & Viza Verildi"
+                            : "Approved & Visa Issued",
+                      },
+                      {
+                        value: "rejected",
+                        label:
+                          language === "AZ"
+                            ? "İmtina edildi / Düzəliş lazımdır"
+                            : "Rejected / Action Needed",
+                      },
+                    ]}
+                  />
                 </div>
 
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">
+                  <label className="font-semibold text-ink-heading block mb-1">
                     {language === "AZ"
                       ? "ASAN Dövlət Referans Kodu (könüllü)"
                       : "ASAN Government Reference ID (optional)"}
@@ -316,9 +323,9 @@ export const VisaModal: React.FC<VisaModalProps> = ({
                     placeholder="e.g. ASAN-984128"
                     value={editAsanId}
                     onChange={(e) => setEditAsanId(e.target.value)}
-                    className="w-full rounded-xl border border-[#e2d8cc] bg-white px-3 py-2 text-slate-800 outline-none font-mono"
+                    className="w-full rounded-xl border border-sky-100 bg-wash-input px-3 py-2 text-ink-heading outline-none focus:border-cobalt focus:bg-white font-mono"
                   />
-                  <p className="text-[10px] text-slate-400 mt-0.5">
+                  <p className="text-[10px] text-ink-muted mt-0.5">
                     {language === "AZ"
                       ? "evisa.gov.az portalında yaradılan qeydiyyat nömrəsi"
                       : "Reference number generated on evisa.gov.az"}
@@ -326,7 +333,7 @@ export const VisaModal: React.FC<VisaModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">
+                  <label className="font-semibold text-ink-heading block mb-1">
                     {language === "AZ"
                       ? "Təsdiqlənmiş e-Viza PDF Yükləmə URL"
                       : "Approved e-Visa PDF Download URL"}
@@ -336,9 +343,9 @@ export const VisaModal: React.FC<VisaModalProps> = ({
                     placeholder="https://.../approved-visa.pdf"
                     value={editPdfUrl}
                     onChange={(e) => setEditPdfUrl(e.target.value)}
-                    className="w-full rounded-xl border border-[#e2d8cc] bg-white px-3 py-2 text-slate-800 outline-none font-mono"
+                    className="w-full rounded-xl border border-sky-100 bg-wash-input px-3 py-2 text-ink-heading outline-none focus:border-cobalt focus:bg-white font-mono"
                   />
-                  <p className="text-[10px] text-slate-400 mt-0.5">
+                  <p className="text-[10px] text-ink-muted mt-0.5">
                     {language === "AZ"
                       ? "URL izləmə səhifəsində səyahətçiyə təqdim ediləcək"
                       : "URL will be provided to traveler on tracking page"}
@@ -346,7 +353,7 @@ export const VisaModal: React.FC<VisaModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">
+                  <label className="font-semibold text-ink-heading block mb-1">
                     {language === "AZ"
                       ? "Mütəxəssis Qeydləri (Səyahətçiyə Görünür)"
                       : "Officer Notes (Visible to Traveler)"}
@@ -356,7 +363,7 @@ export const VisaModal: React.FC<VisaModalProps> = ({
                     placeholder="e.g. Application submitted to ASAN Visa portal at 14:30."
                     value={editNotes}
                     onChange={(e) => setEditNotes(e.target.value)}
-                    className="w-full rounded-xl border border-[#e2d8cc] bg-white px-3 py-2 text-slate-800 outline-none"
+                    className="w-full rounded-xl border border-sky-100 bg-wash-input px-3 py-2 text-ink-heading outline-none focus:border-cobalt focus:bg-white"
                   />
                 </div>
 
@@ -364,8 +371,7 @@ export const VisaModal: React.FC<VisaModalProps> = ({
                   <button
                     type="submit"
                     disabled={visaUpdateLoading}
-                    className="w-full py-3 px-4 rounded-xl text-xs font-semibold text-white shadow-md hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-50"
-                    style={{ backgroundColor: "#0f3460" }}
+                    className="w-full py-3 px-4 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {visaUpdateLoading
                       ? language === "AZ"

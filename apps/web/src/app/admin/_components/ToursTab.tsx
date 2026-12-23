@@ -31,29 +31,26 @@ export function ToursTab({
   );
 
   return (
-    <div
-      className="rounded-2xl border bg-white shadow-sm overflow-hidden"
-      style={{ borderColor: "#e0f2fe" }}
-    >
-      <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="rounded-2xl border border-sky-100/80 bg-white shadow-soft-card overflow-hidden">
+      <div className="p-5 border-b border-sky-100/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-bold text-base text-slate-900 font-display">
+          <h2 className="font-semibold text-base text-ink-heading">
             {adminT.toursTab.title} ({tours.length})
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             {adminT.toursTab.subtitle}
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
             <input
               type="text"
               placeholder={adminT.toursTab.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 pr-4 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 outline-none focus:border-[#0f3460]"
+              className="pl-8 pr-4 py-2 rounded-xl border border-sky-100 bg-wash-input text-xs text-ink-heading placeholder:text-ink-muted outline-none focus:border-cobalt focus:bg-white transition-colors"
             />
           </div>
         </div>
@@ -61,7 +58,7 @@ export function ToursTab({
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-50/80 text-slate-500 font-semibold border-b border-slate-100">
+          <thead className="bg-wash-input/80 text-ink-muted font-semibold border-b border-sky-100/80">
             <tr>
               <th className="px-6 py-3.5">{adminT.toursTab.colDetails}</th>
               <th className="px-6 py-3.5">{adminT.toursTab.colDestination}</th>
@@ -74,10 +71,10 @@ export function ToursTab({
           </thead>
           <tbody className="divide-y divide-slate-100">
             {filteredTours.map((t) => (
-              <tr key={t.id} className="hover:bg-slate-50/60 transition-colors">
+              <tr key={t.id} className="hover:bg-wash-input/40 transition-colors">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="relative h-12 w-16 rounded-lg overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
+                    <div className="relative h-12 w-16 rounded-xl overflow-hidden bg-wash-input shrink-0 border border-sky-100">
                       {t.coverImageUrl ? (
                         <img
                           src={t.coverImageUrl}
@@ -89,26 +86,23 @@ export function ToursTab({
                           }}
                         />
                       ) : (
-                        <div className="h-full w-full flex items-center justify-center bg-slate-200 text-slate-400">
+                        <div className="h-full w-full flex items-center justify-center bg-wash-sky text-cobalt">
                           <Compass className="h-5 w-5" />
                         </div>
                       )}
                     </div>
                     <div className="max-w-xs">
-                      <p className="font-bold text-slate-900 leading-tight">
+                      <p className="font-semibold text-ink-heading leading-tight">
                         {t.title}
                       </p>
-                      <p className="text-[11px] text-slate-400 truncate mt-0.5">
+                      <p className="text-[11px] text-ink-muted truncate mt-0.5">
                         {t.overview}
                       </p>
                     </div>
                   </div>
                 </td>
                 <td className="px-6 py-4">
-                  <span
-                    className="px-2.5 py-1 rounded-full text-[10px] font-semibold"
-                    style={{ backgroundColor: "#f0f9ff", color: "#0f3460" }}
-                  >
+                  <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-wash-sky text-cobalt">
                     {t.destinationName || "Azerbaijan"}
                   </span>
                 </td>

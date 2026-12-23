@@ -33,6 +33,11 @@ function getSettingMetadata(key: string): { category: string; label: string; des
       label: "Airport Transfer Booking Active",
       description: "Kill-switch for airport transfer reservations",
     },
+    operations_esim_service: {
+      category: "operations",
+      label: "Tourist eSIM Service Active",
+      description: "Kill-switch for Tourist 4G/5G eSIM orders",
+    },
     operations_vehicle_sedan_active: {
       category: "operations",
       label: "Sedan Fleet Active",

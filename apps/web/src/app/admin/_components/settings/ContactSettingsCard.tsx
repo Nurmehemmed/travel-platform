@@ -16,10 +16,10 @@ export const ContactSettingsCard: React.FC<ContactSettingsCardProps> = ({
   setSettingsDraft,
 }) => {
   return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
-          <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+        <div className="rounded-2xl border border-sky-100/80 bg-white p-6 shadow-soft-card space-y-5">
+          <div className="border-b border-sky-100/80 pb-3 flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <h3 className="font-semibold text-ink-heading text-sm flex items-center gap-2">
                 <Phone className="h-4 w-4 text-emerald-600" />
                 <span>
                   {language === "AZ"

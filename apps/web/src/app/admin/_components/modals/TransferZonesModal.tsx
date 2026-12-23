@@ -59,19 +59,19 @@ export const TransferZonesModal: React.FC<TransferZonesModalProps> = ({
   });
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-sm">
-      <div className="relative flex flex-col w-full max-w-5xl h-[88vh] max-h-[780px] rounded-2xl bg-white shadow-2xl border border-sky-100 overflow-hidden">
+    <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-5 bg-brand-950/50 backdrop-blur-sm">
+      <div className="relative flex flex-col w-full max-w-5xl h-[88vh] max-h-[780px] rounded-3xl bg-white shadow-search-bar border border-sky-100 overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#0f3460] to-[#1a4478] text-white shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-wash-sky via-wash-lavender to-wash-mist border-b border-sky-100 text-ink-heading shrink-0">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/25 border border-sky-300/30 text-sky-200">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cobalt text-white shadow-2xs">
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-sm sm:text-base font-bold tracking-tight">
+              <h3 className="text-sm sm:text-base font-semibold tracking-tight text-ink-heading">
                 {language === "AZ" ? "Transfer Zonaları və Canlı Tarif Matrisi" : "Transfer Zones & Live Tariff Matrix"}
               </h3>
-              <p className="text-[11px] text-sky-100/80">
+              <p className="text-[11px] text-ink-muted">
                 {language === "AZ"
                   ? "Bütün 28 zona üzrə məsafələr, aktiv qiymət tənzimləmələri ilə hesablanmış tariflər"
                   : "All 28 regional zones, distances, and live calculated fares with active admin settings"}
@@ -82,16 +82,16 @@ export const TransferZonesModal: React.FC<TransferZonesModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1.5 text-sky-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="rounded-full p-1.5 bg-white border border-sky-100 text-ink-muted hover:text-ink-heading transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Filter Sub-bar */}
-        <div className="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-5 py-3 bg-wash-input/70 border-b border-sky-100 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-700">
+            <span className="text-xs font-semibold text-ink-heading">
               {language === "AZ" ? "Hava Limanı:" : "Airport:"}
             </span>
             {["ALL", "GYD", "GJA", "NAJ"].map((code) => (
@@ -99,10 +99,10 @@ export const TransferZonesModal: React.FC<TransferZonesModalProps> = ({
                 key={code}
                 type="button"
                 onClick={() => setZoneAirportFilter(code)}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   zoneAirportFilter === code
-                    ? "bg-[#0f3460] text-white shadow-xs"
-                    : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                    ? "bg-cobalt text-white shadow-2xs"
+                    : "bg-white text-ink-primary border border-sky-100 hover:bg-wash-sky hover:text-cobalt"
                 }`}
               >
                 {code}
@@ -148,7 +148,7 @@ export const TransferZonesModal: React.FC<TransferZonesModalProps> = ({
         </div>
 
         {/* Zones Table Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+        <div className="flex-1 overflow-y-auto modal-scrollbar p-4 sm:p-5">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-bold text-slate-600 uppercase tracking-wider sticky top-0 z-10 shadow-2xs">
@@ -210,8 +210,8 @@ export const TransferZonesModal: React.FC<TransferZonesModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3.5 bg-slate-50 border-t border-slate-200 shrink-0 flex items-center justify-between text-xs">
-          <span className="text-slate-500">
+        <div className="p-3.5 bg-wash-input/70 border-t border-sky-100 shrink-0 flex items-center justify-between text-xs">
+          <span className="text-ink-muted">
             {language === "AZ"
               ? "Tarifləri dəyişmək üçün Tənzimləmələr → Qiymətlər bölməsinə keçin"
               : "To modify pricing formulas, open Settings → Pricing & Margins"}
@@ -219,7 +219,7 @@ export const TransferZonesModal: React.FC<TransferZonesModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-[#0f3460] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+            className="px-4 py-1.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             {language === "AZ" ? "Bağla" : "Close"}
           </button>

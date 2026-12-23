@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { AdminLanguage } from "./types";
+import { SERVICE_FLAGS } from "@/lib/service-flags";
 import {
   ContactSettingsCard,
   AnnouncementSettingsCard,
@@ -47,17 +48,17 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
   return (
     <div className="space-y-6 animate-fade-in pb-20">
       {/* Top Banner & Control Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card">
         <div>
-          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Sliders className="h-5 w-5 text-[#f59e0b]" />
+          <h2 className="text-base font-semibold text-ink-heading flex items-center gap-2">
+            <Sliders className="h-5 w-5 text-cobalt" />
             <span>
               {isAZ
                 ? "Dinamik Platform Konfiqurasiyası"
                 : "Dynamic Platform Configuration"}
             </span>
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             {isAZ
               ? "Biznes əlaqə kanallarını, qiymət marjalarını, elan başlıqlarını və xidmət əlçatanlığını kodu yenidən yerləşdirmədən idarə edin."
               : "Modify business contact channels, pricing margins, announcement banners, and service availability without redeploying code."}
@@ -69,7 +70,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             type="button"
             onClick={handleResetSettings}
             disabled={settingsSaving}
-            className="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium text-ink-primary bg-white hover:border-cobalt/40 hover:text-cobalt transition-colors cursor-pointer"
           >
             {isAZ ? "Qaralamanı Sıfırla" : "Reset Draft"}
           </button>
@@ -77,11 +78,10 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             type="button"
             onClick={handleSaveSettings}
             disabled={settingsSaving}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs font-bold text-white shadow-md hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
-            style={{ backgroundColor: "#0f3460" }}
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors cursor-pointer disabled:opacity-50"
           >
             <Save
-              className={`h-4 w-4 text-[#f59e0b] ${
+              className={`h-4 w-4 text-sun ${
                 settingsSaving ? "animate-spin" : ""
               }`}
             />
@@ -118,7 +118,13 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
           },
           {
             id: "pricing",
-            label: isAZ ? "Viza & Transfer Qiymətləri" : "Visa & Transfer Pricing",
+            label: SERVICE_FLAGS.visa
+              ? isAZ
+                ? "Viza & Transfer Qiymətləri"
+                : "Visa & Transfer Pricing"
+              : isAZ
+              ? "Tur, Transfer & eSIM Tarifləri"
+              : "Tours, Transfer & eSIM Pricing",
             icon: DollarSign,
           },
           {
@@ -138,15 +144,15 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             <button
               key={cat.id}
               onClick={() => setSettingsCategoryFilter(cat.id)}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
                 isSelected
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+                  ? "bg-cobalt text-white shadow-2xs"
+                  : "bg-white text-ink-primary border border-sky-100 hover:bg-wash-sky hover:text-cobalt"
               }`}
             >
               <Icon
                 className={`h-3.5 w-3.5 ${
-                  isSelected ? "text-[#f59e0b]" : "text-slate-400"
+                  isSelected ? "text-sun" : "text-cobalt/70"
                 }`}
               />
               <span>{cat.label}</span>
@@ -203,10 +209,10 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
       )}
 
       {/* Sticky Bottom Save Bar */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 backdrop-blur-md text-white px-6 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-4 transition-all">
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-white/95 backdrop-blur-md text-ink-heading px-6 py-3 rounded-2xl shadow-search-bar border border-sky-100 flex items-center gap-4 transition-all">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-semibold text-slate-200">
+          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-xs font-semibold text-ink-heading">
             {isAZ ? "Platform Tənzimləmələri İdarəsi" : "Platform Configuration Center"}
           </span>
         </div>
@@ -215,7 +221,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             type="button"
             onClick={handleResetSettings}
             disabled={settingsSaving}
-            className="px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-medium text-slate-300 hover:bg-slate-800 transition-colors"
+            className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium text-ink-primary hover:border-cobalt/40 hover:text-cobalt transition-colors"
           >
             {isAZ ? "Sıfırla" : "Reset"}
           </button>
@@ -223,9 +229,9 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
             type="button"
             onClick={handleSaveSettings}
             disabled={settingsSaving}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow-sm transition-all"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-xs font-semibold text-white shadow-xs transition-colors"
           >
-            <Save className={`h-3.5 w-3.5 ${settingsSaving ? "animate-spin" : ""}`} />
+            <Save className={`h-3.5 w-3.5 text-sun ${settingsSaving ? "animate-spin" : ""}`} />
             <span>{settingsSaving ? (isAZ ? "Yadda saxlanılır..." : "Saving...") : (isAZ ? "Yadda Saxla" : "Save All Changes")}</span>
           </button>
         </div>

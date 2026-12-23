@@ -49,50 +49,50 @@ export const VisasTab: React.FC<VisasTabProps> = ({
     <div className="space-y-6">
       {/* Stat cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm">
-          <span className="text-[11px] font-semibold text-slate-500 uppercase">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card">
+          <span className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
             {language === "AZ" ? "Ümumi Viza Müraciətləri" : "Total Visa Orders"}
           </span>
-          <p className="text-2xl font-bold font-display text-slate-900 mt-1">
+          <p className="text-2xl font-bold text-ink-heading mt-1">
             {visasList.length}
           </p>
         </div>
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm">
-          <span className="text-[11px] font-semibold text-amber-600 uppercase">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card">
+          <span className="text-[11px] font-semibold text-sun-warm uppercase tracking-wider">
             {language === "AZ" ? "Yeni / Baxış Tələb Edən" : "New / Need Review"}
           </span>
-          <p className="text-2xl font-bold font-display text-amber-600 mt-1">
+          <p className="text-2xl font-bold text-sun-warm mt-1">
             {visasList.filter((v) => v.status === "received").length}
           </p>
         </div>
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm">
-          <span className="text-[11px] font-semibold text-red-600 uppercase">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card">
+          <span className="text-[11px] font-semibold text-coral uppercase tracking-wider">
             {language === "AZ" ? "⚡ Təcili 3 Saatlıq Vizalar" : "⚡ Urgent 3-Hour Visas"}
           </span>
-          <p className="text-2xl font-bold font-display text-red-600 mt-1">
+          <p className="text-2xl font-bold text-coral mt-1">
             {visasList.filter((v) => v.visaType === "urgent").length}
           </p>
         </div>
-        <div className="p-5 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm">
-          <span className="text-[11px] font-semibold text-emerald-600 uppercase">
+        <div className="p-5 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card">
+          <span className="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider">
             {language === "AZ" ? "Təsdiqlənmiş və Çatdırılmış" : "Approved & Delivered"}
           </span>
-          <p className="text-2xl font-bold font-display text-emerald-600 mt-1">
+          <p className="text-2xl font-bold text-emerald-600 mt-1">
             {visasList.filter((v) => v.status === "approved").length}
           </p>
         </div>
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="p-4 rounded-2xl bg-white border border-[#e0f2fe] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2 w-full sm:w-80 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
-          <Search className="h-4 w-4 text-slate-400 shrink-0" />
+      <div className="p-4 rounded-2xl bg-white border border-sky-100/80 shadow-soft-card flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-2 w-full sm:w-80 rounded-xl bg-wash-input border border-sky-100 focus-within:border-cobalt focus-within:bg-white transition-colors px-3 py-2">
+          <Search className="h-4 w-4 text-ink-muted shrink-0" />
           <input
             type="text"
             placeholder={adminT.visasTab.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-transparent text-xs text-slate-800 outline-none"
+            className="w-full bg-transparent text-xs text-ink-heading placeholder:text-ink-muted outline-none"
           />
         </div>
 
@@ -101,10 +101,10 @@ export const VisasTab: React.FC<VisasTabProps> = ({
             <button
               key={st}
               onClick={() => setVisaStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium capitalize transition-all cursor-pointer ${
                 visaStatusFilter === st
-                  ? "bg-[#0f3460] text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-cobalt text-white shadow-2xs"
+                  : "bg-wash-input text-ink-primary hover:bg-wash-sky hover:text-cobalt"
               }`}
             >
               {st === "all"
@@ -120,13 +120,10 @@ export const VisasTab: React.FC<VisasTabProps> = ({
       </div>
 
       {/* Visas Table */}
-      <div
-        className="rounded-2xl border bg-white shadow-sm overflow-hidden"
-        style={{ borderColor: "#e0f2fe" }}
-      >
+      <div className="rounded-2xl border border-sky-100/80 bg-white shadow-soft-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-700">
-            <thead className="bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+          <table className="w-full text-left text-xs text-ink-primary">
+            <thead className="bg-wash-input/80 border-b border-sky-100/80 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
               <tr>
                 <th className="py-3.5 px-4">{adminT.visasTab.colRefCode}</th>
                 <th className="py-3.5 px-4">{adminT.visasTab.colApplicant}</th>
@@ -293,8 +290,7 @@ export const VisasTab: React.FC<VisasTabProps> = ({
                         </button>
                         <button
                           onClick={() => handleOpenVisaModal(visa)}
-                          className="rounded-xl px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
-                          style={{ backgroundColor: "#0f3460" }}
+                          className="rounded-xl px-3 py-1.5 text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
                         >
                           {adminT.visasTab.markProcessing}
                         </button>

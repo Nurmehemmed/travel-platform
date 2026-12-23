@@ -16,10 +16,10 @@ export const MarketingSettingsCard: React.FC<MarketingSettingsCardProps> = ({
   setSettingsDraft,
 }) => {
   return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-amber-500" />
+        <div className="rounded-2xl border border-sky-100/80 bg-white p-6 shadow-soft-card space-y-5">
+          <div className="border-b border-sky-100/80 pb-3">
+            <h3 className="font-semibold text-ink-heading text-sm flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-sun-warm" />
               <span>
                 {language === "AZ"
                   ? "Sosial Sübutlar və Etibar Nişanları"

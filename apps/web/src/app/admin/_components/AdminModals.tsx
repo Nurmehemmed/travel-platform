@@ -4,6 +4,7 @@ import React from "react";
 import {
   VisaItem,
   TransferItem,
+  EsimOrderItem,
   TourReservationItem,
   DestinationItem,
   LightboxImage,
@@ -14,6 +15,7 @@ import {
   NewTourModal,
   VisaModal,
   TransferModal,
+  EsimModal,
   TourReservationModal,
   DestinationModal,
   LightboxModal,
@@ -80,6 +82,25 @@ export interface AdminModalsProps {
   setEditTransferNotes: (val: string) => void;
   transferUpdateLoading: boolean;
   handleUpdateTransfer: (e: React.FormEvent) => void;
+
+  // eSIM Fulfillment
+  isEsimModalOpen: boolean;
+  setIsEsimModalOpen: (open: boolean) => void;
+  selectedEsim: EsimOrderItem | null;
+  editEsimStatus: string;
+  setEditEsimStatus: (status: any) => void;
+  editEsimPaymentStatus: string;
+  setEditEsimPaymentStatus: (status: string) => void;
+  editEsimQrUrl: string;
+  setEditEsimQrUrl: (val: string) => void;
+  editEsimCost: string;
+  setEditEsimCost: (val: string) => void;
+  editEsimCommission: string;
+  setEditEsimCommission: (val: string) => void;
+  editEsimNotes: string;
+  setEditEsimNotes: (val: string) => void;
+  esimUpdateLoading: boolean;
+  handleUpdateEsim: (e: React.FormEvent) => void;
 
   // Tour Reservation
   isTourResModalOpen: boolean;
@@ -170,6 +191,23 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
   setEditTransferNotes,
   transferUpdateLoading,
   handleUpdateTransfer,
+  isEsimModalOpen,
+  setIsEsimModalOpen,
+  selectedEsim,
+  editEsimStatus,
+  setEditEsimStatus,
+  editEsimPaymentStatus,
+  setEditEsimPaymentStatus,
+  editEsimQrUrl,
+  setEditEsimQrUrl,
+  editEsimCost,
+  setEditEsimCost,
+  editEsimCommission,
+  setEditEsimCommission,
+  editEsimNotes,
+  setEditEsimNotes,
+  esimUpdateLoading,
+  handleUpdateEsim,
   isTourResModalOpen,
   setIsTourResModalOpen,
   selectedTourRes,
@@ -266,6 +304,28 @@ export const AdminModals: React.FC<AdminModalsProps> = ({
         setEditTransferNotes={setEditTransferNotes}
         transferUpdateLoading={transferUpdateLoading}
         handleUpdateTransfer={handleUpdateTransfer}
+      />
+
+      <EsimModal
+        isOpen={isEsimModalOpen}
+        onClose={() => setIsEsimModalOpen(false)}
+        selectedEsim={selectedEsim}
+        language={language}
+        adminT={adminT}
+        editEsimStatus={editEsimStatus}
+        setEditEsimStatus={setEditEsimStatus}
+        editEsimPaymentStatus={editEsimPaymentStatus}
+        setEditEsimPaymentStatus={setEditEsimPaymentStatus}
+        editEsimQrUrl={editEsimQrUrl}
+        setEditEsimQrUrl={setEditEsimQrUrl}
+        editEsimCost={editEsimCost}
+        setEditEsimCost={setEditEsimCost}
+        editEsimCommission={editEsimCommission}
+        setEditEsimCommission={setEditEsimCommission}
+        editEsimNotes={editEsimNotes}
+        setEditEsimNotes={setEditEsimNotes}
+        esimUpdateLoading={esimUpdateLoading}
+        handleUpdateEsim={handleUpdateEsim}
       />
 
       <TourReservationModal

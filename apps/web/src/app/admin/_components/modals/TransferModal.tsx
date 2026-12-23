@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { X, MapPin, MessageCircle } from "lucide-react";
+import { X, MessageCircle } from "lucide-react";
 import { TransferItem, AdminLanguage } from "../types";
 import { CURRENT_BRAND } from "@/lib/brand";
+import { CustomSelect } from "@/components/CustomSelect";
 
 interface TransferModalProps {
   isOpen: boolean;
@@ -47,8 +48,8 @@ export const TransferModal: React.FC<TransferModalProps> = ({
   if (!isOpen || !selectedTransfer) return null;
 
   return (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto border border-sky-100">
+        <div className="fixed inset-0 z-50 bg-brand-950/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl shadow-search-bar max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto modal-scrollbar border border-sky-100">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
@@ -72,7 +73,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
             {/* Modal Body */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Left Column: Booking Details */}
-              <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs">
+              <div className="space-y-3 bg-wash-input/80 p-4 rounded-2xl border border-sky-100/80 text-xs">
                 <div className="font-bold text-slate-700 text-xs uppercase tracking-wider mb-1">
                   {language === "AZ" ? "Səfər Məlumatları" : "Trip Information"}
                 </div>
@@ -336,69 +337,86 @@ export const TransferModal: React.FC<TransferModalProps> = ({
               {/* Right Column: Dispatch Form */}
               <form onSubmit={handleUpdateTransfer} className="space-y-4 text-xs">
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">
+                  <label className="font-semibold text-ink-heading block mb-1.5">
                     {language === "AZ" ? "Transfer Statusu" : "Transfer Status"}
                   </label>
-                  <select
+                  <CustomSelect
                     value={editTransferStatus}
-                    onChange={(e) => setEditTransferStatus(e.target.value as any)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-800 outline-none font-semibold cursor-pointer"
-                  >
-                    <option value="pending">
-                      {language === "AZ"
-                        ? "Gözləmədə (Sürücü təyin edilməyib)"
-                        : "Pending (Awaiting Driver)"}
-                    </option>
-                    <option value="confirmed">
-                      {language === "AZ"
-                        ? "Təsdiqləndi (Sürücü təyin edildi)"
-                        : "Confirmed (Driver Assigned)"}
-                    </option>
-                    <option value="in_progress">
-                      {language === "AZ"
-                        ? "İcrada (Sürücü yoldadır)"
-                        : "In Progress (Driver En Route)"}
-                    </option>
-                    <option value="completed">
-                      {language === "AZ" ? "Tamamlandı" : "Completed"}
-                    </option>
-                    <option value="cancelled">
-                      {language === "AZ" ? "Ləğv edildi" : "Cancelled"}
-                    </option>
-                  </select>
+                    onChange={(val) => setEditTransferStatus(val as any)}
+                    triggerClassName="min-h-[40px] py-2 text-xs rounded-xl border-sky-100 bg-wash-input"
+                    options={[
+                      {
+                        value: "pending",
+                        label:
+                          language === "AZ"
+                            ? "Gözləmədə (Sürücü təyin edilməyib)"
+                            : "Pending (Awaiting Driver)",
+                      },
+                      {
+                        value: "confirmed",
+                        label:
+                          language === "AZ"
+                            ? "Təsdiqləndi (Sürücü təyin edildi)"
+                            : "Confirmed (Driver Assigned)",
+                      },
+                      {
+                        value: "in_progress",
+                        label:
+                          language === "AZ"
+                            ? "İcrada (Sürücü yoldadır)"
+                            : "In Progress (Driver En Route)",
+                      },
+                      {
+                        value: "completed",
+                        label: language === "AZ" ? "Tamamlandı" : "Completed",
+                      },
+                      {
+                        value: "cancelled",
+                        label: language === "AZ" ? "Ləğv edildi" : "Cancelled",
+                      },
+                    ]}
+                  />
                 </div>
 
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">
+                  <label className="font-semibold text-ink-heading block mb-1.5">
                     {language === "AZ"
                       ? "Ödəniş və Nağd Hesablaşma"
                       : "Payment & Cash Settlement"}
                   </label>
-                  <select
+                  <CustomSelect
                     value={editTransferPaymentStatus}
-                    onChange={(e) => setEditTransferPaymentStatus(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-800 outline-none font-semibold cursor-pointer"
-                  >
-                    <option value="pending">
-                      {language === "AZ" ? "Gözləmədə" : "Pending"}
-                    </option>
-                    <option value="paid">
-                      {language === "AZ" ? "Onlayn Ödənilib" : "Paid Online"}
-                    </option>
-                    <option value="cash_collected">
-                      {language === "AZ"
-                        ? "💵 Nağd Pul Sürücü Tərəfindən Alındı"
-                        : "💵 Cash Collected by Chauffeur & Remitted"}
-                    </option>
-                    <option value="on_arrival">
-                      {language === "AZ"
-                        ? "Çatanda Ödəniş (Nağd Gözlənilir)"
-                        : "Pay on Arrival (Cash Pending)"}
-                    </option>
-                    <option value="refunded">
-                      {language === "AZ" ? "Geri qaytarıldı" : "Refunded"}
-                    </option>
-                  </select>
+                    onChange={(val) => setEditTransferPaymentStatus(String(val))}
+                    triggerClassName="min-h-[40px] py-2 text-xs rounded-xl border-sky-100 bg-wash-input"
+                    options={[
+                      {
+                        value: "pending",
+                        label: language === "AZ" ? "Gözləmədə" : "Pending",
+                      },
+                      {
+                        value: "paid",
+                        label: language === "AZ" ? "Onlayn Ödənilib" : "Paid Online",
+                      },
+                      {
+                        value: "cash_collected",
+                        label:
+                          language === "AZ"
+                            ? "💵 Nağd Pul Sürücü Tərəfindən Alındı"
+                            : "💵 Cash Collected by Chauffeur & Remitted",
+                      },
+                      {
+                        value: "on_arrival",
+                        label:
+                          language === "AZ"
+                            ? "Çatanda Ödəniş (Nağd Gözlənilir)"
+                            : "Pay on Arrival (Cash Pending)",
+                      },
+                      {
+                        value: "refunded",
+                        label: language === "AZ" ? "Geri qaytarıldı" : "Refunded",
+                      },
+                    ]}
+                  />
                 </div>
 
                 <div>
@@ -460,8 +478,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
                   <button
                     type="submit"
                     disabled={transferUpdateLoading}
-                    className="w-full py-3 px-4 rounded-xl text-xs font-semibold text-white shadow-md hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-50"
-                    style={{ backgroundColor: "#0f3460" }}
+                    className="w-full py-3 px-4 rounded-xl text-xs font-semibold text-white bg-cobalt hover:bg-cobalt-hover shadow-xs transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {transferUpdateLoading
                       ? language === "AZ"
